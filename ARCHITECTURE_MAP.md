@@ -16,7 +16,9 @@ Lệnh: `pnpm test`, `pnpm run build`. `docs/` là bản để đưa lên web, s
 - Hình nền mới: tạo `src/nen/<tên>.js` theo khung 900×1080, thêm vào `src/nen/index.js`. `ben` là chữ in trước Phải/Trái (vd. `Tay`), để `null` nếu không lật. Id gradient phải bắt đầu bằng `ve-` để không trùng nút trên trang.
 - Mẫu mới: chỉnh trên trang, bấm ⋯ → Tải tệp mẫu, bỏ tệp vào `mau/` rồi gộp lại.
 
-- Nhóm trong kho lấy từ `nhom` của từng hình nền. `chi-tren-ngoai.js` chứa 6 hình bên ngoài da (cánh tay, cẳng tay, bàn tay, mỗi vùng hai mặt); mặt sau là đường viền mặt trước lật ngang.
+- Nhóm trong kho lấy từ `nhom` của từng hình nền. `chi-tren-ngoai.js` (cánh tay, cẳng tay, bàn tay) và `chi-duoi-ngoai.js` (đùi, cẳng chân, bàn chân) là hình bên ngoài da, mỗi vùng hai mặt, dùng chung `da.js`; mặt sau thường là đường viền mặt trước lật ngang.
+- `xuong.js` có 9 hình xương, `o-bung.js` có toàn cảnh ổ bụng, đường mật, vùng bẹn. Tổng 27 hình nền (01/01/2027).
+- Mảnh có trường số mới thì thêm tên trường vào `SO` trong `hinh.js` để tệp mẫu hỏng bị từ chối.
 - Đường mổ, đường khâu, vết rách uốn cong bằng `c` (độ vồng ở giữa, 0 là thẳng).
 
 ## Blast Radius Matrix
@@ -29,6 +31,8 @@ Lệnh: `pnpm test`, `pnpm run build`. `docs/` là bản để đưa lên web, s
 ## Known Issues & Key Decisions
 - **Bên phải/trái:** tọa độ luôn lưu theo bên phải, bên trái là hình lật. Mở mẫu nào cũng xóa bên; chưa chọn thì không tải được ảnh.
 - **Duyệt hình:** chưa điền `the.nguoiDuyet` và `the.ngayDuyet` thì ảnh tải về in "Bản thử, chưa duyệt". Hình bụng cần bác sĩ Ngoại tổng hợp duyệt.
+- **Mẫu Cắt túi mật:** từng đặt nhầm clip lên ống gan chung, đã khóa bằng kiểm thử. Mẫu mới phải phóng to soát vị trí dụng cụ.
+- **Đưa lên web:** chủ dự án muốn hoàn thiện kho và công cụ rồi mới đẩy; hỏi trước mỗi lần đẩy.
 - **Nguồn hình:** tự vẽ bằng mã. Không lấy hình AO hay sách phẫu thuật (bản quyền).
 - **Chốt 01/01/2027:** bỏ phần dò HIS, đoạn tường trình soạn sẵn, sổ đo thời gian.
 - Bản thử 31/12/2026 nằm ở `luu-tru/`.

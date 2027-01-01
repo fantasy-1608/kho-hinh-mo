@@ -30,12 +30,17 @@ const bar=canhBao=>{const it=get(),B=$('bar'),b=document.createElement('div'),p=
  if('n'in it){const lo=it.t==='volar'?2:3,hi=it.t==='volar'?5:9;
   add('Bớt lỗ',()=>{it.n--;const q=holes(it).length;it.f=it.f.filter(x=>x<q)},it.n<=lo);add('Thêm lỗ',()=>{it.n++},it.n>=hi)}
  if(it.t==='trocar'){const C=[5,10,12];add('Đổi cỡ',()=>{it.mm=C[(C.indexOf(it.mm)+1)%3]})}
+ if(it.t==='dinh')add('Đổi chốt',()=>{it.ct=(it.ct+3)%4});
+ if(it.t==='khung'){add('Bớt đinh',()=>{it.ch--},it.ch<=2);add('Thêm đinh',()=>{it.ch++},it.ch>=8);add('Đổi phía',()=>{it.d=-it.d})}
+ if(it.t==='khop')add(it.tp?'Sang bán phần':'Sang toàn phần',()=>{it.tp=it.tp?0:1});
+ if(it.t==='text'){const C=[24,34,48];add('Cỡ chữ',()=>{it.co=C[(C.indexOf(it.co||34)+1)%3]})}
+ if(isB(it)&&!['head','trocar','straight','luoi','clip'].includes(it.t))add('Lật',()=>{it.lat=!it.lat});
  add('Nhân đôi',()=>{const o=structuredClone(it);o.id=S.id++;if(o.p)o.p=o.p.map(q=>[q[0]+30,q[1]+30]);else{o.x+=30;o.y+=30;if('x2'in o){o.x2+=30;o.y2+=30}}if(o.s)o.s=o.id;S.items.push(o);sel=o.id});
  add('Ra sau',()=>{S.items=[it,...S.items.filter(x=>x!==it)]});
  add('Xóa',()=>{S.items=S.items.filter(x=>x!==it);sel=null});
  p.textContent='n'in it?'Chạm lỗ nẹp để đặt hoặc bỏ vít.':UON.includes(it.t)?'Kéo nút ở giữa để uốn cong, hai nút đầu để đổi hướng.':isL(it)?'Kéo hai nút vàng để đổi hướng và độ dài.':isB(it)&&it.t!=='head'?'Nút trên để xoay, nút dưới để đổi cỡ.':'Kéo để dời chỗ.'};
 
-const ICON={volar:['-120 -210 240 440',{n:3,f:[0,1,2,3,7,8,9]}],straight:['-130 -190 260 380',{n:5,f:[0,1,3,4]}],head:['-34 -34 68 68'],frag:['-70 -60 140 130'],trocar:['-44 -44 88 88',{mm:10}],thung:['-46 -44 92 92'],clip:['-60 -56 120 120'],hmnt:['-60 -60 120 120'],
+const ICON={dinh:['-10 -60 220 220',{x:20,y:20,x2:180,y2:80,ct:3}],khung:['-20 -30 260 260',{x:20,y:20,x2:220,y2:20,d:140,ch:4}],thep:['-76 -56 152 152'],khop:['-290 -110 530 530',{tp:1}],luoi:['-106 -106 212 212'],noi:['0 0 120 120',{x:14,y:60,x2:106,y2:60}],volar:['-120 -210 240 440',{n:3,f:[0,1,2,3,7,8,9]}],straight:['-130 -190 260 380',{n:5,f:[0,1,3,4]}],head:['-34 -34 68 68'],frag:['-70 -60 140 130'],trocar:['-44 -44 88 88',{mm:10}],thung:['-46 -44 92 92'],clip:['-60 -56 120 120'],hmnt:['-60 -60 120 120'],
  screw:['-20 -80 190 190',{x:16,y:-40,x2:140,y2:70}],wire:['0 0 200 200',{x:30,y:30,x2:175,y2:175}],fx:['0 0 160 160',{x:15,y:95,x2:145,y2:65,s:3}],cut:['0 0 160 160',{x:40,y:25,x2:120,y2:140}],matda:['-96 -96 192 192'],loxuong:['-96 -96 192 192'],xat:['-96 -96 192 192'],bam:['-96 -96 192 192'],rach:['0 0 160 160',{x:20,y:110,x2:140,y2:50,c:12}],khau:['0 0 160 160',{x:25,y:120,x2:135,y2:40}],drain:['0 0 200 200',{x:35,y:60,x2:165,y2:140}],arrow:['0 0 160 160',{x:25,y:125,x2:135,y2:35}],
  text:['0 0 100 100','<text x="50" y="70" font-size="56" font-weight="700" text-anchor="middle" fill="#16191a">A</text>'],pen:['0 0 100 100','<path d="M18,66C34,20 46,84 58,48S78,34 84,54" fill="none" stroke="#16191a" stroke-width="7" stroke-linecap="round"/>']};
 const icon=k=>{const[v,o]=ICON[k];return `<svg viewBox="${v}" aria-hidden="true">${typeof o==='string'?o:(LINE[k]||BOX[k])({t:k,...o})}</svg>`};
@@ -91,12 +96,20 @@ let chon=[],nhomMo=null;
 const theMau=(n,ten,items,xoa)=>{const i=chon.push([n.id,items])-1;
  return `<div class="the"><button data-i="${i}"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${nho(n,items)}</svg>${esc(ten)}</button>${xoa==null?'':`<button class="bo" data-x="${xoa}" aria-label="Xóa mẫu ${esc(ten)}">Xóa</button>`}</div>`};
 const nho=(n,items)=>{const T={nen:n.id,side:null,items};return `<image width="${W}" height="${H}" href="${esc(anh(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="300" height="360">${lopNen(n,T)}${lopManh(n,T)}</svg>`))}"/>`};
-const veKho=()=>{chon=[];const nhom=[...new Set(NEN.map(n=>n.nhom)),...(rieng.length?['Mẫu của tôi']:[])];if(!nhom.includes(nhomMo))nhomMo=timNen(S.nen).nhom;
- let h='<div class="nhom" role="group" aria-label="Nhóm hình">'+nhom.map(t=>`<button data-n="${esc(t)}" aria-pressed="${t===nhomMo}">${esc(t)}</button>`).join('')+'</div>';
+const khongDau=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
+const khoiNen=(n,ds)=>`<h3>${esc(n.ten)}</h3><div class="luoi">`+ds.map(m=>theMau(n,m.ten,m.items)).join('')+'</div>';
+const mauCua=n=>[...n.mau,...CHUNG.filter(m=>m.nen===n.id)];
+const veKho=()=>{chon=[];const tu=khongDau($('tim').value).split(/\s+/).filter(Boolean),co=t=>{const k=khongDau(t);return tu.every(x=>k.includes(x))};let h='';
+ if(tu.length){const r=rieng.map((m,i)=>[m,i]).filter(([m])=>co(m.ten+' '+timNen(m.nen).ten));if(r.length)h+='<h3>Mẫu của tôi</h3><div class="luoi">'+r.map(([m,i])=>theMau(timNen(m.nen),m.ten,m.items,i)).join('')+'</div>';
+  for(const n of NEN){const ds=mauCua(n).filter(m=>co(`${n.nhom} ${n.ten} ${m.ten}`));if(ds.length)h+=khoiNen(n,ds)}
+  $('khoND').innerHTML=h||'<p class="nhat">Không có hình nào khớp. Thử tên vùng, ví dụ “đùi” hoặc “ruột thừa”.</p>';return}
+ const nhom=[...new Set(NEN.map(n=>n.nhom)),...(rieng.length?['Mẫu của tôi']:[])];if(!nhom.includes(nhomMo))nhomMo=timNen(S.nen).nhom;
+ h='<div class="nhom" role="group" aria-label="Nhóm hình">'+nhom.map(t=>`<button data-n="${esc(t)}" aria-pressed="${t===nhomMo}">${esc(t)}</button>`).join('')+'</div>';
  if(nhomMo==='Mẫu của tôi')h+='<div class="luoi">'+rieng.map((m,i)=>theMau(timNen(m.nen),m.ten,m.items,i)).join('')+'</div>';
- for(const n of NEN.filter(n=>n.nhom===nhomMo))h+=`<h3>${esc(n.ten)}</h3><div class="luoi">`+[...n.mau,...CHUNG.filter(m=>m.nen===n.id)].map(m=>theMau(n,m.ten,m.items)).join('')+'</div>';
+ for(const n of NEN.filter(n=>n.nhom===nhomMo))h+=khoiNen(n,mauCua(n));
  $('khoND').innerHTML=h};
-$('mo').onclick=()=>{veKho();$('kho').showModal()};
+$('tim').oninput=veKho;
+$('mo').onclick=()=>{$('tim').value='';veKho();$('kho').showModal()};
 $('khoND').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.n){nhomMo=b.dataset.n;veKho();$('khoND').querySelector('[aria-pressed=true]').focus();return}
  if(b.dataset.x!=null){if(b.dataset.chac){rieng.splice(+b.dataset.x,1);ghi(KMAU,rieng);veKho()}else{b.dataset.chac=1;b.textContent='Xóa hẳn?'}return}
@@ -108,15 +121,15 @@ $('them').onclick=()=>{saym('');$('tenmau').value='';$('luumau').showModal()};
 $('luumau').querySelector('form').onsubmit=e=>{e.preventDefault();const t=$('tenmau').value.trim();if(!t)return;rieng.unshift(taoMau(S,t));
  if(ghi(KMAU,rieng)){$('tenmau').value='';saym(`Đã lưu “${t}” vào Kho hình.`)}else{rieng.shift();saym('Trình duyệt không cho lưu. Hãy dùng Tải tệp mẫu.')}};
 const taive=(blob,ten)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=ten;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
-const khongDau=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-$('tepra').onclick=()=>{const t=$('tenmau').value.trim()||nen.ten;taive(new Blob([JSON.stringify(taoMau(S,t),null,1)],{type:'application/json'}),`mau-${khongDau(t)||'hinh'}.json`);saym('Đã tải tệp mẫu.')};
+const maTep=s=>khongDau(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+$('tepra').onclick=()=>{const t=$('tenmau').value.trim()||nen.ten;taive(new Blob([JSON.stringify(taoMau(S,t),null,1)],{type:'application/json'}),`mau-${maTep(t)||'hinh'}.json`);saym('Đã tải tệp mẫu.')};
 $('tepvao').onclick=()=>$('tep').click();
 $('tep').onchange=async()=>{const f=$('tep').files[0];$('tep').value='';if(!f)return;const m=f.size<2e6?docMau(await f.text()):null;
  if(!m){saym('Tệp này không phải mẫu của Kho hình.');return}mark();S=tuMau(m.nen,m.items);sel=null;pen=false;all();$('luumau').close()};
 
 /* ---------- Tải ảnh ---------- */
 let blob=null;const say=t=>{$('say').textContent=t};
-const tenTep=()=>khongDau(nen.ten)+(nen.ben?(S.side==='T'?'-trai':'-phai'):'');
+const tenTep=()=>maTep(nen.ten)+(nen.ben?(S.side==='T'?'-trai':'-phai'):'');
 $('exp').onclick=()=>{if(thieuBen(nen,S)){$('side').classList.add('need');bar(`Chọn ${nen.ben.toLowerCase()} Phải hoặc Trái trước khi tải ảnh.`);$('sP').focus();return}
  const loi=()=>bar('Chưa tạo được ảnh. Thử lại giúp mình.'),im=new Image();
  im.onload=()=>{const c=document.createElement('canvas');c.width=W*2;c.height=H*2;c.getContext('2d').drawImage(im,0,0,c.width,c.height);

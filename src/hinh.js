@@ -9,12 +9,12 @@ export const thieuBen=(nen,S)=>!!nen.ben&&S.side!=='P'&&S.side!=='T';
 
 const body=(it,m)=>{
  if(isL(it))return LINE[it.t](it);
- if(isB(it))return `<g transform="translate(${r1(it.x)},${r1(it.y)}) rotate(${r1(it.a)}) scale(${it.k})">${BOX[it.t](it)}</g>`;
+ if(isB(it))return `<g transform="translate(${r1(it.x)},${r1(it.y)}) rotate(${r1(it.a)}) scale(${it.lat?-it.k:it.k},${it.k})">${BOX[it.t](it)}</g>`;
  if(it.t==='pen')return `<path d="M${it.p.map(q=>q.map(r1)).join('L')}" fill="none" stroke="${EDGE}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
- return `<g transform="translate(${r1(it.x)},${r1(it.y)})${m?' scale(-1,1)':''}"><text text-anchor="middle" font-size="34" font-weight="700" font-family="${F}" fill="${EDGE}" stroke="#fff" stroke-width="9" paint-order="stroke" stroke-linejoin="round">${esc(it.w||' ')}</text></g>`};
+ return `<g transform="translate(${r1(it.x)},${r1(it.y)})${m?' scale(-1,1)':''}"><text text-anchor="middle" font-size="${it.co||34}" font-weight="700" font-family="${F}" fill="${EDGE}" stroke="#fff" stroke-width="9" paint-order="stroke" stroke-linejoin="round">${esc(it.w||' ')}</text></g>`};
 const hit=it=>isL(it)?`<path d="${duong(it)}" fill="none" stroke="transparent" stroke-width="58" stroke-linecap="round"/>`:it.t==='pen'?`<path d="M${it.p.join('L')}" fill="none" stroke="transparent" stroke-width="50"/>`:it.t==='text'?`<rect x="${it.x-Math.max(60,it.w.length*10)}" y="${it.y-44}" width="${Math.max(120,it.w.length*20)}" height="66" fill="transparent"/>`:it.t==='head'?`<circle cx="${it.x}" cy="${it.y}" r="34" fill="transparent"/>`:'';
 const knob=(x,y,h)=>`<g data-h="${h}" style="cursor:pointer"><circle cx="${r1(x)}" cy="${r1(y)}" r="46" fill="transparent"/><circle cx="${r1(x)}" cy="${r1(y)}" r="17" fill="#d8a24a" stroke="#16191a" stroke-width="4"/></g>`;
-const loc=(it,x,y)=>{const a=it.a*Math.PI/180;return[it.x+it.k*(x*Math.cos(a)-y*Math.sin(a)),it.y+it.k*(x*Math.sin(a)+y*Math.cos(a))]};
+const loc=(it,x,y)=>{if(it.lat)x=-x;const a=it.a*Math.PI/180;return[it.x+it.k*(x*Math.cos(a)-y*Math.sin(a)),it.y+it.k*(x*Math.sin(a)+y*Math.cos(a))]};
 const handles=it=>{if(isL(it))return knob(it.x,it.y,'1')+knob(it.x2,it.y2,'2')+(UON.includes(it.t)?knob(cong(it,.5).x,cong(it,.5).y,'c'):'');
  if(!isB(it)||it.t==='head')return '';
  const b=size(it),c=[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]].map(p=>loc(it,...p).map(r1));
@@ -35,6 +35,6 @@ export const lopChu=(nen,S)=>caption(nen,S.side);
 export const tepSvg=(nen,S)=>{if(thieuBen(nen,S))throw new Error('Chưa chọn bên');
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W*2}" height="${H*2}">${lopNen(nen,S)}${lopManh(nen,S)}${lopChu(nen,S)}${daDuyet(nen)?'':chu(876,44,20,400,'#4b534e','end','Bản thử, chưa duyệt')}</svg>`};
 
-const so=n=>Number.isFinite(n),LOAI=Object.keys(NAME);
+const so=n=>Number.isFinite(n),SO=['mm','c','ct','ch','co','d','s'],LOAI=Object.keys(NAME);
 // Dữ liệu đọc lại từ máy phải đúng dạng, sai thì bỏ chứ không vẽ hình hỏng.
-export const hopLe=S=>!!S&&Array.isArray(S.items)&&[null,'P','T'].includes(S.side)&&so(S.id)&&S.items.every(i=>i&&LOAI.includes(i.t)&&(i.t==='pen'?Array.isArray(i.p)&&i.p.every(q=>so(q[0])&&so(q[1])):so(i.x)&&so(i.y)&&(!isL(i)||so(i.x2)&&so(i.y2)&&(!('c'in i)||so(i.c)))&&(!isB(i)||so(i.a)&&so(i.k))&&(i.t!=='text'||typeof i.w==='string')&&(!('n'in i)||so(i.n)&&i.n<=9&&Array.isArray(i.f))&&(i.t!=='trocar'||so(i.mm))));
+export const hopLe=S=>!!S&&Array.isArray(S.items)&&[null,'P','T'].includes(S.side)&&so(S.id)&&S.items.every(i=>i&&LOAI.includes(i.t)&&(i.t==='pen'?Array.isArray(i.p)&&i.p.every(q=>so(q[0])&&so(q[1])):so(i.x)&&so(i.y)&&(!isL(i)||so(i.x2)&&so(i.y2)&&(!('c'in i)||so(i.c)))&&(!isB(i)||so(i.a)&&so(i.k))&&(i.t!=='text'||typeof i.w==='string')&&(!('n'in i)||so(i.n)&&i.n<=9&&Array.isArray(i.f))&&SO.every(k=>!(k in i)||so(i[k])&&Math.abs(i[k])<1e5)&&(i.t!=='trocar'||so(i.mm))&&(i.t!=='khung'||so(i.d)&&i.ch>=2&&i.ch<=8)));
