@@ -5,6 +5,7 @@ import {NEN,KHO,timNen,khoCua} from '../src/nen/index.js';
 import {NAME,LINE,BOX,NHOM} from '../src/manh.js';
 import {tepSvg,hopLe,lopManh,doiBen,guong,cao,coAnh,danhSo} from '../src/hinh.js';
 import {taoMau,docMau,tuMau,mauHopLe,doiMaCu} from '../src/mau.js';
+import {OM,cacNgon,omNgon,omTai,mucNgon,chonNgon,ngonKe} from '../src/om.js';
 import {timManh,KHAC} from '../src/tim.js';
 import {tam,themO,boO,cacO} from '../src/tam.js';
 const du=n=>n.manh.filter(k=>k!=='pen').map(k=>({t:k,...n.moi[k]}));
@@ -80,3 +81,8 @@ test('tìm dụng cụ: không dấu, tên gọi khác, cỡ trocar; mọi dụn
  assert.equal(m('vet rach')[0],'rach');assert.equal(m('Nẹp bột')[0],'nepbot');assert.ok(m('rouder').includes('roeder'));assert.ok(m('dan luu').includes('penrose'));assert.deepEqual(timManh('trocar 10',het).map(n=>n.mm),[10]);
  assert.deepEqual(m('   '),[]);assert.deepEqual(m('zzz'),[]);assert.deepEqual(timManh('clip',['rach']),[]);
  for(const k of het)assert.ok(m(NAME[k]).includes(k),k);for(const k of Object.keys(KHAC))assert.ok(NAME[k],k)});
+test('mảnh tự ôm ngón: đủ 5 ngón ở hai mặt tay và chân, đổi bên vẫn đúng ngón, nhân đôi sang ngón còn trống',()=>{for(const id of['ban-tay','ban-chan']){const n=timNen(id),S={nen:id,side:'P',id:9,items:[]};assert.equal(cacNgon(n,S).length,10);
+ for(const d of cacNgon(n,S))for(const t of OM){const it=omNgon({t,id:1,...n.moi[t]},d,.5);assert.equal(it.ng,d.so);const P={...S,items:[it]},T=doiBen(n,P,'T');assert.ok(hopLe(P));assert.doesNotMatch(tepSvg(n,T),/NaN|undefined/);
+  const e=cacNgon(n,T).find(x=>x.o===d.o&&x.so===d.so);if(t!=='nepbot')assert.ok(Math.abs(mucNgon(T.items[0],e)-.5)<.02,id+t+d.so);assert.ok(omTai({...it},n,T,T.items[0].x,T.items[0].y))}
+ const a=chonNgon({t:'dutlia',id:1,...n.moi.dutlia},n,S,2);S.items=[a];assert.equal(ngonKe(a,n,S),3);chonNgon(a,n,S,0);assert.equal(a.ng,0);assert.ok(a.rg>150);assert.doesNotMatch(tepSvg(n,S),/ve-mat/)}
+ const c=timNen('cang-tay');assert.equal(omTai({t:'dutlia',...c.moi.dutlia},c,{nen:'cang-tay',side:'P',items:[]},450,700),false)});

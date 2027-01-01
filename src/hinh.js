@@ -1,6 +1,7 @@
 // Dựng hình SVG từ trạng thái {side,items}. Không đụng tới màn hình nên kiểm thử được.
 import {W,H,r1,esc} from './khung.js';
 import {oHopLe,oCua} from './tam.js';
+import {lopMat} from './om.js';
 import {EDGE,LINE,BOX,size,cong,duong,UON,isL,isB,NAME} from './manh.js';
 
 const F='system-ui,-apple-system,Arial,sans-serif';
@@ -28,7 +29,9 @@ const loc=(it,x,y)=>{if(it.lat)x=-x;const a=it.a*Math.PI/180;return[it.x+it.k*(x
 export const XA=30;
 const canh=it=>{const q=cong(it,['dutlia','momcut'].includes(it.t)?0:.5),d=it.rg/2+XA;return[q.x+q.nx*d,q.y+q.ny*d]};
 const handles=it=>{
- if(isL(it)){const g=nganL(it),L=Math.hypot(it.x2-it.x,it.y2-it.y)||1,e=g?38:0,ux=(it.x2-it.x)/L*e,uy=(it.y2-it.y)/L*e,q=UON.includes(it.t)?cong(it,.5):null,d=g?54:0;
+ if(isL(it)){if(it.ng>0){const[x,y]=['dutlia','momcut'].includes(it.t)?[it.x,it.y]:[(it.x+it.x2)/2,(it.y+it.y2)/2];return `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(it.rg/2+14)}" fill="none" stroke="#8a5608" stroke-width="4" stroke-dasharray="10 8" pointer-events="none"/>`}   // ngón nhỏ, nút vàng sẽ che mất; chỉ cần kéo
+  if(it.ng===0)return chong(it,[[...canh(it),'g']]);
+  const g=nganL(it),L=Math.hypot(it.x2-it.x,it.y2-it.y)||1,e=g?38:0,ux=(it.x2-it.x)/L*e,uy=(it.y2-it.y)/L*e,q=UON.includes(it.t)?cong(it,.5):null,d=g?54:0;
   return chong(it,[[it.x-ux,it.y-uy,'1'],[it.x2+ux,it.y2+uy,'2'],...(q?[[q.x+q.nx*d,q.y+q.ny*d,'c']]:[]),...(it.rg?[[...canh(it),'g']]:[])],g?`<path d="${duong(it)}" fill="none" stroke="transparent" stroke-width="58" stroke-linecap="round"/>`:'')}
  if(!isB(it)||it.t==='head'||it.t==='so')return '';
  const nho=nhoB(it),b=size(it),v=nho?khungB(it,14):b,z=nho?30/it.k:0,c=[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]].map(p=>loc(it,...p).map(r1));
@@ -58,7 +61,7 @@ const lopLoi=(nen,S)=>{const ds=loi(S);if(!ds.length)return '';const hang=Math.c
 // Đánh lại số 1, 2, 3... theo thứ tự đã đặt, để xóa một số không bị hụt.
 export const danhSo=S=>S.items.filter(i=>i.t==='so').map((o,i)=>[o,i]).sort((a,b)=>a[0].stt-b[0].stt||a[1]-b[1]).forEach(([o],i)=>{o.stt=i+1});
 export const lopManh=(nen,S,{sua=false,sel=null}={})=>{const o=sua&&S.items.find(i=>i.id===sel);
- const ds=S.items.map(it=>sua?`<g data-id="${it.id}">${hit(it)}${body(it)}</g>`:body(it)).join('');return(sua?`<g clip-path="url(#ve-to)">${ds}</g>`:ds)+lopLoi(nen,S)+(o?handles(o):'')};
+ const ds=S.items.map(it=>sua?`<g data-id="${it.id}">${hit(it)}${body(it)}</g>`:body(it)).join(''),mat=lopMat(nen,S);return(sua?`<g clip-path="url(#ve-to)">${mat}${ds}</g>`:mat+ds)+lopLoi(nen,S)+(o?handles(o):'')};
 
 // Tọa độ mảnh là đúng chỗ nhìn thấy. Đổi bên thì từng mảnh soi gương trong mặt của nó, nên mặt trước vẫn ở bên trái.
 export const guong=(it,nen)=>{const i=oCua(it,nen.mat.length),f=x=>(2*i+1)*W-x,o=structuredClone(it);if(!coBen(nen,nen.mat[i]))return o;
@@ -73,6 +76,6 @@ export const coAnh=(nen,S)=>{const w=[1800,2700,3600,4200][nen.mat.length-1];ret
 export const tepSvg=(nen,S)=>{if(thieuBen(nen,S))throw new Error('Chưa chọn bên');const[w,h]=coAnh(nen,S);
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${rong(nen)} ${cao(nen,S)}" width="${w}" height="${h}">${lopNen(nen,S)}${lopManh(nen,S)}${lopChu(nen,S)}${daDuyet(nen)?'':chu(rong(nen)-24,44,20,400,'#4b534e','end','Bản thử, chưa duyệt')}</svg>`};
 
-const so=n=>Number.isFinite(n),SO=['rg','lo','sx','kg','mm','c','ct','ch','co','d','s'],LOAI=Object.keys(NAME);
+const so=n=>Number.isFinite(n),SO=['rg','lo','sx','kg','mm','c','ct','ch','co','d','s','ng'],LOAI=Object.keys(NAME);
 // Dữ liệu đọc lại từ máy phải đúng dạng, sai thì bỏ chứ không vẽ hình hỏng.
 export const hopLe=S=>!!S&&oHopLe(S.o)&&Array.isArray(S.items)&&[null,'P','T'].includes(S.side)&&so(S.id)&&S.items.every(i=>i&&LOAI.includes(i.t)&&(i.t==='pen'?Array.isArray(i.p)&&i.p.every(q=>so(q[0])&&so(q[1])):so(i.x)&&so(i.y)&&(!isL(i)||so(i.x2)&&so(i.y2)&&(!('c'in i)||so(i.c)))&&(!isB(i)||so(i.a)&&so(i.k))&&(!['text','so','do'].includes(i.t)||typeof i.w==='string')&&(i.t!=='so'||so(i.stt))&&(!('n'in i)||so(i.n)&&i.n<=9&&Array.isArray(i.f))&&SO.every(k=>!(k in i)||so(i[k])&&Math.abs(i[k])<1e5)&&(i.t!=='trocar'||so(i.mm))&&(!['dutlia','momcut','bang','nepbot'].includes(i.t)||i.rg>=20&&i.rg<=800)&&(i.t!=='khung'||so(i.d)&&i.ch>=2&&i.ch<=8)));

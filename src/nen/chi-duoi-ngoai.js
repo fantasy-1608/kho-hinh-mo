@@ -1,5 +1,6 @@
 // Hình bên ngoài da của chi dưới: đùi, cẳng chân, bàn chân, mỗi vùng hai mặt. Tất cả vẽ theo bên phải.
 import {smooth} from '../khung.js';
+import {gan} from './chi-tren-ngoai.js';
 import {khoi,net,doi,bau,day,lat,ngon,ngang,mong,mo,nen} from './da.js';
 const MO='#d9bfb0';
 
@@ -33,6 +34,7 @@ const NG=[[[600,372],[606,214],112,100],[[512,360],[516,206],66,58],[[446,366],[
 const TRUOC=[[282,500],[290,410],[340,350],[440,322],[560,306],[636,322],[668,396],[652,500]];
 const GAN=smooth([[450,1016],[372,988],[336,900],[330,780],[312,640],...TRUOC,[606,620],[578,740],[584,860],[570,950],[522,1000]]);
 const MU=smooth([[340,1240],[346,1080],[350,980],[328,900],[330,800],[314,640],...TRUOC,[612,620],[588,740],[596,850],[566,940],[560,1080],[562,1240]]);
+const THANC={dau:560,het:[262,672],muc:[[420,284,670],[500,280,654],[560,296,634],[640,312,610],[740,324,588],[800,330,588],[850,332,594],[900,330,584],[980,350,566],[1040,347,562]]};
 const ngonCh=NG.map(n=>ngon(...n));
 const ganChan=khoi([GAN,...ngonCh])+NG.map(([a,b,w,k],i)=>net(ngang(a,b,i?.45:.4,k*.8))).join('')+net('M300,470 C360,420 470,400 560,420C610,430 640,470 644,520',4)+net('M560,430 C540,520 530,620 536,720',3.5,MO)+net('M372,880 C400,850 510,850 546,880',4)+net('M566,640 C540,700 540,780 556,840',3.5);
 const muChan=lat(khoi([MU,...ngonCh])+NG.map(([a,b,w,k],i)=>mong(a,b,k*.7)+net(ngang(a,b,i?.42:.36,k*.5,-4),3)+(i?net(ngang(a,b,i?.5:.44,k*.45,-4),3):'')).join('')
@@ -43,5 +45,5 @@ export default [
  nen('dui','Đùi',[['Mặt trước',duiTruoc,[[96,640,'Ngoài'],[450,900,'Trong']]],['Mặt sau',duiSau,[[804,640,'Ngoài'],[450,900,'Trong']]]],[300,660],{huong:'Háng ở trên',chi:{xa:1,rg:256}}),
  nen('goi','Gối',[['Mặt trước',goiTruoc,[[220,420,'Ngoài'],[690,420,'Trong']]],['Mặt sau',goiSau,[[680,420,'Ngoài'],[210,420,'Trong']]]],[450,380],{huong:'Đùi ở trên',chi:{xa:1,rg:260,lo:1.1}}),
  nen('cang-chan','Cẳng chân',[['Mặt trước',chanTruoc,[[190,560,'Mác'],[690,560,'Chày']]],['Mặt sau',chanSau,[[710,560,'Mác'],[210,560,'Chày']]]],[440,560],{huong:'Gối ở trên',chi:{xa:1,rg:270,sx:2,lo:1.25}}),
- nen('ban-chan','Bàn chân',[['Mặt mu',muChan,[[180,760,'Trong'],[700,760,'Ngoài']]],['Mặt gan',ganChan,[[720,760,'Trong'],[200,760,'Ngoài']]]],[450,620],{chi:{xa:-1,rg:310,lo:1.5}})
+ gan(Object.assign(nen('ban-chan','Bàn chân',[['Mặt mu',muChan,[[180,760,'Trong'],[700,760,'Ngoài']]],['Mặt gan',ganChan,[[720,760,'Trong'],[200,760,'Ngoài']]]],[450,620],{chi:{xa:-1,rg:310,lo:1.5}}),{ngon:NG,than:THANC}),0)
 ];

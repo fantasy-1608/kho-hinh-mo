@@ -81,6 +81,9 @@ dialog .dau{display:flex;align-items:center;gap:12px}dialog .dau h2{flex:1;margi
 #xem{max-width:calc(100% - 16px);overflow-x:auto}#xem button{flex:none}
 @media(min-width:761px){.nho{display:none}}@media(max-width:760px){#moghep{display:none}}
 /* Ô tìm dụng cụ: đứng yên trên đầu cột khi cuộn */
-#timcc{width:100%;flex:none;position:sticky;top:0;z-index:1;color-scheme:light;background:#fff;color:#16191a;border-color:#16191a55;font-size:16px;padding:0 10px}#timcc::placeholder{color:#4b534e}
+#timcc{box-shadow:0 -2px 0 10px var(--agar);width:100%;flex:none;position:sticky;top:0;z-index:1;background:#fff;color:#16191a;border-color:#16191a55;font-size:16px;padding:0 10px}#timcc::placeholder{color:#4b534e}
 #ccnd{display:flex;flex-direction:column;gap:10px}.khong{margin:4px;font-size:14px;line-height:1.4}
-@media(max-width:760px){#ccnd{gap:4px}#timcc{position:static;width:calc(100% - 16px);margin:0 8px}.khong{margin:4px 12px;min-height:66px}}
+@media(max-width:760px){#ccnd{gap:4px}#timcc{box-shadow:none;position:static;width:calc(100% - 16px);margin:0 8px}.khong{margin:4px 12px;min-height:66px}}
+/* Chọn ngón ở thanh dưới */
+#bar .ngon{align-items:center;gap:2px;background:var(--ctl);border-radius:6px;padding:0;overflow:visible;flex:none}.ngon span{padding:0 4px 0 12px;font-size:14px;color:var(--sub)}.ngon button{min-width:44px;padding:0 10px}.ngon button[aria-pressed=true]{background:var(--ink);color:var(--on)}
+@media(min-width:761px){#bar>div{flex-wrap:wrap}}
