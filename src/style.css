@@ -87,3 +87,5 @@ dialog .dau{display:flex;align-items:center;gap:12px}dialog .dau h2{flex:1;margi
 /* Chọn ngón ở thanh dưới */
 #bar .ngon{align-items:center;gap:2px;background:var(--ctl);border-radius:6px;padding:0;overflow:visible;flex:none}.ngon span{padding:0 4px 0 12px;font-size:14px;color:var(--sub)}.ngon button{min-width:44px;padding:0 10px}.ngon button[aria-pressed=true]{background:var(--ink);color:var(--on)}
 @media(min-width:761px){#bar>div{flex-wrap:wrap}}
+/* Chọn tầng cột sống ở thanh dưới */
+.tang{display:flex;align-items:center;gap:8px;flex:none;font-size:14px;color:var(--sub)}.tang select{color:var(--ink);font-weight:600;font-size:16px;padding:0 10px}

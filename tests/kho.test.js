@@ -8,6 +8,7 @@ import {choDuyet,tepSvg,hopLe,lopManh,doiBen,guong,cao,coAnh,danhSo} from '../sr
 import {taoMau,docMau,tuMau,mauHopLe,doiMaCu} from '../src/mau.js';
 import {OM,cacNgon,omNgon,omTai,mucNgon,chonNgon,ngonKe} from '../src/om.js';
 import {timManh,KHAC} from '../src/tim.js';
+import {thanhKe,cacKhe,cacTang,tangCua,sangTang,choTrong} from '../src/tang.js';
 import {tam,themO,boO,cacO} from '../src/tam.js';
 const du=n=>n.manh.filter(k=>k!=='pen').map(k=>({t:k,...n.moi[k]}));
 const voi=(n,items,side)=>({...tuMau(n.id,items),side});
@@ -55,7 +56,7 @@ test('hình bên ngoài: một tấm có đủ hai mặt, tên và mã không tr
  for(const v of['canh-tay','khuyu','cang-tay','ban-tay','dui','goi','cang-chan','ban-chan'])for(const k of['rach','cut','drain','khau'])assert.ok(timNen(v).manh.includes(k),v+k)});
 test('khung ngoài hỏng thì từ chối',()=>assert.equal(hopLe({side:null,id:1,items:[{t:'khung',x:1,y:1,x2:9,y2:9,d:9,ch:1e9}]}),false));
 test('mọi loại mảnh đều có chỗ trong cột công cụ',()=>{const co=NHOM.flatMap(g=>g[1]);assert.deepEqual([...co].sort(),Object.keys(NAME).sort())});
-test('hai kho: Tổng quát và CTCH, mỗi hình nằm đúng một kho',()=>{assert.deepEqual(KHO.map(k=>k.ten),['Tổng quát','CTCH']);assert.equal(NEN.length,38);assert.equal(new Set(NEN).size,38);
+test('hai kho: Tổng quát và CTCH, mỗi hình nằm đúng một kho',()=>{assert.deepEqual(KHO.map(k=>k.ten),['Tổng quát','CTCH']);assert.equal(NEN.length,46);assert.equal(new Set(NEN).size,46);
  assert.equal(khoCua('ben').ten,'Tổng quát');assert.equal(khoCua('xuong-got').ten,'CTCH');assert.equal(khoCua('dui').ten,'CTCH')});
 test('tấm chi có đủ vết thương nặng và cách xử trí mới; bề rộng hỏng thì từ chối',()=>{for(const v of['canh-tay','khuyu','cang-tay','ban-tay','dui','goi','cang-chan','ban-chan'])for(const k of['cua','dapnat','dutlia','momcut','logan','hoaitu','bong','danbinh','penrose','vac','nepbot','ghim'])assert.ok(timNen(v).manh.includes(k),v+k);
  assert.equal(hopLe({side:null,id:1,items:[{t:'dutlia',x:1,y:1,x2:9,y2:9}]}),false)});
@@ -115,3 +116,22 @@ test('xương nhìn nghiêng: tấm riêng một mặt, có bên, ghi hướng n
 test('dụng cụ nhìn nghiêng đổi bên thì soi gương, đổi về thì y như cũ; độ dài vít hỏng thì từ chối',()=>{const n=timNen('cang-chan-nghieng'),P=voi(n,du(n),'P'),T=doiBen(n,P,'T'),q=(S,t)=>S.items.find(i=>i.t===t);
  assert.equal(q(T,'nepng').lat,!q(P,'nepng').lat);assert.equal(q(T,'dinhng').c,-q(P,'dinhng').c);assert.equal(q(T,'wireng').d,-q(P,'wireng').d);assert.equal(lopManh(n,doiBen(n,T,'P')),lopManh(n,P).replaceAll('rotate(-0)','rotate(0)'));
  const it={...q(P,'nepng'),id:1};assert.ok(hopLe({side:null,id:2,items:[it]}));for(const vd of[undefined,0,1e4,'x'])assert.ok(!hopLe({side:null,id:2,items:[{...it,vd}]}),String(vd))});
+
+const SAU=['cs-co-sau','cs-nguc-sau','cs-that-lung-sau'],NGH=['cs-co-nghieng','cs-nguc-nghieng','cs-that-lung-nghieng'];
+test('cột sống và sọ: hình đường giữa không bắt chọn bên nhưng có nhãn Phải, Trái; hình nghiêng thì bắt chọn',()=>{const x=(n,c)=>n.mat[0].nhan.find(q=>q[2]===c)?.[0];
+ for(const id of[...SAU,'so-tren']){const n=timNen(id),v=tepSvg(n,voi(n,[],null));assert.equal(n.ben,null);assert.ok(x(n,'Trái')<x(n,'Phải'),id);assert.match(v,/>Phải</);assert.match(v,/>Trái</);assert.doesNotMatch(v,/CHƯA CHỌN BÊN|scale\(-1,1\)/)}
+ for(const id of[...NGH,'so-ben']){const n=timNen(id);assert.throws(()=>tepSvg(n,voi(n,[],null)));assert.ok(x(n,'Sau')<x(n,'Trước'),id);assert.match(tepSvg(n,voi(n,[],'P')),/BÊN PHẢI/);assert.match(tepSvg(n,voi(n,[],'T')),/BÊN TRÁI/)}
+ assert.deepEqual(KHO[1].nen.filter(n=>n.nhom==='Cột sống').length,6);assert.deepEqual(KHO[1].nen.filter(n=>n.nhom==='Sọ não').length,2)});
+test('nhãn đốt sống đủ tầng, mỗi dụng cụ chọn tầng nào thì tới đúng ngang nhãn đó',()=>{const co=['C1','C2','C3','C4','C5','C6','C7','T1'],ng=Array.from({length:12},(_,i)=>'T'+(i+1)),tl=['L1','L2','L3','L4','L5','S1'];
+ for(const[ids,ds]of[[['cs-co-sau','cs-co-nghieng'],co],[['cs-nguc-sau','cs-nguc-nghieng'],ng],[['cs-that-lung-sau','cs-that-lung-nghieng'],tl]])for(const id of ids){const n=timNen(id),nhan=t=>n.mat[0].nhan.find(q=>q[2]===t);for(const t of ds)assert.ok(nhan(t),id+t);
+  for(const side of n.ben?['P','T']:[null]){const S={nen:id,side,id:9,items:[]};for(const t of['vitcung','vitcungng','long','bansong','tang'].filter(t=>n.manh.includes(t))){const it={t,id:1,...structuredClone(n.moi[t])};
+   for(const ten of cacTang(it,n,S)){sangTang(it,n,S,ten);assert.equal(tangCua(it,n,S),ten);const[a,b]=ten.split('-');if(t==='tang')assert.ok(Math.abs(nhan(a)[1]-it.y)<70,id+t+ten);if(b){const y=[nhan(a)[1],nhan(b)[1]].map(v=>v-9);assert.ok(it.y>y[0]&&it.y<y[1],id+ten)}assert.ok(hopLe({...S,items:[it]}))}}}}
+ assert.ok(cacTang({t:'long',...timNen('cs-that-lung-sau').moi.long},timNen('cs-that-lung-sau'),{items:[]}).includes('L5-S1'))});
+test('vít chân cung: thêm tiếp thì sang bên kia cùng đốt rồi xuống đốt dưới; đổi tầng giữ nguyên bên; đổi bên hình thì vẫn đúng tầng',()=>{const n=timNen('cs-that-lung-sau'),S={nen:n.id,side:null,id:9,items:[]};
+ for(let i=0;i<4;i++){const o=choTrong({t:'vitcung',id:i+1,...n.moi.vitcung},n,S);S.items.push(o)}assert.deepEqual(S.items.map(o=>[tangCua(o,n,S),o.x>450]),[['L4',true],['L4',false],['L5',true],['L5',false]]);
+ const a=sangTang(structuredClone(S.items[1]),n,S,'L2');assert.ok(a.x<450);assert.equal(tangCua(a,n,S),'L2');
+ const m=timNen('cs-that-lung-nghieng'),P={nen:m.id,side:'P',id:2,items:[{t:'vitcungng',id:1,...m.moi.vitcungng}]},T=doiBen(m,P,'T');assert.equal(tangCua(P.items[0],m,P),'L4');assert.equal(tangCua(T.items[0],m,T),'L4');
+ const o=[[m.id,0],[n.id,0]],G={nen:m.id,o,side:'T',id:3,items:[{t:'vitcung',id:1,x:900+832,y:10,a:0,k:1}]},g=tam(G);assert.deepEqual(cacKhe(G.items[0],g,G).map(k=>k.x>900&&k.x<1800),Array(12).fill(true));assert.match(tepSvg(g,G),/thắt lưng - cùng, bên trái|CÙNG, BÊN TRÁI/)});
+test('thanh dọc thứ hai ở hình nhìn sau nằm đối xứng; hình nghiêng thì không nhảy',()=>{const n=timNen('cs-nguc-sau'),a={t:'thanh',id:1,...n.moi.thanh,c:9},S={nen:n.id,side:null,id:3,items:[a]},b={...a,id:2};assert.ok(thanhKe(b,n,S));assert.deepEqual([b.x,b.x2,b.c],[900-a.x,900-a.x2,-9]);S.items.push(b);assert.ok(!thanhKe({...a,id:3},n,S));
+ const m=timNen('cs-nguc-nghieng');assert.ok(!thanhKe({t:'thanh',id:2,...m.moi.thanh},m,{nen:m.id,side:'P',items:[{t:'thanh',id:1,...m.moi.thanh}]}))});
+test('chữ trên vùng máu tụ đứng thẳng khi lật và xoay',()=>{const v=BOX.mautu({kg:1,lat:true,a:40});assert.match(v,/scale\(-1,1\) rotate\(-40\)/);for(const kg of[0,1,2,7,-3,1.5])for(const t of['mautu','rachso','napso','bansong'])assert.doesNotMatch(BOX[t]({kg}),/undefined|NaN/)});
