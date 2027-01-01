@@ -14,5 +14,5 @@ const ve=`<path d="${than}" fill="#fbeee4"/><path d="M176,90 ${nua}M724,90 C722,
 const lung=`<path d="${than}" fill="#fbeee4"/>`+vien+soft('M450,170 V800',5)+doi(soft('M408,300 C396,420 396,560 420,700')+soft('M214,690 C280,650 350,664 404,724',4)+soft('M300,300 C330,360 350,400 356,450')+soft('M196,1010 C280,1060 380,1050 446,1000',5))
  +'<circle cx="404" cy="756" r="6" fill="#8b918c"/><circle cx="496" cy="756" r="6" fill="#8b918c"/>'+soft('M450,846 V1000',5)
  +'<rect y="95" width="900" height="70" fill="url(#ve-mo)"/><rect y="0" width="900" height="96" fill="#fff"/>';
-const M=[...DS.filter(k=>!['wire','khung','loxuong'].includes(k))];M.splice(M.indexOf('cut'),0,'trocar');M.splice(M.indexOf('arrow'),0,'hmnt');
+const M=[...DS.filter(k=>!['wire','khung','loxuong','dutlia','momcut','nepbot','bang'].includes(k))];M.splice(M.indexOf('cut'),0,'trocar');M.splice(M.indexOf('arrow'),0,'hmnt');
 export default nen('thanh-bung','Bụng và lưng',[['Mặt trước',ve,[[92,600,'Phải'],[808,600,'Trái']]],['Mặt sau',lung,[[92,600,'Trái'],[808,600,'Phải']]]],[450,640],{ben:null,manh:M,them:{trocar:{x:450,y:500,a:0,k:1,mm:10},hmnt:{x:330,y:640,a:0,k:1}}});

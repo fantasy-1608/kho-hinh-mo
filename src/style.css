@@ -70,3 +70,6 @@ header .tro{font-weight:400}
 .chonkho{display:flex;background:var(--ctl);border-radius:6px;margin:14px 0 0}.chonkho button{flex:1;background:none;min-height:48px;font-size:16px}.chonkho button[aria-pressed=true]{background:var(--agar);color:#16191a}
 .tenkho{margin:22px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--sub);font-size:14px}.tenkho+h3{margin-top:6px}
 .the.rong{grid-column:span 2}
+/* Cột công cụ: hai cột biểu tượng trên máy tính, một hàng kéo ngang trên điện thoại */
+@media(min-width:761px){nav{display:grid;grid-template-columns:1fr 1fr;align-content:start;grid-auto-rows:max-content;gap:2px}nav button{height:100%}nav b{grid-column:1/-1}nav button{flex-direction:column;gap:4px;justify-content:flex-start;text-align:center;white-space:normal;font-size:13px;line-height:1.25;padding:6px 4px;min-height:76px}nav svg{width:42px;height:42px}}
+@media(max-width:760px){nav b{display:block;flex:none;align-self:center;max-width:76px;font-size:12px;line-height:1.2;padding:0 6px!important}nav button{max-width:104px;white-space:normal;line-height:1.15;align-items:center;text-align:center}}

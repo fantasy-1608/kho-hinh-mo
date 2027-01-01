@@ -18,6 +18,7 @@ Lệnh: `pnpm test`, `pnpm run build`. `docs/` là bản để đưa lên web, s
 
 - Hai kho (chốt 01/01/2027): **Tổng quát** và **CTCH**, khai báo ở `KHO` trong `src/nen/index.js`. Nhóm trong kho lấy từ `nhom`. Hình ngoài da dùng chung `da.js`; mặt sau thường là đường viền mặt trước lật ngang.
 - Tổng 21 tấm: 7 tấm ngoài da hai mặt (cánh tay, cẳng tay, bàn tay, đùi, cẳng chân, bàn chân, bụng và lưng), 10 tấm xương, 4 tấm trong bụng. Cột công cụ chia nhóm theo `NHOM` trong `manh.js`.
+- `manh-them.js`: mảnh cho hình ngoài da (vết thương nặng, mỏm cụt, dẫn lưu, che phủ, nẹp bột), tự nhập vào `manh.js` và mọi tấm dùng `da.js`. `rg` là bề rộng, `lo` là độ loe của phần che. Tên mảnh mới phải có trong `NHOM`.
 - Mảnh có trường số mới thì thêm tên trường vào `SO` trong `hinh.js` để tệp mẫu hỏng bị từ chối.
 - Đường mổ, đường khâu, vết rách uốn cong bằng `c` (độ vồng ở giữa, 0 là thẳng).
 

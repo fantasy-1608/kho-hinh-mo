@@ -28,8 +28,9 @@ const canh=khoi([CANH]);
 const canhTruoc=canh+net('M880,236 C790,214 700,244 600,214',4.5)+net('M652,252 C610,330 560,420 486,520',4)+net('M634,512 C690,462 760,452 850,474',4.5)+net('M396,580 C386,670 398,770 432,850')+net('M560,600 C556,700 546,780 528,856')+net('M326,918 Q452,962 576,908',4.5)+net('M470,900 C474,930 470,960 462,990')+ria;
 const canhSau=lat(canh+net('M860,330 C770,286 680,262 590,232',4.5)+net('M590,236 C560,340 520,440 430,540',4)+net('M634,512 C680,486 740,500 800,540',4)+net('M452,540 C446,640 448,720 456,790')+net('M400,600 C392,690 404,760 430,820',3,'#d9bfb0')+net('M530,600 C532,690 516,760 490,820',3,'#d9bfb0')+net('M416,930 C430,900 480,900 494,932 C504,966 480,996 456,996 C430,996 406,966 416,930',4)+net('M396,1030 Q456,1052 516,1030')+ria);
 
+// Bàn tay: đứt lìa, mỏm cụt, băng, nẹp mặc định vừa một ngón; kéo nút bên cạnh để rộng ra cả bàn.
 export default [
- nen('canh-tay','Cánh tay',[['Mặt trước',canhTruoc,[[190,700,'Ngoài'],[654,860,'Trong']]],['Mặt sau',canhSau,[[710,700,'Ngoài'],[246,860,'Trong']]]],[450,680],{huong:'Vai ở trên'}),
- nen('cang-tay','Cẳng tay',[['Mặt trước (lòng)',cangLong,[[720,700,'Quay'],[200,700,'Trụ']]],['Mặt sau (mu)',cangMu,[[180,700,'Quay'],[710,700,'Trụ']]]],[456,640],{huong:'Bàn tay ở trên'}),
- nen('ban-tay','Bàn tay',[['Mặt lòng',tayLong,[[720,1000,'Quay'],[200,1000,'Trụ']]],['Mặt mu',tayMu,[[180,1000,'Quay'],[700,1000,'Trụ']]]],[460,760])
+ nen('canh-tay','Cánh tay',[['Mặt trước',canhTruoc,[[190,700,'Ngoài'],[654,860,'Trong']]],['Mặt sau',canhSau,[[710,700,'Ngoài'],[246,860,'Trong']]]],[450,680],{huong:'Vai ở trên',chi:{xa:1,rg:270}}),
+ nen('cang-tay','Cẳng tay',[['Mặt trước (lòng)',cangLong,[[720,700,'Quay'],[200,700,'Trụ']]],['Mặt sau (mu)',cangMu,[[180,700,'Quay'],[710,700,'Trụ']]]],[456,640],{huong:'Bàn tay ở trên',chi:{xa:-1,rg:330,sx:2,lo:1.8}}),
+ nen('ban-tay','Bàn tay',[['Mặt lòng',tayLong,[[720,1000,'Quay'],[200,1000,'Trụ']]],['Mặt mu',tayMu,[[180,1000,'Quay'],[700,1000,'Trụ']]]],[460,760],{them:{dutlia:{x:497,y:400,x2:497,y2:130,rg:94,lo:1.06,sx:1},momcut:{x:497,y:400,x2:497,y2:130,rg:94,lo:1.06},bang:{x:497,y:300,x2:497,y2:420,rg:108},nepbot:{x:497,y:190,x2:497,y2:700,rg:64}}})
 ];

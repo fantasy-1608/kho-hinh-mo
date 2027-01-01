@@ -29,7 +29,7 @@ const muChan=lat(khoi([MU,...ngonCh])+NG.map(([a,b,w,k],i)=>mong(a,b,k*.7)+net(n
  +net('M344,884 C364,876 374,904 358,924',4)+net('M584,836 C564,828 554,858 570,878',4)+net('M384,886 Q456,914 536,876',4));
 
 export default [
- nen('dui','Đùi',[['Mặt trước',duiTruoc,[[130,700,'Ngoài'],[654,960,'Trong']]],['Mặt sau',duiSau,[[770,700,'Ngoài'],[246,960,'Trong']]]],[440,640],{huong:'Háng ở trên'}),
- nen('cang-chan','Cẳng chân',[['Mặt trước',chanTruoc,[[170,700,'Mác'],[700,700,'Chày']]],['Mặt sau',chanSau,[[730,700,'Mác'],[200,700,'Chày']]]],[440,560],{huong:'Gối ở trên'}),
- nen('ban-chan','Bàn chân',[['Mặt mu',muChan,[[180,760,'Trong'],[700,760,'Ngoài']]],['Mặt gan',ganChan,[[720,760,'Trong'],[200,760,'Ngoài']]]],[450,620])
+ nen('dui','Đùi',[['Mặt trước',duiTruoc,[[130,700,'Ngoài'],[654,960,'Trong']]],['Mặt sau',duiSau,[[770,700,'Ngoài'],[246,960,'Trong']]]],[440,640],{huong:'Háng ở trên',chi:{xa:1,rg:400}}),
+ nen('cang-chan','Cẳng chân',[['Mặt trước',chanTruoc,[[170,700,'Mác'],[700,700,'Chày']]],['Mặt sau',chanSau,[[730,700,'Mác'],[200,700,'Chày']]]],[440,560],{huong:'Gối ở trên',chi:{xa:1,rg:330,sx:2}}),
+ nen('ban-chan','Bàn chân',[['Mặt mu',muChan,[[180,760,'Trong'],[700,760,'Ngoài']]],['Mặt gan',ganChan,[[720,760,'Trong'],[200,760,'Ngoài']]]],[450,620],{chi:{xa:-1,rg:310,lo:1.5}})
 ];

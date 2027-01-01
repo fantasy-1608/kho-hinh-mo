@@ -1,6 +1,7 @@
 import {W,H,r1,esc} from './khung.js';
 import {LINE,BOX,size,holes,UON,VET,isL,isB,NAME,NHOM} from './manh.js';
-import {lopNen,lopManh,lopChu,tepSvg,thieuBen,daDuyet,tenBen,hopLe,rong,coAnh,guong,doiBen} from './hinh.js';
+import {SIZE} from './manh-them.js';
+import {lopNen,lopManh,lopChu,tepSvg,thieuBen,daDuyet,tenBen,hopLe,rong,coAnh,guong,doiBen,XA} from './hinh.js';
 import {KHO,timNen,khoCua} from './nen/index.js';
 import {taoMau,docMau,tuMau,mauHopLe,doiMaCu} from './mau.js';
 
@@ -35,15 +36,18 @@ const bar=canhBao=>{const it=get(),B=$('bar'),b=document.createElement('div'),p=
  if(it.t==='trocar'){const C=[5,10,12];add('Đổi cỡ',()=>{it.mm=C[(C.indexOf(it.mm)+1)%3]})}
  if(it.t==='dinh')add('Đổi chốt',()=>{it.ct=(it.ct+3)%4});
  if(it.t==='khung'){add('Bớt đinh',()=>{it.ch--},it.ch<=2);add('Thêm đinh',()=>{it.ch++},it.ch>=8);add('Đổi phía',()=>{it.d=-it.d})}
+ if(it.t==='dutlia')add(it.sx===2?'Một xương':'Hai xương',()=>{it.sx=it.sx===2?1:2});
+ if(it.t==='logan')add(['Chỉ gân','Chỉ mạch','Chỉ thần kinh','Cả ba'][it.kg||0],()=>{it.kg=((it.kg||0)+1)%4});
  if(it.t==='khop')add(it.tp?'Sang bán phần':'Sang toàn phần',()=>{it.tp=it.tp?0:1});
  if(it.t==='text'){const C=[24,34,48];add('Cỡ chữ',()=>{it.co=C[(C.indexOf(it.co||34)+1)%3]})}
- if(isB(it)&&!['head','trocar','straight','luoi','clip'].includes(it.t))add('Lật',()=>{it.lat=!it.lat});
+ if(isB(it)&&!['head','trocar','straight','luoi','clip','gac'].includes(it.t))add('Lật',()=>{it.lat=!it.lat});
  add('Nhân đôi',()=>{const o=structuredClone(it);o.id=S.id++;if(o.p)o.p=o.p.map(q=>[q[0]+30,q[1]+30]);else{o.x+=30;o.y+=30;if('x2'in o){o.x2+=30;o.y2+=30}}if(o.s)o.s=o.id;S.items.push(o);sel=o.id});
  add('Ra sau',()=>{S.items=[it,...S.items.filter(x=>x!==it)]});
  add('Xóa',()=>{S.items=S.items.filter(x=>x!==it);sel=null});
- p.textContent='n'in it?'Chạm lỗ nẹp để đặt hoặc bỏ vít.':UON.includes(it.t)?'Kéo nút ở giữa để uốn cong, hai nút đầu để đổi hướng.':isL(it)?'Kéo hai nút vàng để đổi hướng và độ dài.':isB(it)&&it.t!=='head'?'Nút trên để xoay, nút dưới để đổi cỡ.':'Kéo để dời chỗ.'};
+ p.textContent='n'in it?'Chạm lỗ nẹp để đặt hoặc bỏ vít.':it.rg?'Nút bên cạnh chỉnh bề rộng, hai đầu chỉnh hướng.':UON.includes(it.t)?'Kéo nút ở giữa để uốn cong, hai nút đầu để đổi hướng.':isL(it)?'Kéo hai nút vàng để đổi hướng và độ dài.':isB(it)&&it.t!=='head'?'Nút trên để xoay, nút dưới để đổi cỡ.':'Kéo để dời chỗ.'};
 
-const ICON={dinh:['-10 -60 220 220',{x:20,y:20,x2:180,y2:80,ct:3}],khung:['-20 -30 260 260',{x:20,y:20,x2:220,y2:20,d:140,ch:4}],thep:['-76 -56 152 152'],khop:['-290 -110 530 530',{tp:1}],luoi:['-106 -106 212 212'],noi:['0 0 120 120',{x:14,y:60,x2:106,y2:60}],volar:['-120 -210 240 440',{n:3,f:[0,1,2,3,7,8,9]}],straight:['-130 -190 260 380',{n:5,f:[0,1,3,4]}],head:['-34 -34 68 68'],frag:['-70 -60 140 130'],trocar:['-44 -44 88 88',{mm:10}],thung:['-46 -44 92 92'],clip:['-60 -56 120 120'],hmnt:['-60 -60 120 120'],
+const DOC={x:80,y:25,x2:80,y2:135},NGANG={x:20,y:95,x2:140,y2:65};
+const ICON={...Object.fromEntries(Object.entries(SIZE).map(([k,b])=>{const c=Math.max(b[2]-b[0],b[3]-b[1])+26;return[k,[`${(b[0]+b[2]-c)/2} ${(b[1]+b[3]-c)/2} ${c} ${c}`]]})),cua:['0 0 160 160',{...NGANG,c:6}],dutlia:['0 0 200 200',{x:110,y:100,x2:190,y2:100,rg:150}],momcut:['0 0 200 200',{x:70,y:100,x2:190,y2:100,rg:140}],danbinh:['0 0 220 220',{x:25,y:50,x2:100,y2:110,c:-20}],penrose:['0 0 160 160',{...NGANG,c:-16}],muiroi:['0 0 160 160',DOC],ghim:['0 0 160 160',DOC],bang:['0 0 200 200',{x:45,y:100,x2:155,y2:100,rg:84}],nepbot:['0 0 300 300',{x:40,y:150,x2:260,y2:150,rg:90}],dinh:['-10 -60 220 220',{x:20,y:20,x2:180,y2:80,ct:3}],khung:['-20 -30 260 260',{x:20,y:20,x2:220,y2:20,d:140,ch:4}],thep:['-76 -56 152 152'],khop:['-290 -110 530 530',{tp:1}],luoi:['-106 -106 212 212'],noi:['0 0 120 120',{x:14,y:60,x2:106,y2:60}],volar:['-120 -210 240 440',{n:3,f:[0,1,2,3,7,8,9]}],straight:['-130 -190 260 380',{n:5,f:[0,1,3,4]}],head:['-34 -34 68 68'],frag:['-70 -60 140 130'],trocar:['-44 -44 88 88',{mm:10}],thung:['-46 -44 92 92'],clip:['-60 -56 120 120'],hmnt:['-60 -60 120 120'],
  screw:['-20 -80 190 190',{x:16,y:-40,x2:140,y2:70}],wire:['0 0 200 200',{x:30,y:30,x2:175,y2:175}],fx:['0 0 160 160',{x:15,y:95,x2:145,y2:65,s:3}],cut:['0 0 160 160',{x:40,y:25,x2:120,y2:140}],matda:['-96 -96 192 192'],loxuong:['-96 -96 192 192'],xat:['-96 -96 192 192'],bam:['-96 -96 192 192'],rach:['0 0 160 160',{x:20,y:110,x2:140,y2:50,c:12}],khau:['0 0 160 160',{x:25,y:120,x2:135,y2:40}],drain:['0 0 200 200',{x:35,y:60,x2:165,y2:140}],arrow:['0 0 160 160',{x:25,y:125,x2:135,y2:35}],
  text:['0 0 100 100','<text x="50" y="70" font-size="56" font-weight="700" text-anchor="middle" fill="#16191a">A</text>'],pen:['0 0 100 100','<path d="M18,66C34,20 46,84 58,48S78,34 84,54" fill="none" stroke="#16191a" stroke-width="7" stroke-linecap="round"/>']};
 const icon=k=>{const[v,o]=ICON[k];return `<svg viewBox="${v}" aria-hidden="true">${typeof o==='string'?o:(LINE[k]||BOX[k])({t:k,...o})}</svg>`};
@@ -91,6 +95,7 @@ $('cv').onpointermove=e=>{if(!mode||!e.isPrimary)return;const[x,y]=pt(e),{o,k}=m
  if(k==='m'){const q=mode.ox;if(o.p)o.p=q.p.map(z=>[z[0]+dx,z[1]+dy]);else{o.x=Math.min(rong(nen)-10,Math.max(10,q.x+dx));o.y=Math.min(H-10,Math.max(10,q.y+dy));if('x2'in o){o.x2=q.x2+(o.x-q.x);o.y2=q.y2+(o.y-q.y)}}}
  else if(k==='1'){o.x=x;o.y=y}else if(k==='2'){o.x2=x;o.y2=y}
  else if(k==='c'){const L=Math.hypot(o.x2-o.x,o.y2-o.y)||1,c=((x-(o.x+o.x2)/2)*-(o.y2-o.y)+(y-(o.y+o.y2)/2)*(o.x2-o.x))/L;o.c=Math.abs(c)<6?0:Math.max(-300,Math.min(300,r1(c)))}
+ else if(k==='g'){const L=Math.hypot(o.x2-o.x,o.y2-o.y)||1;o.rg=Math.max(24,Math.min(760,Math.round(2*(Math.abs((x-o.x)*-(o.y2-o.y)+(y-o.y)*(o.x2-o.x))/L-XA))))}
  else if(k==='r'){let a=Math.atan2(y-o.y,x-o.x)*180/Math.PI+90;if(Math.abs(a-Math.round(a/90)*90)<3)a=Math.round(a/90)*90;o.a=a}
  else if(k==='s'){const b=size(o);o.k=r1(Math.min(VET.includes(o.t)?3.5:2,Math.max(VET.includes(o.t)?.3:.5,Math.hypot(x-o.x,y-o.y)/Math.hypot(b[2],b[3])))*10)/10}
  ve()};
