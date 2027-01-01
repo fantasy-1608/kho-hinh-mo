@@ -5,6 +5,7 @@ import {lopNen,lopManh,lopChu,tepSvg,thieuBen,daDuyet,tenBen,hopLe,rong,cao,coAn
 import {KHO,timNen,khoCua} from './nen/index.js';
 import {tam,cacO,gocCua,tenO,themO,boO,TOIDA} from './tam.js';
 import {taoMau,docMau,tuMau,mauHopLe,doiMaCu} from './mau.js';
+import {CO,khongDau,nut,timManh} from './tim.js';
 
 const $=i=>document.getElementById(i),KEY='kho-hinh-mo-2',KEYCU='kho-hinh-mo-1',KMAU='kho-hinh-mo-mau-1';
 const CHUNG=typeof MAU_CHUNG==='undefined'?[]:MAU_CHUNG.filter(mauHopLe);   // các tệp trong thư mục mau/
@@ -61,17 +62,22 @@ const ICON={so:['-34 -34 68 68',{stt:1}],do:['0 0 160 160',{x:20,y:95,x2:140,y2:
  screw:['-20 -80 190 190',{x:16,y:-40,x2:140,y2:70}],wire:['0 0 200 200',{x:30,y:30,x2:175,y2:175}],fx:['0 0 160 160',{x:15,y:95,x2:145,y2:65,s:3}],cut:['0 0 160 160',{x:40,y:25,x2:120,y2:140}],matda:['-96 -96 192 192'],loxuong:['-96 -96 192 192'],xat:['-96 -96 192 192'],bam:['-96 -96 192 192'],rach:['0 0 160 160',{x:20,y:110,x2:140,y2:50,c:12}],khau:['0 0 160 160',{x:25,y:120,x2:135,y2:40}],drain:['0 0 200 200',{x:35,y:60,x2:165,y2:140}],arrow:['0 0 160 160',{x:25,y:125,x2:135,y2:35}],
  text:['0 0 100 100','<text x="50" y="70" font-size="56" font-weight="700" text-anchor="middle" fill="#16191a">A</text>'],pen:['0 0 100 100','<path d="M18,66C34,20 46,84 58,48S78,34 84,54" fill="none" stroke="#16191a" stroke-width="7" stroke-linecap="round"/>']};
 const icon=(k,mm)=>{let[v,o]=ICON[k];if(mm)o={...o,mm};return `<svg viewBox="${v}" aria-hidden="true">${typeof o==='string'?o:(LINE[k]||BOX[k])({t:k,...o})}</svg>`};
-const CO=[5,10,12];   // cỡ trocar, mỗi cỡ một nút
 let nhomCC=null;
 const veRail=()=>{const n=xem&&nen.mat.length>1?gocCua(nen,xem-1):nen,ds=NHOM.map(([t,m])=>[t,m.filter(k=>n.manh.includes(k))]).filter(g=>g[1].length);   // nhìn gần hình nào thì chỉ hiện dụng cụ của hình đó
  const g=ds.find(g=>g[0]===nhomCC)||ds.find(g=>g[0]===n.dau)||ds[0];nhomCC=g[0];
- $('rail').innerHTML='<div class="cc" role="group" aria-label="Nhóm công cụ">'+ds.map(([t])=>`<button data-g="${t}" aria-pressed="${t===nhomCC}">${t}</button>`).join('')+'</div><div class="dd">'
-  +g[1].map(k=>k==='trocar'?CO.map(mm=>`<button data-k="trocar" data-mm="${mm}">${icon(k,mm)}Lỗ trocar ${mm}</button>`).join(''):`<button data-k="${k}">${icon(k)}${NAME[k]}</button>`).join('')+'</div>';
+ const nutCC=v=>v.map(({k,mm,ten})=>`<button data-k="${k}"${mm?` data-mm="${mm}"`:''}>${icon(k,mm)}${ten}</button>`).join(''),chu=$('timcc').value.trim();
+ if(chu){const v=timManh(chu,ds.flatMap(g=>g[1])),la=v.length?[]:timManh(chu,Object.keys(NAME));
+  $('ccnd').innerHTML=v.length?`<div class="dd">${nutCC(v)}</div>`:`<p class="khong" role="status">${la.length?`${la[0].ten} không dùng cho hình này.`:'Không thấy dụng cụ nào tên như vậy.'}</p>`}
+ else $('ccnd').innerHTML='<div class="cc" role="group" aria-label="Nhóm công cụ">'+ds.map(([t])=>`<button data-g="${t}" aria-pressed="${t===nhomCC}">${t}</button>`).join('')+`</div><div class="dd">${nutCC(g[1].flatMap(nut))}</div>`;
  $('rail').querySelector('[data-k=pen]')?.setAttribute('aria-pressed',pen)};
 const doi=(o,dx,dy)=>{o.x+=dx;o.y+=dy;if('x2'in o){o.x2+=dx;o.y2+=dy}};
 // Mảnh mới rơi vào hình đang nhìn gần; không thì vào hình đầu tiên có dùng loại mảnh đó. Hướng theo bên đang chọn.
 const manhMoi=(k,mm)=>{const co=nen.mat.map((_,i)=>gocCua(nen,i)),j=xem&&co.length>1?xem-1:Math.max(0,co.findIndex(n=>n.manh.includes(k))),n=co[j].moi[k]?co[j]:co.find(n=>n.moi[k]);
  const o={t:k,id:S.id++,...structuredClone(n.moi[k])};if(mm)o.mm=+mm;if(k==='fx')o.s=o.id;doi(o,j*W,0);return S.side==='T'?guong(o,nen):o};
+// Gõ là lọc ngay; Enter lấy dụng cụ đầu tiên, Esc xóa chữ đang tìm.
+$('timcc').oninput=()=>{veRail();$('rail').scrollTop=0};
+$('timcc').onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter'){e.preventDefault();const d=e.target.value.trim()&&$('ccnd').querySelector('[data-k]');if(d){d.click();e.target.blur()}}else if(e.key==='Escape'&&e.target.value){e.preventDefault();e.target.value='';veRail()}};
+$('stage').addEventListener('pointerdown',()=>$('timcc').blur());   // để phím Delete, hoàn tác tác động lên mảnh
 $('rail').onclick=e=>{const nh=e.target.closest('[data-g]')?.dataset.g;if(nh){nhomCC=nh;const x=$('rail').querySelector('.cc').scrollLeft;veRail();$('rail').querySelector('.cc').scrollLeft=x;$('rail').querySelector('.cc [aria-pressed=true]').focus({preventScroll:true});return}
  const{k,mm}=e.target.closest('[data-k]')?.dataset||{};if(!k)return;
  if(k==='pen'){pen=!pen;sel=null;all();return}
@@ -91,7 +97,7 @@ for(const t of['pointerup','pointercancel'])addEventListener(t,thaKeo);
 const trongKhung=e=>{const r=$('stage').getBoundingClientRect();return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom};
 
 let nenCu='';
-const all=()=>{danhSo(S);nen=tam(S);if(!nen.ben)S.side=null;const khoa=cacO(S).join('|');if(nenCu!==khoa){nenCu=khoa;xem=0;nhomCC=null;veXem();veRail();$('ten').textContent=nen.ten;$('phu').textContent=daDuyet(nen)?'':'Hình chưa được duyệt';$('side').hidden=!nen.ben;$('cv').setAttribute('aria-label','Hình đang chỉnh: '+nen.ten)}
+const all=()=>{danhSo(S);nen=tam(S);if(!nen.ben)S.side=null;const khoa=cacO(S).join('|');if(nenCu!==khoa){nenCu=khoa;xem=0;nhomCC=null;$('timcc').value='';veXem();veRail();$('ten').textContent=nen.ten;$('phu').textContent=daDuyet(nen)?'':'Hình chưa được duyệt';$('side').hidden=!nen.ben;$('cv').setAttribute('aria-label','Hình đang chỉnh: '+nen.ten)}
  draw();bar();ghi(KEY,S);$('undo').disabled=!past.length;$('redo').disabled=!next.length;
  for(const k of['P','T'])$('s'+k).setAttribute('aria-pressed',S.side===k);if(S.side)$('side').classList.remove('need');
  $('rail').querySelector('[data-k=pen]')?.setAttribute('aria-pressed',pen)};
@@ -138,7 +144,6 @@ let chon=[],nhomMo=null,khoMo=KHO[1];   // mở lần đầu ở kho CTCH
 const theMau=(n,ten,items,xoa,o)=>{const i=chon.push([n.id,items,o])-1,t=tam({nen:n.id,o});
  return `<div class="the${t.mat.length>1?' rong':''}"><button data-i="${i}"><svg viewBox="0 0 ${rong(t)} ${H}" aria-hidden="true">${nho(t,items)}</svg>${esc(ten)}</button>${xoa==null?'':`<button class="bo" data-x="${xoa}" aria-label="Xóa mẫu ${esc(ten)}">Xóa</button>`}</div>`};
 const nho=(n,items)=>{const T={nen:n.id,side:null,items};return `<image width="${rong(n)}" height="${H}" href="${esc(anh(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${rong(n)} ${H}" width="${rong(n)/3}" height="360">${lopNen(n,T)}${lopManh(n,T)}</svg>`))}"/>`};
-const khongDau=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
 const luoiNen=ds=>'<div class="luoi">'+ds.map(n=>theMau(n,n.ten,[])+CHUNG.filter(m=>m.nen===n.id).map(m=>theMau(n,m.ten,m.items,null,m.o)).join('')).join('')+'</div>';
 const CUATOI='Mẫu của tôi',nutNhom=(k,ds,dang)=>ds.map(t=>`<button data-${k}="${esc(t)}" aria-pressed="${t===dang}">${esc(t)}</button>`).join('');
 const luoiRieng=ds=>'<div class="luoi">'+ds.map(([m,i])=>theMau(timNen(m.nen),m.ten,m.items,i,m.o)).join('')+'</div>';

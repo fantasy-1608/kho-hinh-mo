@@ -21,6 +21,7 @@ Lệnh: `pnpm test`, `pnpm run build`. `docs/` là bản để đưa lên web, s
 - `manh-them.js`: mảnh cho hình ngoài da (vết thương nặng, mỏm cụt, dẫn lưu, che phủ, nẹp bột), tự nhập vào `manh.js` và mọi tấm dùng `da.js`. `rg` là bề rộng, `lo` là độ loe của phần che. Tên mảnh mới phải có trong `NHOM`.
 - `tam.js`: ghép nhiều hình (tối đa 4) cạnh nhau trong một ảnh, lưu ở `S.o`. `tam(S)` trả về đúng dạng một hình nền nên phần vẽ dùng chung. Chỉ hình có `ben` mới lật theo Phải/Trái; cả ảnh dùng chung một bên.
 - Chú thích số (`so`) và thước đo (`do`) có ở mọi hình, thêm tại `src/nen/index.js`. `danhSo` đánh lại số khi xóa; lời in dưới ảnh nên chiều cao ảnh lấy từ `cao(nen,S)`, không dùng thẳng `H`. Số đo do người dùng gõ, không phải tỉ lệ thật.
+- `tim.js`: ô tìm dụng cụ trong cột công cụ; tên gọi khác của từng mảnh ở `KHAC`, thêm mảnh mới thì nên thêm ở đây.
 - Mảnh có trường số mới thì thêm tên trường vào `SO` trong `hinh.js` để tệp mẫu hỏng bị từ chối.
 - Đường mổ, đường khâu, vết rách uốn cong bằng `c` (độ vồng ở giữa, 0 là thẳng).
 

@@ -5,6 +5,7 @@ import {NEN,KHO,timNen,khoCua} from '../src/nen/index.js';
 import {NAME,LINE,BOX,NHOM} from '../src/manh.js';
 import {tepSvg,hopLe,lopManh,doiBen,guong,cao,coAnh,danhSo} from '../src/hinh.js';
 import {taoMau,docMau,tuMau,mauHopLe,doiMaCu} from '../src/mau.js';
+import {timManh,KHAC} from '../src/tim.js';
 import {tam,themO,boO,cacO} from '../src/tam.js';
 const du=n=>n.manh.filter(k=>k!=='pen').map(k=>({t:k,...n.moi[k]}));
 const voi=(n,items,side)=>({...tuMau(n.id,items),side});
@@ -74,3 +75,8 @@ test('chỉ giữ một mặt: bụng chỉ còn mặt trước thì tiêu đề
 test('khuỷu và gối có đủ ngoài da và xương, đứng đúng thứ tự từ gốc chi ra ngọn',()=>{const v=(nhom,loai)=>KHO[1].nen.filter(n=>n.nhom===nhom&&n.loai===loai).map(n=>n.id);
  assert.deepEqual(v('Chi trên','Ngoài da'),['canh-tay','khuyu','cang-tay','ban-tay']);assert.deepEqual(v('Chi dưới','Ngoài da'),['dui','goi','cang-chan','ban-chan']);
  for(const i of['xuong-khuyu','xuong-goi']){const n=timNen(i);assert.equal(n.mat.length,2);assert.ok(KHO[1].nen.includes(n));assert.match(tepSvg(n,voi(n,[],'T')),/TRÁI/)}});
+
+test('tìm dụng cụ: không dấu, tên gọi khác, cỡ trocar; mọi dụng cụ đều tìm được bằng chính tên nó',()=>{const het=Object.keys(NAME),m=s=>timManh(s,het).map(n=>n.k);
+ assert.equal(m('vet rach')[0],'rach');assert.equal(m('Nẹp bột')[0],'nepbot');assert.ok(m('rouder').includes('roeder'));assert.ok(m('dan luu').includes('penrose'));assert.deepEqual(timManh('trocar 10',het).map(n=>n.mm),[10]);
+ assert.deepEqual(m('   '),[]);assert.deepEqual(m('zzz'),[]);assert.deepEqual(timManh('clip',['rach']),[]);
+ for(const k of het)assert.ok(m(NAME[k]).includes(k),k);for(const k of Object.keys(KHAC))assert.ok(NAME[k],k)});
