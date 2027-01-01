@@ -74,7 +74,7 @@ export const doiBen=(nen,S,side)=>({...S,side,items:(S.side==='T')!==(side==='T'
 // Không cho dựng tệp ảnh khi hình cần bên mà chưa chọn.
 export const coAnh=(nen,S)=>{const w=[1800,2700,3600,4200][nen.mat.length-1];return[w,Math.round(cao(nen,S)*w/rong(nen))]};
 export const tepSvg=(nen,S)=>{if(thieuBen(nen,S))throw new Error('Chưa chọn bên');const[w,h]=coAnh(nen,S);
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${rong(nen)} ${cao(nen,S)}" width="${w}" height="${h}">${lopNen(nen,S)}${lopManh(nen,S)}${lopChu(nen,S)}${daDuyet(nen)?'':chu(rong(nen)-24,44,20,400,'#4b534e','end','Bản thử, chưa duyệt')}</svg>`};
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${rong(nen)} ${cao(nen,S)}" width="${w}" height="${h}">${lopNen(nen,S)}${lopManh(nen,S)}${lopChu(nen,S)}</svg>`};
 
 const so=n=>Number.isFinite(n),SO=['rg','lo','sx','kg','mm','c','ct','ch','co','d','s','ng'],LOAI=Object.keys(NAME);
 // Dữ liệu đọc lại từ máy phải đúng dạng, sai thì bỏ chứ không vẽ hình hỏng.

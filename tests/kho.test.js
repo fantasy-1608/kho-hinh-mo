@@ -23,8 +23,7 @@ test('hình có bên: chưa chọn thì không xuất được, chọn rồi th�
  assert.match(p,/TAY PHẢI/);assert.doesNotMatch(p,/TAY TRÁI|translate\(900,0\)/);
  assert.match(t,/TAY TRÁI/);assert.doesNotMatch(t,/TAY PHẢI/);assert.match(t,/translate\(900,0\) scale\(-1,1\)/)});
 
-test('chưa duyệt thì ảnh phải in dòng chưa duyệt',()=>{for(const n of NEN){const s=S=>tepSvg(S,voi(S,[],S.ben?'P':null));
- assert.match(s({...n,the:{...n.the,nguoiDuyet:''}}),/chưa duyệt/);assert.doesNotMatch(s({...n,the:{nguoiDuyet:'A',ngayDuyet:'2027-01-02'}}),/chưa duyệt/)}});
+test('ảnh tải về không in dòng chưa duyệt',()=>{for(const n of NEN)assert.doesNotMatch(tepSvg(n,voi(n,[],n.ben?'P':null)),/chưa duyệt|Bản thử/)});
 
 test('mẫu không mang theo bên, lưu từ bên trái rồi mở lại vẫn đúng chỗ',()=>{for(const n of [timNen('dau-duoi-xuong-quay'),timNen('cang-tay')]){const goc=du(n),P=voi(n,goc,'P'),T=doiBen(n,P,'T'),m=docMau(JSON.stringify(taoMau(T,' Ca của tôi ')));
  assert.equal(m.ten,'Ca của tôi');assert.ok(!('side'in m));const L=tuMau(m.nen,m.items);assert.equal(L.side,null);assert.equal(lopManh(n,doiBen(n,L,'T')),lopManh(n,T));assert.equal(lopManh(n,L),lopManh(n,P))}});
