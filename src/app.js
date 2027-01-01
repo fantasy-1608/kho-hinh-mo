@@ -96,7 +96,7 @@ const pt=e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform($('cv').g
 $('cv').onpointerdown=e=>{if(mode||!e.isPrimary)return;const[x,y]=pt(e);try{$('cv').setPointerCapture(e.pointerId)}catch{}
  if(pen){mark();const o={t:'pen',id:S.id++,p:[[x,y]]};S.items.push(o);mode={k:'pen',o};return}
  const h=e.target.closest('[data-h]'),g=e.target.closest('[data-id]');
- if(h){mode={k:h.dataset.h,o:get(),x,y,snap:JSON.stringify(S)};return}
+ if(h){mode={k:h.dataset.h,o:get(),x,y,ox:structuredClone(get()),snap:JSON.stringify(S)};return}
  if(!g){if(sel){sel=null;draw();bar()}return}
  const id=+g.dataset.id,was=sel===id,o=S.items.find(i=>i.id===id),ho=e.target.closest('[data-hole]');
  if(!was){sel=id;draw();bar()}
@@ -106,11 +106,11 @@ $('cv').onpointermove=e=>{if(!mode||!e.isPrimary)return;const[x,y]=pt(e),{o,k}=m
  if(!mode.on){if(Math.hypot(x-mode.x,y-mode.y)<8)return;mode.on=true;past.push(mode.snap);next=[]}
  const dx=x-mode.x,dy=y-mode.y;
  if(k==='m'){const q=mode.ox;if(o.p)o.p=q.p.map(z=>[z[0]+dx,z[1]+dy]);else{o.x=Math.min(rong(nen)-10,Math.max(10,q.x+dx));o.y=Math.min(H-10,Math.max(10,q.y+dy));if('x2'in o){o.x2=q.x2+(o.x-q.x);o.y2=q.y2+(o.y-q.y)}}}
- else if(k==='1'){o.x=x;o.y=y}else if(k==='2'){o.x2=x;o.y2=y}
- else if(k==='c'){const L=Math.hypot(o.x2-o.x,o.y2-o.y)||1,c=((x-(o.x+o.x2)/2)*-(o.y2-o.y)+(y-(o.y+o.y2)/2)*(o.x2-o.x))/L;o.c=Math.abs(c)<6?0:Math.max(-300,Math.min(300,r1(c)))}
+ else if(k==='1'){o.x=mode.ox.x+dx;o.y=mode.ox.y+dy}else if(k==='2'){o.x2=mode.ox.x2+dx;o.y2=mode.ox.y2+dy}   // tính theo quãng kéo, vì nút có thể đứng cách đầu đường
+ else if(k==='c'){const L=Math.hypot(o.x2-o.x,o.y2-o.y)||1,c=(mode.ox.c??(o.t==='drain'?-.09*L:0))+(dx*-(o.y2-o.y)+dy*(o.x2-o.x))/L;o.c=Math.abs(c)<6?0:Math.max(-300,Math.min(300,r1(c)))}
  else if(k==='g'){const L=Math.hypot(o.x2-o.x,o.y2-o.y)||1;o.rg=Math.max(24,Math.min(760,Math.round(2*(Math.abs((x-o.x)*-(o.y2-o.y)+(y-o.y)*(o.x2-o.x))/L-XA))))}
  else if(k==='r'){let a=Math.atan2(y-o.y,x-o.x)*180/Math.PI+90;if(Math.abs(a-Math.round(a/90)*90)<3)a=Math.round(a/90)*90;o.a=a}
- else if(k==='s'){const b=size(o);o.k=r1(Math.min(VET.includes(o.t)?3.5:2,Math.max(VET.includes(o.t)?.3:.5,Math.hypot(x-o.x,y-o.y)/Math.hypot(b[2],b[3])))*10)/10}
+ else if(k==='s'){const v=VET.includes(o.t),k=mode.ox.k*Math.hypot(x-o.x,y-o.y)/(Math.hypot(mode.x-o.x,mode.y-o.y)||1);o.k=Math.round(Math.min(v?3.5:2,Math.max(.25,k))*100)/100}
  ve()};
 $('cv').onpointerup=$('cv').onpointercancel=e=>{if(!mode||!e.isPrimary)return;const m=mode;mode=null;
  if(m.moi&&(e.type==='pointercancel'||!trongKhung(e))){S=JSON.parse(past.pop());sel=null;all();return}   // kéo ra ngoài thì bỏ

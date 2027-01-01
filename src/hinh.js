@@ -13,16 +13,26 @@ const body=it=>{
  if(isB(it))return `<g transform="translate(${r1(it.x)},${r1(it.y)}) rotate(${r1(it.a)}) scale(${it.lat?-it.k:it.k},${it.k})">${BOX[it.t](it)}</g>`;
  if(it.t==='pen')return `<path d="M${it.p.map(q=>q.map(r1)).join('L')}" fill="none" stroke="${EDGE}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
  return `<g transform="translate(${r1(it.x)},${r1(it.y)})"><text text-anchor="middle" font-size="${it.co||34}" font-weight="700" font-family="${F}" fill="${EDGE}" stroke="#fff" stroke-width="9" paint-order="stroke" stroke-linejoin="round">${esc(it.w||' ')}</text></g>`};
-const hit=it=>isL(it)?`<path d="${duong(it)}" fill="none" stroke="transparent" stroke-width="58" stroke-linecap="round"/>`:it.t==='pen'?`<path d="M${it.p.join('L')}" fill="none" stroke="transparent" stroke-width="50"/>`:it.t==='text'?`<rect x="${it.x-Math.max(60,it.w.length*10)}" y="${it.y-44}" width="${Math.max(120,it.w.length*20)}" height="66" fill="transparent"/>`:it.t==='head'||it.t==='so'?`<circle cx="${it.x}" cy="${it.y}" r="34" fill="transparent"/>`:'';
-const knob=(x,y,h)=>`<g data-h="${h}" style="cursor:pointer"><circle cx="${r1(x)}" cy="${r1(y)}" r="46" fill="transparent"/><circle cx="${r1(x)}" cy="${r1(y)}" r="17" fill="#d8a24a" stroke="#16191a" stroke-width="4"/></g>`;
+const hit=it=>isL(it)?`<path d="${duong(it)}" fill="none" stroke="transparent" stroke-width="58" stroke-linecap="round"/>`:it.t==='pen'?`<path d="M${it.p.join('L')}" fill="none" stroke="transparent" stroke-width="50"/>`:it.t==='text'?`<rect x="${it.x-Math.max(60,it.w.length*10)}" y="${it.y-44}" width="${Math.max(120,it.w.length*20)}" height="66" fill="transparent"/>`:it.t==='head'||it.t==='so'?`<circle cx="${it.x}" cy="${it.y}" r="34" fill="transparent"/>`:nhoB(it)?vungB(it,14):'';
+// Mảnh nhỏ: chạm vào là kéo đi, nên có vùng bắt rộng hơn nét vẽ và nút chỉnh đứng hẳn ra ngoài.
+const nhoB=it=>{const b=size(it);return !('n'in it)&&Math.min(b[2]-b[0],b[3]-b[1])*it.k<190};
+const NGAN=240,nganL=it=>!it.rg&&Math.hypot(it.x2-it.x,it.y2-it.y)<NGAN;
+const khungB=(it,le)=>{const b=size(it),d=le/it.k,m=36/it.k,x=(b[0]+b[2])/2,y=(b[1]+b[3])/2,w=Math.max(m,(b[2]-b[0])/2+d),h=Math.max(m,(b[3]-b[1])/2+d);return[x-w,y-h,x+w,y+h]};
+const vungB=(it,le)=>{const b=khungB(it,le);return `<path d="M${[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]].map(p=>loc(it,...p).map(r1)).join('L')}Z" fill="transparent"/>`};
+const quang=(x,y,h)=>`<circle data-h="${h}" cx="${r1(x)}" cy="${r1(y)}" r="46" fill="transparent" style="cursor:pointer"/>`;
+// Thứ tự chồng: vùng bắt của nút ở dưới, vùng kéo mảnh ở giữa, nút vàng nhìn thấy ở trên.
+const chong=(it,nut,vung)=>nut.map(n=>quang(...n)).join('')+(vung?`<g data-id="${it.id}" style="cursor:move">${vung}</g>`:'')+nut.map(n=>knob(...n)).join('');
+const knob=(x,y,h)=>`<g data-h="${h}" style="cursor:pointer"><circle cx="${r1(x)}" cy="${r1(y)}" r="17" fill="#d8a24a" stroke="#16191a" stroke-width="4"/></g>`;
 const loc=(it,x,y)=>{if(it.lat)x=-x;const a=it.a*Math.PI/180;return[it.x+it.k*(x*Math.cos(a)-y*Math.sin(a)),it.y+it.k*(x*Math.sin(a)+y*Math.cos(a))]};
 // Nút chỉnh bề rộng: ở mép ngoài, ngay mặt cắt (đứt lìa, mỏm cụt) hoặc giữa đường (băng, nẹp bột).
 export const XA=30;
 const canh=it=>{const q=cong(it,['dutlia','momcut'].includes(it.t)?0:.5),d=it.rg/2+XA;return[q.x+q.nx*d,q.y+q.ny*d]};
-const handles=it=>{if(isL(it))return knob(it.x,it.y,'1')+knob(it.x2,it.y2,'2')+(UON.includes(it.t)?knob(cong(it,.5).x,cong(it,.5).y,'c'):'')+(it.rg?knob(...canh(it),'g'):'');
+const handles=it=>{
+ if(isL(it)){const g=nganL(it),L=Math.hypot(it.x2-it.x,it.y2-it.y)||1,e=g?38:0,ux=(it.x2-it.x)/L*e,uy=(it.y2-it.y)/L*e,q=UON.includes(it.t)?cong(it,.5):null,d=g?54:0;
+  return chong(it,[[it.x-ux,it.y-uy,'1'],[it.x2+ux,it.y2+uy,'2'],...(q?[[q.x+q.nx*d,q.y+q.ny*d,'c']]:[]),...(it.rg?[[...canh(it),'g']]:[])],g?`<path d="${duong(it)}" fill="none" stroke="transparent" stroke-width="58" stroke-linecap="round"/>`:'')}
  if(!isB(it)||it.t==='head'||it.t==='so')return '';
- const b=size(it),c=[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]].map(p=>loc(it,...p).map(r1));
- return `<path d="M${c.join('L')}Z" fill="none" stroke="#8a5608" stroke-width="3" stroke-dasharray="10 8" pointer-events="none"/>`+knob(...loc(it,(b[0]+b[2])/2,b[1]-44/it.k),'r')+knob(...loc(it,b[2],b[3]),'s')};
+ const nho=nhoB(it),b=size(it),v=nho?khungB(it,14):b,z=nho?30/it.k:0,c=[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]].map(p=>loc(it,...p).map(r1));
+ return `<path d="M${c.join('L')}Z" fill="none" stroke="#8a5608" stroke-width="3" stroke-dasharray="10 8" pointer-events="none"/>`+chong(it,[[...loc(it,(b[0]+b[2])/2,v[1]-44/it.k),'r'],[...loc(it,v[2]+z,v[3]+z),'s']],nho?vungB(it,14):'')};
 
 const chu=(x,y,s,w,f,an,t)=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" text-anchor="${an}" font-family="${F}" fill="${f}" stroke="#fff" stroke-width="8" paint-order="stroke">${esc(t)}</text>`;
 export const rong=nen=>W*nen.mat.length;

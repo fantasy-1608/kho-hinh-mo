@@ -65,3 +65,6 @@ test('chú thích số: xóa thì đánh lại, có lời thì in dưới ảnh 
  danhSo(S);assert.deepEqual(S.items.map(i=>i.stt),[1,3,2]);assert.ok(hopLe(S));const v=tepSvg(n,S);assert.match(v,/3\. Manh tràng/);assert.doesNotMatch(v,/<b>/);assert.ok(cao(n,S)>1080);
  const[w,h]=coAnh(n,S);assert.ok(Math.abs(h/w-cao(n,S)/900)<.001);assert.deepEqual(coAnh(n,{...S,items:[c(1,1,' ')]}),[1800,2160])});
 test('đổi bên thì số và chữ thước đo không bị lật ngược',()=>{const n=timNen('cang-tay'),S=doiBen(n,{nen:'cang-tay',side:'P',id:3,items:[{t:'so',id:1,stt:1,w:'a',x:300,y:5,a:0,k:1},{t:'do',id:2,w:'5 cm',x:200,y:300,x2:400,y2:300}]},'T');assert.ok(!S.items[0].lat);assert.match(lopManh(n,S),/5 cm/)});
+test('mảnh nhỏ: nút xoay, đổi cỡ đứng ngoài vùng kéo và vùng kéo nằm trên vùng bắt của nút',()=>{const n=timNen('xuong-ban-tay'),it={t:'frag',id:1,x:400,y:500,a:0,k:.5},v=lopManh(n,{side:'P',items:[it]},{sua:true,sel:1});
+ const nut=[...v.matchAll(/data-h="([rs])" style="[^"]*"><circle cx="([\d.]+)" cy="([\d.]+)"/g)];assert.equal(nut.length,2);for(const[,,x,y]of nut)assert.ok(Math.hypot(x-400,y-500)>60);
+ assert.ok(v.lastIndexOf('r="46"')<v.lastIndexOf('data-id="1"')&&v.lastIndexOf('data-id="1"')<v.lastIndexOf('<g data-h='))});
