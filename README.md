@@ -2,7 +2,7 @@
 
 Trang web tạo hình minh họa phẫu thuật 2D: chọn một tấm trống (mặt trước và mặt sau), kéo vết thương, đường mổ, dẫn lưu, dụng cụ vào cho đúng từng ca, tải ảnh PNG, JPEG hoặc SVG.
 
-Mở trang: https://fantasy-1608.github.io/kho-hinh-mo/
+Mở trang: https://hinhmo.vercel.app (bản dự phòng: https://fantasy-1608.github.io/kho-hinh-mo/). Đẩy lên nhánh `main` là cả hai tự cập nhật.
 
 - Chạy ngay trên trình duyệt, dùng được khi mất mạng sau lần mở đầu tiên.
 - Không có máy chủ, không thu thập dữ liệu, không có ô nhập thông tin người bệnh.
