@@ -39,3 +39,4 @@ Lệnh: `pnpm test`, `pnpm run build`. `docs/` là bản để đưa lên web, s
 - **Nguồn hình:** tự vẽ bằng mã. Không lấy hình AO hay sách phẫu thuật (bản quyền).
 - **Chốt 01/01/2027:** bỏ phần dò HIS, đoạn tường trình soạn sẵn, sổ đo thời gian.
 - Bản thử 31/12/2026 nằm ở `luu-tru/`.
+- **Tấm ngoài da phải nhìn ra ngay (góp ý 01/01/2027):** mỗi tấm chi vẽ kèm mốc quen mắt (cổ ngực, khung chậu, bàn tay, bàn chân), chừa khoảng trắng giữa hai mặt. Không cắt cụt chỉ còn một đoạn chi.
