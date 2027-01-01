@@ -9,18 +9,20 @@
 <div id="app">
 <header>
 <h1><span id="ten"></span><small id="phu"></small></h1>
-<button id="mo">Kho hình</button>
+<button id="mo">Kho hình</button><button id="moghep">Ghép hình</button>
 <div class="side" id="side" role="group" aria-label="Chọn bên"><button id="sP" aria-pressed="false">Phải</button><button id="sT" aria-pressed="false">Trái</button></div>
 <button id="undo" aria-label="Hoàn tác" title="Hoàn tác">↶</button><button id="redo" aria-label="Làm lại" title="Làm lại">↷</button><button id="them" aria-label="Lưu mẫu" title="Lưu mẫu">⋯</button>
 <button id="exp" class="main">Tải ảnh</button>
 </header>
 <nav id="rail" aria-label="Mảnh rời"></nav>
-<div id="stage"><svg id="cv" viewBox="0 0 900 1080" role="img" aria-label="Hình đang chỉnh"><g id="l1"></g><g id="l2"></g><g id="l3" pointer-events="none"></g></svg><div id="xem" role="group" aria-label="Phần đang xem"></div></div>
+<div id="stage"><svg id="cv" viewBox="0 0 900 1080" role="img" aria-label="Hình đang chỉnh"><defs><clipPath id="cat-xem"><rect id="o-xem" width="900" height="1080"/></clipPath></defs><g id="l1"></g><g id="l2"></g><g id="l3" pointer-events="none"></g></svg><div id="xem" role="group" aria-label="Phần đang xem"></div></div>
 <div id="bar" aria-live="polite"></div>
 </div>
 <div id="bong" aria-hidden="true" hidden></div>
 
 <dialog id="kho" aria-labelledby="k1"><div class="dau"><h2 id="k1">Kho hình</h2><button data-dong>Đóng</button></div><input id="tim" type="search" aria-label="Tìm hình" placeholder="Tìm: cẳng tay, đùi, ruột thừa…" autocomplete="off"><div id="khoND"></div></dialog>
+
+<dialog id="ghep" aria-labelledby="g1"><div class="dau"><h2 id="g1">Ghép hình</h2><button data-dong>Đóng</button></div><div id="ghepND"></div></dialog>
 
 <dialog id="dlg" aria-labelledby="dh"><h2 id="dh">Ảnh đã xong</h2>
 <img id="png" alt="Ảnh vừa tạo"><p id="kiem"></p>

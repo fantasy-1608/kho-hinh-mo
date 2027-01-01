@@ -1,5 +1,6 @@
 // Dựng hình SVG từ trạng thái {side,items}. Không đụng tới màn hình nên kiểm thử được.
 import {W,H,r1,esc} from './khung.js';
+import {oHopLe,oCua} from './tam.js';
 import {EDGE,LINE,BOX,size,cong,duong,UON,isL,isB,NAME} from './manh.js';
 
 const F='system-ui,-apple-system,Arial,sans-serif';
@@ -25,22 +26,24 @@ const handles=it=>{if(isL(it))return knob(it.x,it.y,'1')+knob(it.x2,it.y2,'2')+(
 
 const chu=(x,y,s,w,f,an,t)=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" text-anchor="${an}" font-family="${F}" fill="${f}" stroke="#fff" stroke-width="8" paint-order="stroke">${esc(t)}</text>`;
 export const rong=nen=>W*nen.mat.length;
-// Tên vùng và bên ở góc trái, tên từng mặt ở dưới, nhãn hai bên.
-export const lopChu=(nen,S)=>{const t=S.side==='T',hai=nen.mat.length>1;
- return chu(24,48,38,700,nen.ben&&!S.side?'#b3261e':EDGE,'start',!nen.ben?nen.ten.toUpperCase():S.side?tenBen(nen,S.side).toUpperCase():'CHƯA CHỌN BÊN')
- +nen.mat.map((m,i)=>(hai?chu(i*W+W/2,84,28,600,EDGE,'middle',m.ten):chu(24,84,26,400,EDGE,'start',m.ten))+m.nhan.map(([x,y,n])=>chu(i*W+(t?W-x:x),y,26,600,EDGE,'middle',n)).join('')).join('')
+const coBen=(nen,m)=>m.lat??!!nen.ben;              // hình này có lật theo bên không
+// Tên vùng và bên ở góc trái, tên từng hình phía trên nó, nhãn hai bên.
+export const lopChu=(nen,S)=>{const hai=nen.mat.length>1,ben0=nen.ghep?nen.benDau:nen.ben,thieu=thieuBen(nen,S);
+ return chu(24,48,38,700,thieu?'#b3261e':EDGE,'start',thieu?'CHƯA CHỌN BÊN':(ben0?tenBen({ben:ben0},S.side):nen.ten).toUpperCase())
+ +nen.mat.map((m,i)=>{const t=S.side==='T'&&coBen(nen,m),g=m.goc,x0=i*W+W/2;
+  return(m.them?chu(x0,54,28,700,EDGE,'middle',g.ten+(g.ben&&!thieu?(S.side==='T'?' trái':' phải'):''))+chu(x0,86,22,400,EDGE,'middle',m.ten):hai?chu(x0,84,28,600,EDGE,'middle',m.ten):chu(24,84,26,400,EDGE,'start',m.ten))
+   +m.nhan.map(([x,y,n])=>chu(i*W+(t?W-x:x),y,26,600,EDGE,'middle',n)).join('')}).join('')
  +(hai&&nen.huong?chu(24,84,22,400,EDGE,'start',nen.huong):'')};
 
 // Nền chỉ vẽ lại khi đổi hình hoặc đổi bên; lúc kéo chỉ vẽ lại lớp mảnh. Nhờ vậy máy yếu vẫn mượt.
 export const lopNen=(nen,S)=>`<rect width="${rong(nen)}" height="${H}" fill="#fff"/>${nen.defs}<defs><clipPath id="ve-giay"><rect width="${W}" height="${H}"/></clipPath><clipPath id="ve-to"><rect width="${rong(nen)}" height="${H}"/></clipPath></defs>`
- +nen.mat.map((m,i)=>`<g transform="translate(${i*W},0)" clip-path="url(#ve-giay)"><g${S.side==='T'?` transform="translate(${W},0) scale(-1,1)"`:''}>${m.ve}</g></g>`).join('')
- +(nen.mat.length>1?`<path d="M${W},110V${H-30}" stroke="#d3d8d1" stroke-width="2"/>`:'');
+ +nen.mat.map((m,i)=>`<g transform="translate(${i*W},0)" clip-path="url(#ve-giay)"><g${S.side==='T'&&coBen(nen,m)?` transform="translate(${W},0) scale(-1,1)"`:''}>${m.ve}</g></g>`).join('')
+ +nen.mat.slice(1).map((_,i)=>`<path d="M${(i+1)*W},110V${H-30}" stroke="#d3d8d1" stroke-width="2"/>`).join('');
 export const lopManh=(nen,S,{sua=false,sel=null}={})=>{const o=sua&&S.items.find(i=>i.id===sel);
  const ds=S.items.map(it=>sua?`<g data-id="${it.id}">${hit(it)}${body(it)}</g>`:body(it)).join('');return sua?`<g clip-path="url(#ve-to)">${ds}</g>`+(o?handles(o):''):ds};
 
 // Tọa độ mảnh là đúng chỗ nhìn thấy. Đổi bên thì từng mảnh soi gương trong mặt của nó, nên mặt trước vẫn ở bên trái.
-const giua=it=>it.p?it.p.reduce((s,q)=>s+q[0],0)/it.p.length:isL(it)?(it.x+it.x2)/2:it.x;
-export const guong=(it,nen)=>{const i=Math.max(0,Math.min(nen.mat.length-1,Math.floor(giua(it)/W))),f=x=>(2*i+1)*W-x,o=structuredClone(it);
+export const guong=(it,nen)=>{const i=oCua(it,nen.mat.length),f=x=>(2*i+1)*W-x,o=structuredClone(it);if(!coBen(nen,nen.mat[i]))return o;
  if(o.p){o.p=o.p.map(([x,y])=>[f(x),y]);return o}
  o.x=f(o.x);if(isL(o)){o.x2=f(o.x2);if('c'in o)o.c=-o.c;if('d'in o)o.d=-o.d;if(o.t==='drain'&&!('c'in o))o.c=.09*Math.hypot(o.x2-o.x,o.y2-o.y)}
  else if(isB(o)){o.a=-o.a;if(o.t!=='trocar')o.lat=!o.lat}
@@ -48,10 +51,10 @@ export const guong=(it,nen)=>{const i=Math.max(0,Math.min(nen.mat.length-1,Math.
 export const doiBen=(nen,S,side)=>({...S,side,items:(S.side==='T')!==(side==='T')?S.items.map(i=>guong(i,nen)):S.items});
 
 // Không cho dựng tệp ảnh khi hình cần bên mà chưa chọn.
-export const coAnh=nen=>nen.mat.length>1?[2700,1620]:[1800,2160];
+export const coAnh=nen=>[[1800,2160],[2700,1620],[3600,1440],[4200,1260]][nen.mat.length-1];
 export const tepSvg=(nen,S)=>{if(thieuBen(nen,S))throw new Error('Chưa chọn bên');const[w,h]=coAnh(nen);
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${rong(nen)} ${H}" width="${w}" height="${h}">${lopNen(nen,S)}${lopManh(nen,S)}${lopChu(nen,S)}${daDuyet(nen)?'':chu(rong(nen)-24,44,20,400,'#4b534e','end','Bản thử, chưa duyệt')}</svg>`};
 
 const so=n=>Number.isFinite(n),SO=['rg','lo','sx','kg','mm','c','ct','ch','co','d','s'],LOAI=Object.keys(NAME);
 // Dữ liệu đọc lại từ máy phải đúng dạng, sai thì bỏ chứ không vẽ hình hỏng.
-export const hopLe=S=>!!S&&Array.isArray(S.items)&&[null,'P','T'].includes(S.side)&&so(S.id)&&S.items.every(i=>i&&LOAI.includes(i.t)&&(i.t==='pen'?Array.isArray(i.p)&&i.p.every(q=>so(q[0])&&so(q[1])):so(i.x)&&so(i.y)&&(!isL(i)||so(i.x2)&&so(i.y2)&&(!('c'in i)||so(i.c)))&&(!isB(i)||so(i.a)&&so(i.k))&&(i.t!=='text'||typeof i.w==='string')&&(!('n'in i)||so(i.n)&&i.n<=9&&Array.isArray(i.f))&&SO.every(k=>!(k in i)||so(i[k])&&Math.abs(i[k])<1e5)&&(i.t!=='trocar'||so(i.mm))&&(!['dutlia','momcut','bang','nepbot'].includes(i.t)||i.rg>=20&&i.rg<=800)&&(i.t!=='khung'||so(i.d)&&i.ch>=2&&i.ch<=8)));
+export const hopLe=S=>!!S&&oHopLe(S.o)&&Array.isArray(S.items)&&[null,'P','T'].includes(S.side)&&so(S.id)&&S.items.every(i=>i&&LOAI.includes(i.t)&&(i.t==='pen'?Array.isArray(i.p)&&i.p.every(q=>so(q[0])&&so(q[1])):so(i.x)&&so(i.y)&&(!isL(i)||so(i.x2)&&so(i.y2)&&(!('c'in i)||so(i.c)))&&(!isB(i)||so(i.a)&&so(i.k))&&(i.t!=='text'||typeof i.w==='string')&&(!('n'in i)||so(i.n)&&i.n<=9&&Array.isArray(i.f))&&SO.every(k=>!(k in i)||so(i[k])&&Math.abs(i[k])<1e5)&&(i.t!=='trocar'||so(i.mm))&&(!['dutlia','momcut','bang','nepbot'].includes(i.t)||i.rg>=20&&i.rg<=800)&&(i.t!=='khung'||so(i.d)&&i.ch>=2&&i.ch<=8)));

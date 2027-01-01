@@ -52,9 +52,9 @@ nav button{flex:none;flex-direction:column;gap:2px;font-size:13px;min-height:66p
 
 /* ---------- Kho hình ---------- */
 header .tro{font-weight:400}
-#kho{width:min(980px,calc(100vw - 24px))}
-#kho h3{font-size:16px;margin:18px 0 8px}
-#kho .dau{display:flex;align-items:center;gap:12px}#kho .dau h2{flex:1;margin:0}
+#kho,#ghep{width:min(980px,calc(100vw - 24px))}
+#kho h3,#ghep h3{font-size:16px;margin:18px 0 8px}
+dialog .dau{display:flex;align-items:center;gap:12px}dialog .dau h2{flex:1;margin:0}
 .luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
 .the{position:relative}
 .the>button:first-child{width:100%;height:100%;background:none;border:1px solid var(--line);padding:6px;white-space:normal;text-align:left;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.3}
@@ -73,3 +73,6 @@ header .tro{font-weight:400}
 /* Cột công cụ: hai cột biểu tượng trên máy tính, một hàng kéo ngang trên điện thoại */
 @media(min-width:761px){nav{display:grid;grid-template-columns:1fr 1fr;align-content:start;grid-auto-rows:max-content;gap:2px}nav button{height:100%}nav b{grid-column:1/-1}nav button{flex-direction:column;gap:4px;justify-content:flex-start;text-align:center;white-space:normal;font-size:13px;line-height:1.25;padding:6px 4px;min-height:76px}nav svg{width:42px;height:42px}}
 @media(max-width:760px){nav b{display:block;flex:none;align-self:center;max-width:76px;font-size:12px;line-height:1.2;padding:0 6px!important}nav button{max-width:104px;white-space:normal;line-height:1.15;align-items:center;text-align:center}}
+#ghep ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}#ghep li{display:flex;align-items:center;gap:10px;padding:4px 4px 4px 12px;border:1px solid var(--line);border-radius:6px;font-size:15px}#ghep li button{min-height:44px}
+#xem{max-width:calc(100% - 16px);overflow-x:auto}#xem button{flex:none}
+@media(min-width:761px){.nho{display:none}}@media(max-width:760px){#moghep{display:none}}

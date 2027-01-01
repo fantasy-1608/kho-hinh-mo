@@ -5,6 +5,7 @@ import {NEN,KHO,timNen,khoCua} from '../src/nen/index.js';
 import {NAME,LINE,BOX,NHOM} from '../src/manh.js';
 import {tepSvg,hopLe,lopManh,doiBen,guong} from '../src/hinh.js';
 import {taoMau,docMau,tuMau,mauHopLe,doiMaCu} from '../src/mau.js';
+import {tam,themO,boO,cacO} from '../src/tam.js';
 const du=n=>n.manh.filter(k=>k!=='pen').map(k=>({t:k,...n.moi[k]}));
 const voi=(n,items,side)=>({...tuMau(n.id,items),side});
 
@@ -51,3 +52,11 @@ test('tấm chi có đủ vết thương nặng và cách xử trí mới; bề 
  assert.equal(hopLe({side:null,id:1,items:[{t:'dutlia',x:1,y:1,x2:9,y2:9}]}),false)});
 test('tấm bụng: nhóm Mổ nội soi đứng đầu cột công cụ, trocar đủ cỡ vẽ đúng số',()=>{const n=timNen('thanh-bung');assert.equal(NHOM[0][0],'Mổ nội soi');for(const k of NHOM[0][1])assert.ok(n.manh.includes(k),k);
  for(const mm of[5,10,12])assert.match(BOX.trocar({mm}),new RegExp('>'+mm+'</text>'))});
+test('ghép hình: bụng thêm ruột thừa, bỏ mặt sau thì mảnh vẫn theo đúng hình của nó',()=>{const b={nen:'thanh-bung',side:null,id:9,items:[{t:'trocar',id:1,x:450,y:500,a:0,k:1,mm:10},{t:'bam',id:2,x:1300,y:500,a:0,k:1}]};
+ let S=themO(b,['hoi-manh-trang',0]);S.items.push({t:'cut',id:3,x:2200,y:500,x2:2300,y2:560,c:0});assert.ok(hopLe(S));let t=tam(S);assert.equal(t.mat.length,3);for(const k of['trocar','clip','thung'])assert.ok(t.manh.includes(k),k);
+ assert.match(tepSvg(t,S),/viewBox="0 0 2700 1080"/);assert.match(tepSvg(t,S),/ruột thừa/);
+ S=boO(S,1);assert.deepEqual(S.items.map(i=>[i.t,i.x]),[['trocar',450],['cut',1300]]);assert.equal(tam(S).mat.length,2);assert.doesNotMatch(tepSvg(tam(S),S),/Mặt sau/);
+ const m=docMau(JSON.stringify(taoMau(S,'a')));assert.deepEqual(m.o,S.o);assert.equal(boO(boO(S,0),0).o.length,1)});
+test('ghép hình có bên với hình không bên: bắt chọn bên, chỉ hình có bên bị lật',()=>{const S=themO({nen:'thanh-bung',side:null,id:3,items:[{t:'bam',id:1,x:300,y:5,a:0,k:1}]},['ben',0]),t=tam(S);assert.throws(()=>tepSvg(t,S));
+ S.items.push({t:'bam',id:2,x:2000,y:5,a:0,k:1});const T=doiBen(t,S,'T');assert.deepEqual(T.items.map(i=>i.x),[300,2500]);const v=tepSvg(t,T),dem=x=>x.split('translate(900,0) scale(-1,1)').length;assert.equal(dem(v),dem(tepSvg(t,{...S,side:'P'}))+1);assert.match(v,/Vùng bẹn trái/)});
+test('danh sách hình ghép hỏng thì từ chối',()=>{for(const o of[[],[['la',0]],[['ben',3]],[['ben',0],['ben',0]],'x'])assert.equal(hopLe({side:null,id:1,items:[],o}),false)});
