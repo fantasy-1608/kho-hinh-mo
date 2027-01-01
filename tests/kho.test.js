@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readdirSync,readFileSync} from 'node:fs';
 import {NEN,KHO,timNen,khoCua} from '../src/nen/index.js';
 import {NAME,LINE,BOX,NHOM} from '../src/manh.js';
-import {tepSvg,hopLe,lopManh,doiBen,guong} from '../src/hinh.js';
+import {tepSvg,hopLe,lopManh,doiBen,guong,cao,coAnh,danhSo} from '../src/hinh.js';
 import {taoMau,docMau,tuMau,mauHopLe,doiMaCu} from '../src/mau.js';
 import {tam,themO,boO,cacO} from '../src/tam.js';
 const du=n=>n.manh.filter(k=>k!=='pen').map(k=>({t:k,...n.moi[k]}));
@@ -50,7 +50,7 @@ test('hai kho: Tổng quát và CTCH, mỗi hình nằm đúng một kho',()=>{a
  assert.equal(khoCua('ben').ten,'Tổng quát');assert.equal(khoCua('xuong-got').ten,'CTCH');assert.equal(khoCua('dui').ten,'CTCH')});
 test('tấm chi có đủ vết thương nặng và cách xử trí mới; bề rộng hỏng thì từ chối',()=>{for(const v of['canh-tay','cang-tay','ban-tay','dui','cang-chan','ban-chan'])for(const k of['cua','dapnat','dutlia','momcut','logan','hoaitu','bong','danbinh','penrose','vac','nepbot','ghim'])assert.ok(timNen(v).manh.includes(k),v+k);
  assert.equal(hopLe({side:null,id:1,items:[{t:'dutlia',x:1,y:1,x2:9,y2:9}]}),false)});
-test('tấm bụng: nhóm Mổ nội soi đứng đầu cột công cụ, trocar đủ cỡ vẽ đúng số',()=>{const n=timNen('thanh-bung');assert.equal(NHOM[0][0],'Mổ nội soi');for(const k of NHOM[0][1])assert.ok(n.manh.includes(k),k);
+test('tấm bụng mở sẵn nhóm có trocar; mọi hình mở sẵn một nhóm có thật',()=>{const co=t=>NHOM.find(g=>g[0]===t)?.[1];assert.ok(co(timNen('thanh-bung').dau).includes('trocar'));for(const n of NEN)assert.ok(co(n.dau)?.some(k=>n.manh.includes(k)),n.id);
  for(const mm of[5,10,12])assert.match(BOX.trocar({mm}),new RegExp('>'+mm+'</text>'))});
 test('ghép hình: bụng thêm ruột thừa, bỏ mặt sau thì mảnh vẫn theo đúng hình của nó',()=>{const b={nen:'thanh-bung',side:null,id:9,items:[{t:'trocar',id:1,x:450,y:500,a:0,k:1,mm:10},{t:'bam',id:2,x:1300,y:500,a:0,k:1}]};
  let S=themO(b,['hoi-manh-trang',0]);S.items.push({t:'cut',id:3,x:2200,y:500,x2:2300,y2:560,c:0});assert.ok(hopLe(S));let t=tam(S);assert.equal(t.mat.length,3);for(const k of['trocar','clip','thung'])assert.ok(t.manh.includes(k),k);
@@ -61,3 +61,7 @@ test('ghép hình có bên với hình không bên: bắt chọn bên, chỉ hì
  S.items.push({t:'bam',id:2,x:2000,y:5,a:0,k:1});const T=doiBen(t,S,'T');assert.deepEqual(T.items.map(i=>i.x),[300,2500]);const v=tepSvg(t,T),dem=x=>x.split('translate(900,0) scale(-1,1)').length;assert.equal(dem(v),dem(tepSvg(t,{...S,side:'P'}))+1);assert.match(v,/Vùng bẹn trái/)});
 test('danh sách hình ghép hỏng thì từ chối',()=>{for(const o of[[],[['la',0]],[['ben',3]],[['ben',0],['ben',0]],'x'])assert.equal(hopLe({side:null,id:1,items:[],o}),false)});
 test('nơ Roeder có ở mọi hình trong bụng, đứng trước clip',()=>{for(const v of['hoi-manh-trang','o-bung','duong-mat','ben']){const m=timNen(v).manh;assert.ok(m.includes('roeder')&&m.indexOf('roeder')<m.indexOf('clip'),v)}});
+test('chú thích số: xóa thì đánh lại, có lời thì in dưới ảnh và ảnh cao thêm, không có lời thì giữ cỡ',()=>{const n=timNen('hoi-manh-trang'),c=(id,stt,w)=>({t:'so',id,stt,w,x:100*id,y:100,a:0,k:1}),S={side:null,id:9,items:[c(1,1,'Gốc <b>'),c(3,99,'Manh tràng'),c(2,3,'')]};
+ danhSo(S);assert.deepEqual(S.items.map(i=>i.stt),[1,3,2]);assert.ok(hopLe(S));const v=tepSvg(n,S);assert.match(v,/3\. Manh tràng/);assert.doesNotMatch(v,/<b>/);assert.ok(cao(n,S)>1080);
+ const[w,h]=coAnh(n,S);assert.ok(Math.abs(h/w-cao(n,S)/900)<.001);assert.deepEqual(coAnh(n,{...S,items:[c(1,1,' ')]}),[1800,2160])});
+test('đổi bên thì số và chữ thước đo không bị lật ngược',()=>{const n=timNen('cang-tay'),S=doiBen(n,{nen:'cang-tay',side:'P',id:3,items:[{t:'so',id:1,stt:1,w:'a',x:300,y:5,a:0,k:1},{t:'do',id:2,w:'5 cm',x:200,y:300,x2:400,y2:300}]},'T');assert.ok(!S.items[0].lat);assert.match(lopManh(n,S),/5 cm/)});

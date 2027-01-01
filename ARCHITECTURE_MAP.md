@@ -14,12 +14,13 @@ Lệnh: `pnpm test`, `pnpm run build`. `docs/` là bản để đưa lên web, s
 
 ## Thêm hình
 - Hình nền mới: tạo trong `src/nen/`, thêm vào đúng kho trong `src/nen/index.js`. `mat` là danh sách mặt `{ten,ve,nhan}`, mỗi mặt khung 900×1080, vẽ theo bên phải; tấm hai mặt rộng 1800, mặt trước bên trái. `ben` là chữ in trước Phải/Trái, để `null` nếu không lật. Id gradient phải bắt đầu bằng `ve-`.
-- Mẫu mới: chỉnh trên trang, bấm ⋯ → Tải tệp mẫu, bỏ tệp vào `mau/` rồi gộp lại.
+- Mẫu mới: chỉnh trên trang, bấm Lưu → Tải tệp mẫu, bỏ tệp vào `mau/` rồi gộp lại.
 
-- Hai kho (chốt 01/01/2027): **Tổng quát** và **CTCH**, khai báo ở `KHO` trong `src/nen/index.js`. Nhóm trong kho lấy từ `nhom`. Hình ngoài da dùng chung `da.js`; mặt sau thường là đường viền mặt trước lật ngang.
-- Tổng 21 tấm: 7 tấm ngoài da hai mặt (cánh tay, cẳng tay, bàn tay, đùi, cẳng chân, bàn chân, bụng và lưng), 10 tấm xương, 4 tấm trong bụng. Cột công cụ chia nhóm theo `NHOM` trong `manh.js`.
+- Hai kho (chốt 01/01/2027): **Tổng quát** và **CTCH**, khai báo ở `KHO` trong `src/nen/index.js`. Vùng (`nhom`), lớp (`loai`) và nhóm công cụ mở sẵn (`dau`) gán tại `xep(...)` ở đó, đè lên `nhom` ghi trong từng hình. Hình ngoài da dùng chung `da.js`; mặt sau thường là đường viền mặt trước lật ngang.
+- Tổng 21 tấm: 7 tấm ngoài da hai mặt (cánh tay, cẳng tay, bàn tay, đùi, cẳng chân, bàn chân, bụng và lưng), 10 tấm xương, 4 tấm trong bụng. Cột công cụ chia nhóm theo `NHOM` trong `manh.js`, xếp theo trình tự ca mổ; mỗi mảnh nằm đúng một nhóm.
 - `manh-them.js`: mảnh cho hình ngoài da (vết thương nặng, mỏm cụt, dẫn lưu, che phủ, nẹp bột), tự nhập vào `manh.js` và mọi tấm dùng `da.js`. `rg` là bề rộng, `lo` là độ loe của phần che. Tên mảnh mới phải có trong `NHOM`.
 - `tam.js`: ghép nhiều hình (tối đa 4) cạnh nhau trong một ảnh, lưu ở `S.o`. `tam(S)` trả về đúng dạng một hình nền nên phần vẽ dùng chung. Chỉ hình có `ben` mới lật theo Phải/Trái; cả ảnh dùng chung một bên.
+- Chú thích số (`so`) và thước đo (`do`) có ở mọi hình, thêm tại `src/nen/index.js`. `danhSo` đánh lại số khi xóa; lời in dưới ảnh nên chiều cao ảnh lấy từ `cao(nen,S)`, không dùng thẳng `H`. Số đo do người dùng gõ, không phải tỉ lệ thật.
 - Mảnh có trường số mới thì thêm tên trường vào `SO` trong `hinh.js` để tệp mẫu hỏng bị từ chối.
 - Đường mổ, đường khâu, vết rách uốn cong bằng `c` (độ vồng ở giữa, 0 là thẳng).
 

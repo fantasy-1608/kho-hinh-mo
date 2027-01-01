@@ -1,5 +1,5 @@
 // Mảnh rời: dụng cụ, đường gãy, ghi chú. Thêm loại mới thì thêm ở đây.
-import {r1} from './khung.js';
+import {r1,esc} from './khung.js';
 import {taoThem,SIZE,TEN,UONTHEM} from './manh-them.js';
 const STEEL='#dde3e6',EDGE='#22282a';
 const holes=it=>it.t==='volar'?[[-66,-118],[-22,-130],[24,-141],[68,-150],[-46,-76],[0,-88],[46,-99],...Array.from({length:it.n},(_,i)=>[0,16+i*58])]:Array.from({length:it.n},(_,i)=>[0,(i-(it.n-1)/2)*58]);
@@ -30,6 +30,9 @@ const LINE={
   return `<g transform="translate(${r1(it.x)},${r1(it.y)}) rotate(${r1(ang(it))})"><rect x="-14" y="-9" width="${r1(L+28)}" height="18" rx="9" fill="#39424a" stroke="${EDGE}" stroke-width="3"/>${s}</g>`},
  noi:it=>{const L=len(it),n=Math.max(2,Math.round(L/14));let t='';for(let i=0;i<n;i++){const x=(i+.5)*L/n;t+=`M${r1(x-3)},-7V7M${r1(x+3)},-7V7`}return `<g transform="translate(${r1(it.x)},${r1(it.y)}) rotate(${r1(ang(it))})"><path d="M0,-13H${r1(L)}M0,13H${r1(L)}" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="M0,-13H${r1(L)}M0,13H${r1(L)}${t}" fill="none" stroke="#1d4f91" stroke-width="4" stroke-linecap="round"/></g>`},
  drain:it=>{const q=duong(it);return `<path d="${q}" fill="none" stroke="${EDGE}" stroke-width="19" stroke-linecap="round"/><path d="${q}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="${q}" fill="none" stroke="${EDGE}" stroke-width="5" stroke-dasharray="2 20"/>`},
+ // Thước đo: chữ luôn nằm ngang để dễ đọc.
+ do:it=>{const q=cong(it,0),d=`M${r1(it.x)},${r1(it.y)}L${r1(it.x2)},${r1(it.y2)}`+[[it.x,it.y],[it.x2,it.y2]].map(([x,y])=>`M${r1(x-q.nx*16)},${r1(y-q.ny*16)}L${r1(x+q.nx*16)},${r1(y+q.ny*16)}`).join(''),ngang=Math.abs(q.ny)>.5,k=ngang?(q.ny<0?1:-1):(q.nx>0?1:-1),e=ngang?30:0;
+  return `<path d="${d}" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="${d}" stroke="${EDGE}" stroke-width="5" stroke-linecap="round"/><text x="${r1((it.x+it.x2)/2+q.nx*k*(ngang?e:24))}" y="${r1((it.y+it.y2)/2+q.ny*k*e+(ngang?0:10))}" text-anchor="${ngang?'middle':'start'}" font-size="30" font-weight="700" font-family="system-ui,-apple-system,Arial,sans-serif" fill="${EDGE}" stroke="#fff" stroke-width="8" paint-order="stroke" stroke-linejoin="round">${esc(it.w||' ')}</text>`},
  arrow:it=>{const L=len(it);return `<g transform="translate(${r1(it.x)},${r1(it.y)}) rotate(${r1(ang(it))})"><path d="M0,0H${r1(L-20)}" stroke="#fff" stroke-width="15"/><path d="M0,0H${r1(L-20)}" stroke="${EDGE}" stroke-width="6"/><path d="M${r1(L)},0l-32,-16v32Z" fill="${EDGE}"/></g>`}};
 const LOANG='M-78,-6C-84,-40 -50,-62 -20,-56C6,-70 50,-64 62,-36C88,-22 84,20 62,34C50,62 14,58 -6,54C-40,66 -74,42 -78,-6Z';
 const RT=it=>it.mm<=5?22:it.mm>=12?34:29;   // cỡ vòng tròn theo cỡ trocar
@@ -40,6 +43,7 @@ const BOX={
  bam:()=>`<path d="${LOANG}" fill="#6d4a8f" fill-opacity=".28"/><path d="${LOANG}" transform="scale(.66)" fill="#4f2f78" fill-opacity=".34"/>`,volar:plate,straight:plate,
  frag:()=>`<path d="M-44,26L-20,-34L36,-22L46,20L4,38Z" fill="#f4f2e8" stroke="#b3261e" stroke-width="6" stroke-linejoin="round"/>`,
  head:()=>head(0,0),
+ so:it=>`<circle r="25" fill="#16191a" stroke="#fff" stroke-width="5"/><text y="11" font-size="31" font-weight="700" text-anchor="middle" font-family="system-ui,-apple-system,Arial,sans-serif" fill="#fff">${it.stt}</text>`,
  thep:()=>`<path d="M-58,-10Q0,14 58,-10M-58,6Q0,30 58,6" fill="none" stroke="${EDGE}" stroke-width="9" stroke-linecap="round"/><path d="M-58,-10Q0,14 58,-10M-58,6Q0,30 58,6" fill="none" stroke="${STEEL}" stroke-width="4" stroke-linecap="round"/><path d="M6,12q8,8 0,14t0,14t0,12" fill="none" stroke="${EDGE}" stroke-width="6" stroke-linecap="round"/>`,
  luoi:()=>{let g='';for(let x=-84;x<=84;x+=14)g+=`M${x},-58V58`;for(let y=-56;y<=56;y+=14)g+=`M-88,${y}H88`;return `<rect x="-92" y="-60" width="184" height="120" rx="24" fill="#eaf1fa" fill-opacity=".72" stroke="#1d4f91" stroke-width="4"/><path d="${g}" stroke="#1d4f91" stroke-width="1.6" stroke-opacity=".6"/>`},
  khop:it=>`<path d="M-16,-88C50,-96 92,-50 88,6C84,72 46,116 -10,118L-58,118L-84,10L-60,-30Z" fill="#fff"/>${it.tp?`<path d="M-50,-64A82,82 0 0 1 74,34L54,24A60,60 0 0 0 -37,-47Z" fill="#b9c4ca" stroke="${EDGE}" stroke-width="4" stroke-linejoin="round"/>`:''}<path d="M-20,6L-74,44L-112,40C-130,46 -152,60 -150,84C-146,170 -140,280 -134,390Q-126,406 -118,390C-112,290 -96,190 -64,112L-2,40Z" fill="${STEEL}" stroke="${EDGE}" stroke-width="5" stroke-linejoin="round"/><circle r="${it.tp?44:76}" fill="#eef2f4" stroke="${EDGE}" stroke-width="5"/><path d="M${it.tp?'-22,-18Q-8,-32 10,-30':'-44,-34Q-18,-60 18,-54'}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`,
@@ -56,9 +60,14 @@ const THEM=taoThem({cong,duong,len,ang,rnd});Object.assign(LINE,THEM.LINE);Objec
 const VET=['matda','loxuong','xat','bam',...Object.keys(SIZE)];   // được thu phóng rộng hơn dụng cụ
 const size=it=>SIZE[it.t]?SIZE[it.t]:it.t==='volar'?[-98,-188,98,66+(it.n-1)*58]:it.t==='straight'?[-38,-it.n*29-28,38,it.n*29+28]:it.t==='frag'?[-50,-40,52,44]:VET.includes(it.t)?[-84,-68,86,64]:it.t==='thep'?[-64,-18,64,56]:it.t==='luoi'?[-94,-62,94,62]:it.t==='khop'?[-156,-92,92,404]:it.t==='roeder'?[-24,-92,26,46]:it.t==='clip'?[-22,-42,22,42]:it.t==='hmnt'?[-46,-46,46,46]:it.t==='thung'?[-34,-32,36,34]:it.t==='trocar'?[-RT(it)-4,-RT(it)-4,RT(it)+4,RT(it)+4]:it.t==='trocarcam'?[-32,-136,38,12]:it.t==='trocarkhau'?[-32,-20,32,20]:[-22,-22,22,22];
 const isL=it=>it.t in LINE,isB=it=>it.t in BOX;
-const NAME={volar:'Nẹp mặt lòng',straight:'Nẹp thẳng',head:'Vít nhìn đầu',screw:'Vít nhìn ngang',wire:'Kim Kirschner',fx:'Đường gãy',frag:'Mảnh xương rời',cut:'Đường mổ, cắt',rach:'Vết rách',matda:'Mất da',loxuong:'Lộ xương',xat:'Trầy xước',bam:'Bầm tím',drain:'Dẫn lưu',khau:'Đường khâu',trocar:'Lỗ trocar',trocarcam:'Trocar đang cắm',trocarkhau:'Lỗ trocar đã khâu',clip:'Clip',roeder:'Nơ Roeder',dinh:'Đinh nội tủy',khung:'Khung ngoài',thep:'Chỉ thép',khop:'Khớp háng nhân tạo',luoi:'Lưới thoát vị',noi:'Miệng nối',thung:'Chỗ thủng',hmnt:'Hậu môn nhân tạo',arrow:'Mũi tên',text:'Chữ',pen:'Vẽ tay',...TEN};
+const NAME={volar:'Nẹp mặt lòng',straight:'Nẹp thẳng',head:'Vít nhìn đầu',screw:'Vít nhìn ngang',wire:'Kim Kirschner',fx:'Đường gãy',frag:'Mảnh xương rời',cut:'Đường mổ, cắt',rach:'Vết rách',matda:'Mất da',loxuong:'Lộ xương',xat:'Trầy xước',bam:'Bầm tím',drain:'Dẫn lưu',khau:'Đường khâu',trocar:'Lỗ trocar',trocarcam:'Trocar đang cắm',trocarkhau:'Lỗ trocar đã khâu',clip:'Clip',roeder:'Nơ Roeder',dinh:'Đinh nội tủy',khung:'Khung ngoài',thep:'Chỉ thép',khop:'Khớp háng nhân tạo',luoi:'Lưới thoát vị',noi:'Miệng nối',thung:'Chỗ thủng',hmnt:'Hậu môn nhân tạo',arrow:'Mũi tên',text:'Chữ',so:'Chú thích số',do:'Thước đo',pen:'Vẽ tay',...TEN};
 // Cột công cụ chia theo các nhóm này.
-const NHOM=[['Mổ nội soi',['trocar','trocarcam','trocarkhau']],['Vết thương',['rach','cua','dapnat','dutlia','matda','loxuong','logan','thung','xat','bam']],['Bỏng, nhiễm trùng',['bong','phongnuoc','hoaitu','loet','nhiemtrung']],['Xương gãy',['fx','frag']],
- ['Mổ và khâu',['cut','khau','muiroi','ghim','momcut','hmnt','noi','roeder','clip','luoi']],['Dẫn lưu',['drain','danbinh','penrose']],['Che phủ, bất động',['ghepda','vat','vac','gac','bang','nepbot']],
- ['Kết hợp xương',['volar','straight','screw','head','wire','dinh','thep','khung','khop']],['Ghi chú',['arrow','text','pen']]];
+const NHOM=[   // theo trình tự ca mổ; mỗi mảnh nằm đúng một nhóm
+ ['Tổn thương',['rach','cua','dapnat','dutlia','matda','loxuong','logan','thung','xat','bam','fx','frag']],
+ ['Bỏng, nhiễm trùng',['bong','phongnuoc','hoaitu','loet','nhiemtrung']],
+ ['Đường mổ, trocar',['cut','trocar','trocarcam']],
+ ['Cột, khâu, nối',['roeder','clip','khau','muiroi','ghim','trocarkhau','noi','momcut','hmnt','luoi']],
+ ['Kết hợp xương',['volar','straight','screw','head','wire','thep','dinh','khung','khop']],
+ ['Dẫn lưu, che phủ',['drain','danbinh','penrose','ghepda','vat','vac','gac','bang','nepbot']],
+ ['Ghi chú',['so','arrow','do','text','pen']]];
 export {NHOM,cong,duong,UON,VET,STEEL,EDGE,holes,head,plate,jag,ang,len,LINE,BOX,size,isL,isB,NAME};

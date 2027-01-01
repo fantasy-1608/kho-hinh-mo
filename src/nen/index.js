@@ -7,11 +7,19 @@ import quay from './dau-duoi-xuong-quay.js';
 import bung from './thanh-bung.js';
 import ruot from './hoi-manh-trang.js';
 const [toanCanh,duongMat,ben]=oBung;
-// Hai kho lớn. Trong mỗi kho, hình chia tiếp theo `nhom` của từng hình nền.
+const [canhTay,cangTay,banTay]=ngoai,[dui,cangChan,banChan]=chan,x=id=>xuong.find(n=>n.id===id);
+// Hai kho lớn. Trong kho chia theo vùng giải phẫu (nhom), từ gốc chi ra ngọn; trong vùng chia theo lớp (loai), từ ngoài vào trong.
+// dau: nhóm công cụ mở sẵn khi chọn hình.
+const TT='Tổn thương',DV='Đường mổ, trocar',CK='Cột, khâu, nối';
+const xep=(nhom,loai,dau,ds)=>ds.map(n=>Object.assign(n,{nhom,loai,dau}));
 export const KHO=[
- {ten:'Tổng quát',nen:[bung,toanCanh,duongMat,ruot,ben]},
- {ten:'CTCH',nen:[...ngoai,...chan,quay,...xuong]}
+ {ten:'Tổng quát',nen:[...xep('Bụng','Ngoài da',DV,[bung]),...xep('Bụng','Bên trong',CK,[toanCanh,duongMat,ruot,ben])]},
+ {ten:'CTCH',nen:[
+  ...xep('Chi trên','Ngoài da',TT,[canhTay,cangTay,banTay]),...xep('Chi trên','Xương',TT,[x('xuong-don'),x('xuong-canh-tay'),x('xuong-cang-tay'),quay,x('xuong-ban-tay')]),
+  ...xep('Chi dưới','Ngoài da',TT,[dui,cangChan,banChan]),...xep('Chi dưới','Xương',TT,[x('xuong-hang'),x('xuong-dui'),x('xuong-cang-chan'),x('xuong-ban-chan'),x('xuong-got')])]}
 ];
 export const NEN=KHO.flatMap(k=>k.nen);
+// Ghi chú dùng được ở mọi hình.
+for(const n of NEN){const{x2:x,y2:y}=n.moi.arrow;n.manh=[...n.manh,'so','do'];n.moi={...n.moi,so:{x:x-50,y,a:0,k:1,stt:99,w:''},do:{x:x-200,y:y+90,x2:x,y2:y+90,w:'… cm'}}}
 export const timNen=id=>NEN.find(n=>n.id===id);
 export const khoCua=id=>KHO.find(k=>k.nen.some(n=>n.id===id));

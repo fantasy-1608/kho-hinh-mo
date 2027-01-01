@@ -70,9 +70,13 @@ dialog .dau{display:flex;align-items:center;gap:12px}dialog .dau h2{flex:1;margi
 .chonkho{display:flex;background:var(--ctl);border-radius:6px;margin:14px 0 0}.chonkho button{flex:1;background:none;min-height:48px;font-size:16px}.chonkho button[aria-pressed=true]{background:var(--agar);color:#16191a}
 .tenkho{margin:22px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--sub);font-size:14px}.tenkho+h3{margin-top:6px}
 .the.rong{grid-column:span 2}
-/* Cột công cụ: hai cột biểu tượng trên máy tính, một hàng kéo ngang trên điện thoại */
-@media(min-width:761px){nav{display:grid;grid-template-columns:1fr 1fr;align-content:start;grid-auto-rows:max-content;gap:2px}nav button{height:100%}nav b{grid-column:1/-1}nav button{flex-direction:column;gap:4px;justify-content:flex-start;text-align:center;white-space:normal;font-size:13px;line-height:1.25;padding:6px 4px;min-height:76px}nav svg{width:42px;height:42px}}
-@media(max-width:760px){nav b{display:block;flex:none;align-self:center;max-width:76px;font-size:12px;line-height:1.2;padding:0 6px!important}nav button{max-width:104px;white-space:normal;line-height:1.15;align-items:center;text-align:center}}
+/* Cột công cụ: trên là nhóm theo trình tự ca mổ, dưới là mảnh của nhóm đang mở */
+.cc button{justify-content:center;text-align:center;font-size:13px;line-height:1.2;min-height:44px;padding:4px 8px;border:1px solid #16191a55}
+.cc button[aria-pressed=true],.cc button[aria-pressed=true]:hover{background:#16191a;color:#fff}
+.dd button{flex-direction:column;gap:4px;text-align:center;font-size:13px;line-height:1.25}
+#den[aria-pressed=true]{background:var(--ink);color:var(--on)}#svgtai[hidden]{display:none}
+@media(min-width:761px){nav{gap:10px}.cc,.dd{display:grid;grid-template-columns:1fr 1fr;gap:4px}.cc{padding-bottom:10px;border-bottom:1px solid #16191a55}.cc button{white-space:normal}.dd{grid-auto-rows:max-content}.dd button{white-space:normal;justify-content:flex-start;padding:6px 4px;min-height:76px}.dd svg{width:42px;height:42px}}
+@media(max-width:760px){nav{flex-direction:column;overflow:visible;gap:4px;padding:6px 0}.cc,.dd{display:flex;gap:4px;overflow-x:auto;padding:0 8px}nav .cc button{min-height:44px;flex:none}nav .dd button{flex:none;max-width:104px;white-space:normal;line-height:1.15}}
 #ghep ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}#ghep li{display:flex;align-items:center;gap:10px;padding:4px 4px 4px 12px;border:1px solid var(--line);border-radius:6px;font-size:15px}#ghep li button{min-height:44px}
 #xem{max-width:calc(100% - 16px);overflow-x:auto}#xem button{flex:none}
 @media(min-width:761px){.nho{display:none}}@media(max-width:760px){#moghep{display:none}}

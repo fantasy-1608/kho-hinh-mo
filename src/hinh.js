@@ -13,14 +13,14 @@ const body=it=>{
  if(isB(it))return `<g transform="translate(${r1(it.x)},${r1(it.y)}) rotate(${r1(it.a)}) scale(${it.lat?-it.k:it.k},${it.k})">${BOX[it.t](it)}</g>`;
  if(it.t==='pen')return `<path d="M${it.p.map(q=>q.map(r1)).join('L')}" fill="none" stroke="${EDGE}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
  return `<g transform="translate(${r1(it.x)},${r1(it.y)})"><text text-anchor="middle" font-size="${it.co||34}" font-weight="700" font-family="${F}" fill="${EDGE}" stroke="#fff" stroke-width="9" paint-order="stroke" stroke-linejoin="round">${esc(it.w||' ')}</text></g>`};
-const hit=it=>isL(it)?`<path d="${duong(it)}" fill="none" stroke="transparent" stroke-width="58" stroke-linecap="round"/>`:it.t==='pen'?`<path d="M${it.p.join('L')}" fill="none" stroke="transparent" stroke-width="50"/>`:it.t==='text'?`<rect x="${it.x-Math.max(60,it.w.length*10)}" y="${it.y-44}" width="${Math.max(120,it.w.length*20)}" height="66" fill="transparent"/>`:it.t==='head'?`<circle cx="${it.x}" cy="${it.y}" r="34" fill="transparent"/>`:'';
+const hit=it=>isL(it)?`<path d="${duong(it)}" fill="none" stroke="transparent" stroke-width="58" stroke-linecap="round"/>`:it.t==='pen'?`<path d="M${it.p.join('L')}" fill="none" stroke="transparent" stroke-width="50"/>`:it.t==='text'?`<rect x="${it.x-Math.max(60,it.w.length*10)}" y="${it.y-44}" width="${Math.max(120,it.w.length*20)}" height="66" fill="transparent"/>`:it.t==='head'||it.t==='so'?`<circle cx="${it.x}" cy="${it.y}" r="34" fill="transparent"/>`:'';
 const knob=(x,y,h)=>`<g data-h="${h}" style="cursor:pointer"><circle cx="${r1(x)}" cy="${r1(y)}" r="46" fill="transparent"/><circle cx="${r1(x)}" cy="${r1(y)}" r="17" fill="#d8a24a" stroke="#16191a" stroke-width="4"/></g>`;
 const loc=(it,x,y)=>{if(it.lat)x=-x;const a=it.a*Math.PI/180;return[it.x+it.k*(x*Math.cos(a)-y*Math.sin(a)),it.y+it.k*(x*Math.sin(a)+y*Math.cos(a))]};
 // Nút chỉnh bề rộng: ở mép ngoài, ngay mặt cắt (đứt lìa, mỏm cụt) hoặc giữa đường (băng, nẹp bột).
 export const XA=30;
 const canh=it=>{const q=cong(it,['dutlia','momcut'].includes(it.t)?0:.5),d=it.rg/2+XA;return[q.x+q.nx*d,q.y+q.ny*d]};
 const handles=it=>{if(isL(it))return knob(it.x,it.y,'1')+knob(it.x2,it.y2,'2')+(UON.includes(it.t)?knob(cong(it,.5).x,cong(it,.5).y,'c'):'')+(it.rg?knob(...canh(it),'g'):'');
- if(!isB(it)||it.t==='head')return '';
+ if(!isB(it)||it.t==='head'||it.t==='so')return '';
  const b=size(it),c=[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]].map(p=>loc(it,...p).map(r1));
  return `<path d="M${c.join('L')}Z" fill="none" stroke="#8a5608" stroke-width="3" stroke-dasharray="10 8" pointer-events="none"/>`+knob(...loc(it,(b[0]+b[2])/2,b[1]-44/it.k),'r')+knob(...loc(it,b[2],b[3]),'s')};
 
@@ -39,22 +39,30 @@ export const lopChu=(nen,S)=>{const hai=nen.mat.length>1,ben0=nen.ghep?nen.benDa
 export const lopNen=(nen,S)=>`<rect width="${rong(nen)}" height="${H}" fill="#fff"/>${nen.defs}<defs><clipPath id="ve-giay"><rect width="${W}" height="${H}"/></clipPath><clipPath id="ve-to"><rect width="${rong(nen)}" height="${H}"/></clipPath></defs>`
  +nen.mat.map((m,i)=>`<g transform="translate(${i*W},0)" clip-path="url(#ve-giay)"><g${S.side==='T'&&coBen(nen,m)?` transform="translate(${W},0) scale(-1,1)"`:''}>${m.ve}</g></g>`).join('')
  +nen.mat.slice(1).map((_,i)=>`<path d="M${(i+1)*W},110V${H-30}" stroke="#d3d8d1" stroke-width="2"/>`).join('');
+// Chú thích: các số có ghi lời thì in thành danh sách dưới ảnh, chia cột theo số hình.
+const loi=S=>S.items.filter(i=>i.t==='so'&&i.w.trim()).sort((a,b)=>a.stt-b.stt);
+const HANG=46;
+export const cao=(nen,S)=>{const n=loi(S).length;return H+(n?44+Math.ceil(n/nen.mat.length)*HANG:0)};
+const lopLoi=(nen,S)=>{const ds=loi(S);if(!ds.length)return '';const hang=Math.ceil(ds.length/nen.mat.length);
+ return `<g pointer-events="none"><rect y="${H}" width="${rong(nen)}" height="${cao(nen,S)-H}" fill="#fff"/><path d="M24,${H+8}H${rong(nen)-24}" stroke="#d3d8d1" stroke-width="2"/>`+ds.map((o,i)=>chu(24+Math.floor(i/hang)*W,H+54+i%hang*HANG,28,400,EDGE,'start',`${o.stt}. ${o.w.trim()}`)).join('')+'</g>'};
+// Đánh lại số 1, 2, 3... theo thứ tự đã đặt, để xóa một số không bị hụt.
+export const danhSo=S=>S.items.filter(i=>i.t==='so').map((o,i)=>[o,i]).sort((a,b)=>a[0].stt-b[0].stt||a[1]-b[1]).forEach(([o],i)=>{o.stt=i+1});
 export const lopManh=(nen,S,{sua=false,sel=null}={})=>{const o=sua&&S.items.find(i=>i.id===sel);
- const ds=S.items.map(it=>sua?`<g data-id="${it.id}">${hit(it)}${body(it)}</g>`:body(it)).join('');return sua?`<g clip-path="url(#ve-to)">${ds}</g>`+(o?handles(o):''):ds};
+ const ds=S.items.map(it=>sua?`<g data-id="${it.id}">${hit(it)}${body(it)}</g>`:body(it)).join('');return(sua?`<g clip-path="url(#ve-to)">${ds}</g>`:ds)+lopLoi(nen,S)+(o?handles(o):'')};
 
 // Tọa độ mảnh là đúng chỗ nhìn thấy. Đổi bên thì từng mảnh soi gương trong mặt của nó, nên mặt trước vẫn ở bên trái.
 export const guong=(it,nen)=>{const i=oCua(it,nen.mat.length),f=x=>(2*i+1)*W-x,o=structuredClone(it);if(!coBen(nen,nen.mat[i]))return o;
  if(o.p){o.p=o.p.map(([x,y])=>[f(x),y]);return o}
  o.x=f(o.x);if(isL(o)){o.x2=f(o.x2);if('c'in o)o.c=-o.c;if('d'in o)o.d=-o.d;if(o.t==='drain'&&!('c'in o))o.c=.09*Math.hypot(o.x2-o.x,o.y2-o.y)}
- else if(isB(o)){o.a=-o.a;if(o.t!=='trocar')o.lat=!o.lat}
+ else if(isB(o)){o.a=-o.a;if(o.t!=='trocar'&&o.t!=='so')o.lat=!o.lat}
  return o};
 export const doiBen=(nen,S,side)=>({...S,side,items:(S.side==='T')!==(side==='T')?S.items.map(i=>guong(i,nen)):S.items});
 
 // Không cho dựng tệp ảnh khi hình cần bên mà chưa chọn.
-export const coAnh=nen=>[[1800,2160],[2700,1620],[3600,1440],[4200,1260]][nen.mat.length-1];
-export const tepSvg=(nen,S)=>{if(thieuBen(nen,S))throw new Error('Chưa chọn bên');const[w,h]=coAnh(nen);
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${rong(nen)} ${H}" width="${w}" height="${h}">${lopNen(nen,S)}${lopManh(nen,S)}${lopChu(nen,S)}${daDuyet(nen)?'':chu(rong(nen)-24,44,20,400,'#4b534e','end','Bản thử, chưa duyệt')}</svg>`};
+export const coAnh=(nen,S)=>{const w=[1800,2700,3600,4200][nen.mat.length-1];return[w,Math.round(cao(nen,S)*w/rong(nen))]};
+export const tepSvg=(nen,S)=>{if(thieuBen(nen,S))throw new Error('Chưa chọn bên');const[w,h]=coAnh(nen,S);
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${rong(nen)} ${cao(nen,S)}" width="${w}" height="${h}">${lopNen(nen,S)}${lopManh(nen,S)}${lopChu(nen,S)}${daDuyet(nen)?'':chu(rong(nen)-24,44,20,400,'#4b534e','end','Bản thử, chưa duyệt')}</svg>`};
 
 const so=n=>Number.isFinite(n),SO=['rg','lo','sx','kg','mm','c','ct','ch','co','d','s'],LOAI=Object.keys(NAME);
 // Dữ liệu đọc lại từ máy phải đúng dạng, sai thì bỏ chứ không vẽ hình hỏng.
-export const hopLe=S=>!!S&&oHopLe(S.o)&&Array.isArray(S.items)&&[null,'P','T'].includes(S.side)&&so(S.id)&&S.items.every(i=>i&&LOAI.includes(i.t)&&(i.t==='pen'?Array.isArray(i.p)&&i.p.every(q=>so(q[0])&&so(q[1])):so(i.x)&&so(i.y)&&(!isL(i)||so(i.x2)&&so(i.y2)&&(!('c'in i)||so(i.c)))&&(!isB(i)||so(i.a)&&so(i.k))&&(i.t!=='text'||typeof i.w==='string')&&(!('n'in i)||so(i.n)&&i.n<=9&&Array.isArray(i.f))&&SO.every(k=>!(k in i)||so(i[k])&&Math.abs(i[k])<1e5)&&(i.t!=='trocar'||so(i.mm))&&(!['dutlia','momcut','bang','nepbot'].includes(i.t)||i.rg>=20&&i.rg<=800)&&(i.t!=='khung'||so(i.d)&&i.ch>=2&&i.ch<=8)));
+export const hopLe=S=>!!S&&oHopLe(S.o)&&Array.isArray(S.items)&&[null,'P','T'].includes(S.side)&&so(S.id)&&S.items.every(i=>i&&LOAI.includes(i.t)&&(i.t==='pen'?Array.isArray(i.p)&&i.p.every(q=>so(q[0])&&so(q[1])):so(i.x)&&so(i.y)&&(!isL(i)||so(i.x2)&&so(i.y2)&&(!('c'in i)||so(i.c)))&&(!isB(i)||so(i.a)&&so(i.k))&&(!['text','so','do'].includes(i.t)||typeof i.w==='string')&&(i.t!=='so'||so(i.stt))&&(!('n'in i)||so(i.n)&&i.n<=9&&Array.isArray(i.f))&&SO.every(k=>!(k in i)||so(i[k])&&Math.abs(i[k])<1e5)&&(i.t!=='trocar'||so(i.mm))&&(!['dutlia','momcut','bang','nepbot'].includes(i.t)||i.rg>=20&&i.rg<=800)&&(i.t!=='khung'||so(i.d)&&i.ch>=2&&i.ch<=8)));
