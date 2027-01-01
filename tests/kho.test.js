@@ -55,7 +55,7 @@ test('hình bên ngoài: một tấm có đủ hai mặt, tên và mã không tr
  for(const v of['canh-tay','khuyu','cang-tay','ban-tay','dui','goi','cang-chan','ban-chan'])for(const k of['rach','cut','drain','khau'])assert.ok(timNen(v).manh.includes(k),v+k)});
 test('khung ngoài hỏng thì từ chối',()=>assert.equal(hopLe({side:null,id:1,items:[{t:'khung',x:1,y:1,x2:9,y2:9,d:9,ch:1e9}]}),false));
 test('mọi loại mảnh đều có chỗ trong cột công cụ',()=>{const co=NHOM.flatMap(g=>g[1]);assert.deepEqual([...co].sort(),Object.keys(NAME).sort())});
-test('hai kho: Tổng quát và CTCH, mỗi hình nằm đúng một kho',()=>{assert.deepEqual(KHO.map(k=>k.ten),['Tổng quát','CTCH']);assert.equal(NEN.length,33);assert.equal(new Set(NEN).size,33);
+test('hai kho: Tổng quát và CTCH, mỗi hình nằm đúng một kho',()=>{assert.deepEqual(KHO.map(k=>k.ten),['Tổng quát','CTCH']);assert.equal(NEN.length,38);assert.equal(new Set(NEN).size,38);
  assert.equal(khoCua('ben').ten,'Tổng quát');assert.equal(khoCua('xuong-got').ten,'CTCH');assert.equal(khoCua('dui').ten,'CTCH')});
 test('tấm chi có đủ vết thương nặng và cách xử trí mới; bề rộng hỏng thì từ chối',()=>{for(const v of['canh-tay','khuyu','cang-tay','ban-tay','dui','goi','cang-chan','ban-chan'])for(const k of['cua','dapnat','dutlia','momcut','logan','hoaitu','bong','danbinh','penrose','vac','nepbot','ghim'])assert.ok(timNen(v).manh.includes(k),v+k);
  assert.equal(hopLe({side:null,id:1,items:[{t:'dutlia',x:1,y:1,x2:9,y2:9}]}),false)});
@@ -107,3 +107,11 @@ test('nhìn từ ngoài và từ trong soi gương nhau: nhãn trước, sau và
   const x=(id,c)=>timNen(id).mat[0].nhan.find(n=>n[2]===c)[0];assert.ok(x(v+'-ben','Sau')<x(v+'-ben','Trước'));assert.ok(x(v+'-trong','Trước')<x(v+'-trong','Sau'));
   const o=[[v,0],[v,1],[v+'-ben',0],[v+'-trong',0]],S={nen:v,o,side:'T',id:1,items:[]};assert.ok(hopLe(S));assert.doesNotMatch(tepSvg(tam(S),S),/NaN|undefined/)}
  const c=timNen('ban-chan-trong').moi.momcut,d=timNen('ban-chan-ben').moi.momcut;assert.ok(c.x2<c.x&&d.x2>d.x)});
+
+const NGHIENG=['quay-nghieng','khuyu-nghieng','dui-nghieng','cang-chan-nghieng','hang-nghieng'];
+test('xương nhìn nghiêng: tấm riêng một mặt, có bên, ghi hướng nhìn và hai nhãn, đủ dụng cụ nhìn nghiêng',()=>{for(const id of NGHIENG){const n=timNen(id),[m]=n.mat;assert.equal(n.mat.length,1);assert.ok(n.ben);assert.match(m.ten,/^Nhìn nghiêng từ phía/);
+  const x=c=>m.nhan.find(q=>q[2]===c)?.[0];assert.ok(id==='quay-nghieng'?x('Lòng')<x('Mu'):x('Sau')<x('Trước'),id);for(const k of['nepng','vitng','wireng','dinhng'])assert.ok(n.manh.includes(k),id+k);assert.throws(()=>tepSvg(n,voi(n,[])))}
+ for(const id of['xuong-dui','xuong-hang','xuong-cang-chan','dau-duoi-xuong-quay'])assert.equal(timNen(id).mat.length,1,id)});   // không thêm mặt vào tấm cũ
+test('dụng cụ nhìn nghiêng đổi bên thì soi gương, đổi về thì y như cũ; độ dài vít hỏng thì từ chối',()=>{const n=timNen('cang-chan-nghieng'),P=voi(n,du(n),'P'),T=doiBen(n,P,'T'),q=(S,t)=>S.items.find(i=>i.t===t);
+ assert.equal(q(T,'nepng').lat,!q(P,'nepng').lat);assert.equal(q(T,'dinhng').c,-q(P,'dinhng').c);assert.equal(q(T,'wireng').d,-q(P,'wireng').d);assert.equal(lopManh(n,doiBen(n,T,'P')),lopManh(n,P).replaceAll('rotate(-0)','rotate(0)'));
+ const it={...q(P,'nepng'),id:1};assert.ok(hopLe({side:null,id:2,items:[it]}));for(const vd of[undefined,0,1e4,'x'])assert.ok(!hopLe({side:null,id:2,items:[{...it,vd}]}),String(vd))});

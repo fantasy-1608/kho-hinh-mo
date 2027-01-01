@@ -1,8 +1,9 @@
 // Mảnh rời: dụng cụ, đường gãy, ghi chú. Thêm loại mới thì thêm ở đây.
 import {r1,esc} from './khung.js';
+import {taoNghieng,BOX as BOXNG,lo,coNghieng,TENNG} from './manh-nghieng.js';
 import {taoThem,SIZE,TEN,UONTHEM} from './manh-them.js';
 const STEEL='#dde3e6',EDGE='#22282a';
-const holes=it=>it.t==='volar'?[[-66,-118],[-22,-130],[24,-141],[68,-150],[-46,-76],[0,-88],[46,-99],...Array.from({length:it.n},(_,i)=>[0,16+i*58])]:Array.from({length:it.n},(_,i)=>[0,(i-(it.n-1)/2)*58]);
+const holes=it=>it.t in BOXNG?lo(it):it.t==='volar'?[[-66,-118],[-22,-130],[24,-141],[68,-150],[-46,-76],[0,-88],[46,-99],...Array.from({length:it.n},(_,i)=>[0,16+i*58])]:Array.from({length:it.n},(_,i)=>[0,(i-(it.n-1)/2)*58]);
 const outline=it=>{if(it.t==='volar'){const e=16+(it.n-1)*58+20;return `M-94,-116C-98,-140 -92,-148 -76,-151L70,-184C92,-188 98,-176 97,-158L92,-116C86,-72 52,-52 40,-22L38,${e}C38,${e+34} -38,${e+34} -38,${e}L-40,-22C-48,-48 -88,-72 -94,-116Z`}
  const h=it.n*29+6;return `M-34,${-h}C-34,${-h-24} 34,${-h-24} 34,${-h}L34,${h}C34,${h+24} -34,${h+24} -34,${h}Z`};
 const head=(x,y)=>`<circle cx="${x}" cy="${y}" r="15" fill="#4a5458" stroke="${EDGE}" stroke-width="3"/><path d="M${x-7},${y}h14M${x-3.5},${y-6}l7,12M${x+3.5},${y-6}l-7,12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
@@ -15,7 +16,7 @@ const cong=(it,t)=>{const L=len(it)||1,c=2*(it.c??(it.t==='drain'?-.09*L:0)),nx=
  const dx=2*s*(mx-it.x)+2*t*(it.x2-mx),dy=2*s*(my-it.y)+2*t*(it.y2-my),d=Math.hypot(dx,dy)||1;
  return{x:s*s*it.x+2*s*t*mx+t*t*it.x2,y:s*s*it.y+2*s*t*my+t*t*it.y2,nx:-dy/d,ny:dx/d}};
 const duong=it=>{let d='';for(let i=0;i<=24;i++){const q=cong(it,i/24);d+=(i?'L':'M')+r1(q.x)+','+r1(q.y)}return d};
-const UON=['cut','khau','rach','drain',...UONTHEM];
+const UON=['cut','khau','rach','drain','dinhng',...UONTHEM];
 const LINE={
  fx:it=>{const d=jag(it);return `<path d="${d}" fill="none" stroke="#fff" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#b3261e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`},
  wire:it=>{const L=len(it);return `<g transform="translate(${r1(it.x)},${r1(it.y)}) rotate(${r1(ang(it))})"><path d="M-2,-5H${r1(L-16)}L${r1(L)},0L${r1(L-16)},5H-2Z" fill="${STEEL}" stroke="${EDGE}" stroke-width="3.5" stroke-linejoin="round"/></g>`},
@@ -57,17 +58,18 @@ const BOX={
  clip:()=>`<path d="M-12,-34V24Q0,42 12,24V-34" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round"/><path d="M-12,-34V24Q0,42 12,24V-34" fill="none" stroke="${EDGE}" stroke-width="9" stroke-linecap="round"/>`,
  hmnt:()=>`<circle r="42" fill="#f0b9ac" stroke="${EDGE}" stroke-width="5"/><path d="M0,-28Q9,-15 26,-10Q15,0 20,20Q6,16 0,28Q-7,16 -22,18Q-15,2 -27,-9Q-9,-14 0,-28Z" fill="#d98476" stroke="${EDGE}" stroke-width="3"/><circle r="8" fill="#3a0d0a"/>`};
 const THEM=taoThem({cong,duong,len,ang,rnd});Object.assign(LINE,THEM.LINE);Object.assign(BOX,THEM.BOX);
+Object.assign(LINE,taoNghieng({cong,len,ang}));Object.assign(BOX,BOXNG);
 const VET=['matda','loxuong','xat','bam',...Object.keys(SIZE)];   // được thu phóng rộng hơn dụng cụ
-const size=it=>SIZE[it.t]?SIZE[it.t]:it.t==='volar'?[-98,-188,98,66+(it.n-1)*58]:it.t==='straight'?[-38,-it.n*29-28,38,it.n*29+28]:it.t==='frag'?[-50,-40,52,44]:VET.includes(it.t)?[-84,-68,86,64]:it.t==='thep'?[-64,-18,64,56]:it.t==='luoi'?[-94,-62,94,62]:it.t==='khop'?[-156,-92,92,404]:it.t==='roeder'?[-24,-92,26,46]:it.t==='clip'?[-22,-42,22,42]:it.t==='hmnt'?[-46,-46,46,46]:it.t==='thung'?[-34,-32,36,34]:it.t==='trocar'?[-RT(it)-4,-RT(it)-4,RT(it)+4,RT(it)+4]:it.t==='trocarcam'?[-32,-136,38,12]:it.t==='trocarkhau'?[-32,-20,32,20]:[-22,-22,22,22];
+const size=it=>it.t in BOXNG?coNghieng(it):SIZE[it.t]?SIZE[it.t]:it.t==='volar'?[-98,-188,98,66+(it.n-1)*58]:it.t==='straight'?[-38,-it.n*29-28,38,it.n*29+28]:it.t==='frag'?[-50,-40,52,44]:VET.includes(it.t)?[-84,-68,86,64]:it.t==='thep'?[-64,-18,64,56]:it.t==='luoi'?[-94,-62,94,62]:it.t==='khop'?[-156,-92,92,404]:it.t==='roeder'?[-24,-92,26,46]:it.t==='clip'?[-22,-42,22,42]:it.t==='hmnt'?[-46,-46,46,46]:it.t==='thung'?[-34,-32,36,34]:it.t==='trocar'?[-RT(it)-4,-RT(it)-4,RT(it)+4,RT(it)+4]:it.t==='trocarcam'?[-32,-136,38,12]:it.t==='trocarkhau'?[-32,-20,32,20]:[-22,-22,22,22];
 const isL=it=>it.t in LINE,isB=it=>it.t in BOX;
-const NAME={volar:'Nẹp mặt lòng',straight:'Nẹp thẳng',head:'Vít nhìn đầu',screw:'Vít nhìn ngang',wire:'Kim Kirschner',fx:'Đường gãy',frag:'Mảnh xương rời',cut:'Đường mổ, cắt',rach:'Vết rách',matda:'Mất da',loxuong:'Lộ xương',xat:'Trầy xước',bam:'Bầm tím',drain:'Dẫn lưu',khau:'Đường khâu',trocar:'Lỗ trocar',trocarcam:'Trocar đang cắm',trocarkhau:'Lỗ trocar đã khâu',clip:'Clip',roeder:'Nơ Roeder',dinh:'Đinh nội tủy',khung:'Khung ngoài',thep:'Chỉ thép',khop:'Khớp háng nhân tạo',luoi:'Lưới thoát vị',noi:'Miệng nối',thung:'Chỗ thủng',hmnt:'Hậu môn nhân tạo',arrow:'Mũi tên',text:'Chữ',so:'Chú thích số',do:'Thước đo',pen:'Vẽ tay',...TEN};
+const NAME={volar:'Nẹp mặt lòng',straight:'Nẹp thẳng',head:'Vít nhìn đầu',screw:'Vít nhìn ngang',wire:'Kim Kirschner',fx:'Đường gãy',frag:'Mảnh xương rời',cut:'Đường mổ, cắt',rach:'Vết rách',matda:'Mất da',loxuong:'Lộ xương',xat:'Trầy xước',bam:'Bầm tím',drain:'Dẫn lưu',khau:'Đường khâu',trocar:'Lỗ trocar',trocarcam:'Trocar đang cắm',trocarkhau:'Lỗ trocar đã khâu',clip:'Clip',roeder:'Nơ Roeder',dinh:'Đinh nội tủy',khung:'Khung ngoài',thep:'Chỉ thép',khop:'Khớp háng nhân tạo',luoi:'Lưới thoát vị',noi:'Miệng nối',thung:'Chỗ thủng',hmnt:'Hậu môn nhân tạo',arrow:'Mũi tên',text:'Chữ',so:'Chú thích số',do:'Thước đo',pen:'Vẽ tay',...TEN,...TENNG};
 // Cột công cụ chia theo các nhóm này.
 const NHOM=[   // theo trình tự ca mổ; mỗi mảnh nằm đúng một nhóm
  ['Tổn thương',['rach','cua','dapnat','dutlia','matda','loxuong','logan','thung','xat','bam','fx','frag']],
  ['Bỏng, nhiễm trùng',['bong','phongnuoc','hoaitu','loet','nhiemtrung']],
  ['Đường mổ, trocar',['cut','trocar','trocarcam']],
  ['Cột, khâu, nối',['roeder','clip','khau','muiroi','ghim','trocarkhau','noi','momcut','hmnt','luoi']],
- ['Kết hợp xương',['volar','straight','screw','head','wire','thep','dinh','khung','khop']],
+ ['Kết hợp xương',['volar','straight','screw','head','wire','thep','dinh','khung','khop','nepng','volarng','vitng','wireng','dinhng']],
  ['Dẫn lưu, che phủ',['drain','danbinh','penrose','ghepda','vat','vac','gac','bang','nepbot']],
  ['Ghi chú',['so','arrow','do','text','pen']]];
 export {NHOM,cong,duong,UON,VET,STEEL,EDGE,holes,head,plate,jag,ang,len,LINE,BOX,size,isL,isB,NAME};

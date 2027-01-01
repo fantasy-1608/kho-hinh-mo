@@ -20,6 +20,8 @@ export const DUYET={
  'xuong-cang-tay':chua(),   // Xương cẳng tay
  'dau-duoi-xuong-quay':chua(),   // Đầu dưới xương quay
  'xuong-ban-tay':chua(),   // Xương bàn và ngón tay
+ 'khuyu-nghieng':chua(),   // Xương khuỷu, nhìn nghiêng
+ 'quay-nghieng':chua(),   // Đầu dưới xương quay, nhìn nghiêng
  // CTCH: Chi dưới
  'dui':chua(),   // Đùi
  'dui-ben':chua(),   // Đùi nhìn từ ngoài
@@ -39,6 +41,9 @@ export const DUYET={
  'xuong-cang-chan':chua(),   // Xương cẳng chân và cổ chân
  'xuong-ban-chan':chua(),   // Xương bàn chân
  'xuong-got':chua(),   // Xương gót
+ 'hang-nghieng':chua(),   // Khớp háng, nhìn nghiêng
+ 'dui-nghieng':chua(),   // Xương đùi và gối, nhìn nghiêng
+ 'cang-chan-nghieng':chua(),   // Xương cẳng chân và cổ chân, nhìn nghiêng
 };
 const dungNgay=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
 export const duDuyet=d=>!!d&&d.duyet===true&&typeof d.nguoi==='string'&&!!d.nguoi.trim()&&typeof d.ngay==='string'&&dungNgay(d.ngay);
