@@ -17,7 +17,7 @@ const defs='<defs><linearGradient id="ve-mo" x1="0" x2="0" y1="0" y2="1"><stop o
 export default {
  id:'hoi-manh-trang', ten:'Manh tràng, ruột thừa', nhom:'Bên trong', ben:null, huong:'',
  mat:[{ten:'Nhìn từ trước',ve,nhan:[[92,600,'Phải'],[820,640,'Trái']]}], defs, phong:[270,440,510,612],
- manh:['thung','clip','khau','cut','drain','arrow','text','pen'],
- moi:{thung:{x:560,y:852,a:0,k:1},clip:{x:452,y:794,a:30,k:1},khau:{x:220,y:700,x2:380,y2:700},cut:{x:508,y:766,x2:470,y2:856},drain:{x:300,y:870,x2:90,y2:960},arrow:{x:800,y:800,x2:690,y2:900},text:{x:760,y:780,w:'Ghi chú'}},
+ manh:['thung','roeder','clip','khau','cut','drain','arrow','text','pen'],
+ moi:{thung:{x:560,y:852,a:0,k:1},clip:{x:452,y:794,a:30,k:1},roeder:{x:452,y:794,a:30,k:1},khau:{x:220,y:700,x2:380,y2:700},cut:{x:508,y:766,x2:470,y2:856},drain:{x:300,y:870,x2:90,y2:960},arrow:{x:800,y:800,x2:690,y2:900},text:{x:760,y:780,w:'Ghi chú'}},
  the:{nguon:'Tự vẽ bằng mã, không chép từ sách',nguoiDuyet:'',ngayDuyet:''}
 };

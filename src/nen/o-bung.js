@@ -5,7 +5,7 @@ const net=(d,w=3.5,c='#a58f86',x='')=>`<path d="${d}" fill="none" stroke="${c}" 
 const ong=(d,w,f,v=10)=>net(d,w+v,V)+net(d,w,f);
 const khuc=(d,w,f)=>ong(d,w,f)+`<path d="${d}" fill="none" stroke="#a58f86" stroke-width="${w*.9}" stroke-dasharray="3 42"/>`+`<path d="${d}" fill="none" stroke="${f}" stroke-width="${w*.34}"/>`;
 const the={nguon:'Tự vẽ bằng mã, không chép từ sách',nguoiDuyet:'',ngayDuyet:''};
-const chung=(x,y)=>({cut:{x:x-60,y:y-60,x2:x+60,y2:y+60,c:0},khau:{x:x-80,y,x2:x+80,y2:y,c:0},noi:{x:x-40,y,x2:x+40,y2:y},thung:{x,y,a:0,k:1},clip:{x,y,a:0,k:1},hmnt:{x,y,a:0,k:1},luoi:{x,y,a:0,k:1},drain:{x,y,x2:x-280,y2:y+150},arrow:{x:820,y:y-140,x2:x+110,y2:y-30},text:{x:760,y:y+200,w:'Ghi chú'}});
+const chung=(x,y)=>({cut:{x:x-60,y:y-60,x2:x+60,y2:y+60,c:0},khau:{x:x-80,y,x2:x+80,y2:y,c:0},noi:{x:x-40,y,x2:x+40,y2:y},thung:{x,y,a:0,k:1},clip:{x,y,a:0,k:1},roeder:{x,y,a:0,k:1},hmnt:{x,y,a:0,k:1},luoi:{x,y,a:0,k:1},drain:{x,y,x2:x-280,y2:y+150},arrow:{x:820,y:y-140,x2:x+110,y2:y-30},text:{x:760,y:y+200,w:'Ghi chú'}});
 
 const DT='M300,836 C276,740 272,600 292,500 C340,452 390,520 460,530 C540,540 610,470 668,430 C706,540 700,690 676,790 C650,870 590,830 550,856 C500,886 470,920 464,1000';
 const oBung=net('M200,100 C196,220 232,340 236,460 C240,580 196,660 190,780 C188,880 196,1000 204,1100',4,'#c9b8ab')+net('M700,100 C704,220 668,340 664,460 C660,580 704,660 710,780 C712,880 704,1000 696,1100',4,'#c9b8ab','transform="translate(66,0)"')
@@ -35,9 +35,9 @@ const ben=`<path d="M0,110 H900 V1080 H0 Z" fill="#fdf7f2"/>`+soi(11,i=>net(`M${
 
 export default [
  {id:'o-bung',ten:'Toàn cảnh ổ bụng',nhom:'Bên trong',ben:null,huong:'',mat:[{ten:'Nhìn từ trước',ve:oBung,nhan:[[100,600,'Phải'],[826,600,'Trái']]}],defs:'',phong:[195,380,510,612],
-  manh:['cut','noi','khau','thung','clip','hmnt','drain','arrow','text','pen'],moi:chung(450,640),the},
+  manh:['cut','noi','khau','thung','roeder','clip','hmnt','drain','arrow','text','pen'],moi:chung(450,640),the},
  {id:'duong-mat',ten:'Gan, túi mật, đường mật',nhom:'Bên trong',ben:null,huong:'',mat:[{ten:'Nhìn từ trước, gan vén lên',ve:mat,nhan:[[250,330,'Gan'],[150,760,'Túi mật'],[806,930,'Tá tràng']]}],defs:'',phong:[250,380,510,612],
-  manh:['clip','cut','khau','thung','drain','arrow','text','pen'],moi:{...chung(480,600),clip:{x:478,y:570,a:50,k:.8},drain:{x:536,y:700,x2:200,y2:900}},the},
+  manh:['roeder','clip','cut','khau','thung','drain','arrow','text','pen'],moi:{...chung(480,600),clip:{x:478,y:570,a:50,k:.8},roeder:{x:478,y:570,a:50,k:.5},drain:{x:536,y:700,x2:200,y2:900}},the},
  {id:'ben',ten:'Vùng bẹn',nhom:'Bên trong',ben:'Bẹn',huong:'',mat:[{ten:'Nhìn từ trước',ve:ben,nhan:[[196,420,'Ngoài'],[820,880,'Trong']]}],defs:'',phong:[250,250,510,612],
-  manh:['cut','khau','luoi','clip','drain','arrow','text','pen'],moi:chung(540,520),the}
+  manh:['cut','khau','luoi','roeder','clip','drain','arrow','text','pen'],moi:chung(540,520),the}
 ];

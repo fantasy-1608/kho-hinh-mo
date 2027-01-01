@@ -60,3 +60,4 @@ test('ghép hình: bụng thêm ruột thừa, bỏ mặt sau thì mảnh vẫn 
 test('ghép hình có bên với hình không bên: bắt chọn bên, chỉ hình có bên bị lật',()=>{const S=themO({nen:'thanh-bung',side:null,id:3,items:[{t:'bam',id:1,x:300,y:5,a:0,k:1}]},['ben',0]),t=tam(S);assert.throws(()=>tepSvg(t,S));
  S.items.push({t:'bam',id:2,x:2000,y:5,a:0,k:1});const T=doiBen(t,S,'T');assert.deepEqual(T.items.map(i=>i.x),[300,2500]);const v=tepSvg(t,T),dem=x=>x.split('translate(900,0) scale(-1,1)').length;assert.equal(dem(v),dem(tepSvg(t,{...S,side:'P'}))+1);assert.match(v,/Vùng bẹn trái/)});
 test('danh sách hình ghép hỏng thì từ chối',()=>{for(const o of[[],[['la',0]],[['ben',3]],[['ben',0],['ben',0]],'x'])assert.equal(hopLe({side:null,id:1,items:[],o}),false)});
+test('nơ Roeder có ở mọi hình trong bụng, đứng trước clip',()=>{for(const v of['hoi-manh-trang','o-bung','duong-mat','ben']){const m=timNen(v).manh;assert.ok(m.includes('roeder')&&m.indexOf('roeder')<m.indexOf('clip'),v)}});
