@@ -1,4 +1,4 @@
-export const W=900,H=1080;
+export const W=900,H=1080;            // cỡ một mặt; tấm hai mặt rộng gấp đôi
 export const r1=n=>Math.round(n*10)/10;
 export const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // Đường cong kín đi qua các điểm.

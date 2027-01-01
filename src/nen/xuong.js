@@ -49,33 +49,20 @@ const got=bone([[286,180],[424,180],[420,380],[452,450],[442,488],[370,456],[292
  +bone([[126,650],[146,590],[206,572],[290,604],[346,584],[400,614],[452,624],[472,664],[444,712],[344,724],[256,772],[172,784],[130,736]])
  +bone([[320,180],[372,180],[374,400],[394,500],[374,574],[338,564],[316,500],[320,400]])+soft('M170,620 C160,660 164,710 184,750')+soft('M320,640 C360,650 400,650 440,650');
 
-const fx=(x,y,x2,y2,s=3)=>({t:'fx',x,y,x2,y2,s}),kim=(x,y,x2,y2)=>({t:'wire',x,y,x2,y2}),vit=(x,y,x2,y2)=>({t:'screw',x,y,x2,y2});
-const nep=(x,y,n,k,a=0,f)=>({t:'straight',x,y,n,k,a,f:f||Array.from({length:n},(_,i)=>i).filter(i=>i!==(n-1)/2)}),dinh=(x,y,x2,y2,ct=3)=>({t:'dinh',x,y,x2,y2,ct});
-const khung=(x,y,x2,y2,d=170,ch=4)=>({t:'khung',x,y,x2,y2,d,ch}),khop=(x,y,tp)=>({t:'khop',x,y,a:0,k:1,tp});
 const DS=['fx','frag','straight','screw','head','wire','dinh','thep','khung','drain','arrow','text','pen'];
-const lap=(id,ten,ben,ve,[x,y],nhan,mau,{huong='Nhìn từ trước',them=[],moi={}}={})=>({id,ten,nhom:'Xương',ben,huong,ve,defs,manh:[...them,...DS],phong:[Math.max(0,Math.min(390,x-255)),Math.max(0,Math.min(468,y-306)),510,612],nhan,
+const lap=(id,ten,ben,ve,[x,y],nhan,{huong='Nhìn từ trước',them=[],moi={}}={})=>({id,ten,nhom:'Xương',ben,huong:'',mat:[{ten:huong,ve,nhan}],defs,manh:[...them,...DS],phong:[Math.max(0,Math.min(390,x-255)),Math.max(0,Math.min(468,y-306)),510,612],
  moi:{fx:{x:x-60,y:y+10,x2:x+60,y2:y-10},frag:{x:x+20,y,a:0,k:1},straight:{x,y,a:0,k:.8,n:6,f:[0,1,4,5]},screw:{x:x-110,y:y-40,x2:x+50,y2:y+20},head:{x,y:y+60,a:0,k:1},wire:{x:x+110,y:y-130,x2:x-30,y2:y+130},dinh:{x,y:y-250,x2:x,y2:y+250,ct:3},thep:{x,y:y+30,a:0,k:1},khung:{x:x+170,y:y-220,x2:x+170,y2:y+220,d:170,ch:4},
-  khop:{x,y,a:0,k:1,tp:1},drain:{x:x+20,y:y+120,x2:x+270,y2:y+200},arrow:{x:810,y:y-130,x2:x+100,y2:y-30},text:{x:780,y:y+180,w:'Ghi chú'},...moi},
- mau:[...mau.map(([i,t,items])=>({id:i,ten:t,items})),{id:'none',ten:'Để trống',items:[]}],the:{nguon:'Tự vẽ bằng mã, không chép từ sách',nguoiDuyet:'',ngayDuyet:''}});
+  khop:{x,y,a:0,k:1,tp:1},drain:{x:x+20,y:y+120,x2:x+270,y2:y+200},arrow:{x:810,y:y-130,x2:x+100,y2:y-30},text:{x:780,y:y+180,w:'Ghi chú'},...moi},the:{nguon:'Tự vẽ bằng mã, không chép từ sách',nguoiDuyet:'',ngayDuyet:''}});
 const NT=(y,a=150,b=730)=>[[a,y,'Ngoài'],[b,y,'Trong']];
 
 export default [
- lap('xuong-don','Xương đòn và vai','Vai',vai,[500,420],[[760,1040,'Trong'],[72,1040,'Ngoài']],[
-  ['nep','Nẹp xương đòn',[fx(508,372,486,474),nep(496,424,7,.62,95)]],['gay','Chỉ gãy xương',[fx(508,372,486,474)]]]),
- lap('xuong-canh-tay','Xương cánh tay và khuỷu','Cánh tay',canhTay,[456,560],NT(700),[
-  ['nep','Nẹp thân xương',[fx(398,570,520,540),nep(456,556,8,.72)]],['dinh','Đinh nội tủy',[fx(398,570,520,540),dinh(440,150,460,830)]],['tlc','Xuyên kim trên lồi cầu',[fx(372,872,576,852),kim(350,940,520,740),kim(376,966,548,790)]]]),
- lap('xuong-cang-tay','Xương cẳng tay','Cẳng tay',cangTay,[500,560],[[740,620,'Quay'],[240,620,'Trụ']],[
-  ['nep','Nẹp hai xương',[fx(550,560,660,530),fx(350,600,450,570,5),nep(606,544,6,.62,-3),nep(402,584,6,.62,4)]],['dinh','Đinh nội tủy',[fx(550,560,660,530),fx(350,600,450,570,5),kim(640,190,548,860),kim(394,1020,436,270)]],['gay','Chỉ gãy xương',[fx(550,560,660,530),fx(350,600,450,570,5)]]],{huong:'Nhìn từ mặt lòng, bàn tay ở trên'}),
- lap('xuong-ban-tay','Xương bàn và ngón tay','Bàn tay',banTay,[470,620],[[740,980,'Quay'],[170,980,'Trụ']],[
-  ['kim','Xuyên kim đốt bàn',[fx(274,720,330,700),kim(292,640,308,850)]],['nep','Nẹp đốt bàn',[fx(426,690,488,672),nep(456,684,5,.5,-3)]],['ngon','Gãy đốt ngón',[fx(548,516,598,500),kim(544,426,584,590)]]],{huong:'Nhìn từ mặt lòng'}),
- lap('xuong-hang','Khớp háng','Háng',hang,[420,560],NT(900,130,620),[
-  ['thtp','Thay khớp toàn phần',[khop(474,504,1)]],['thbp','Thay khớp bán phần',[khop(474,504,0)]],['vit','Vít cổ xương đùi',[fx(404,470,452,606),vit(252,640,506,462),vit(262,690,524,500),vit(274,738,512,546)]],['lmc','Đinh liên mấu chuyển',[fx(250,520,436,710),dinh(300,500,342,900,2),vit(266,690,508,490)]]],{them:['khop']}),
- lap('xuong-dui','Xương đùi và gối','Đùi',dui,[440,540],NT(640),[
-  ['dinh','Đinh nội tủy',[fx(384,560,496,530),dinh(428,200,448,830)]],['nep','Nẹp đầu dưới',[fx(376,770,520,740),nep(394,720,8,.72,2)]],['khung','Khung cố định ngoài',[fx(384,560,496,530),khung(230,330,250,790,-190)]],['bc','Xương bánh chè',[fx(408,826,504,830),kim(438,750,438,900),kim(474,750,474,900),{t:'thep',x:456,y:826,a:0,k:.8}]]],{moi:{khung:{x:230,y:330,x2:250,y2:790,d:-190,ch:4}}}),
- lap('xuong-cang-chan','Xương cẳng chân và cổ chân','Cẳng chân',chan,[456,560],[[200,640,'Mác'],[700,640,'Chày']],[
-  ['dinh','Đinh nội tủy',[fx(398,590,514,560),fx(300,620,356,604,5),dinh(452,130,462,900)]],['khung','Khung cố định ngoài',[fx(398,590,514,560),khung(640,260,640,840,180)]],['mc','Nẹp mâm chày',[fx(400,104,346,236),nep(380,230,5,.6,-12),vit(330,150,560,150)]],['cc','Nẹp cổ chân',[fx(318,930,392,908),fx(518,956,568,930,5),nep(350,880,6,.5,-6),vit(562,1014,500,880)]]]),
- lap('xuong-ban-chan','Xương bàn chân','Bàn chân',banChan,[440,600],[[200,900,'Trong'],[680,900,'Ngoài']],[
-  ['kim','Xuyên kim đốt bàn',[fx(426,590,476,570),kim(444,420,452,720)]],['nep','Nẹp đốt bàn',[fx(286,620,360,600),nep(318,600,5,.5,8)]]],{huong:'Nhìn từ mặt mu, ngón ở trên'}),
- lap('xuong-got','Xương gót','Bàn chân',got,[320,650],[[140,880,'Gót'],[790,880,'Ngón']],[
-  ['nep','Nẹp xương gót',[fx(300,590,270,776),nep(300,676,6,.66,86)]],['kim','Xuyên kim gót',[fx(300,590,270,776),kim(140,740,410,640),kim(150,620,420,690)]],['vit','Vít xương gót',[fx(300,590,270,776),vit(136,690,430,660)]]],{huong:'Nhìn từ mặt ngoài'})
+ lap('xuong-don','Xương đòn và vai','Vai',vai,[500,420],[[760,1040,'Trong'],[72,1040,'Ngoài']]),
+ lap('xuong-canh-tay','Xương cánh tay và khuỷu','Cánh tay',canhTay,[456,560],NT(700)),
+ lap('xuong-cang-tay','Xương cẳng tay','Cẳng tay',cangTay,[500,560],[[740,620,'Quay'],[240,620,'Trụ']],{huong:'Nhìn từ mặt lòng, bàn tay ở trên'}),
+ lap('xuong-ban-tay','Xương bàn và ngón tay','Bàn tay',banTay,[470,620],[[740,980,'Quay'],[170,980,'Trụ']],{huong:'Nhìn từ mặt lòng'}),
+ lap('xuong-hang','Khớp háng','Háng',hang,[420,560],NT(900,130,620),{them:['khop'],moi:{khop:{x:474,y:504,a:0,k:1,tp:1}}}),
+ lap('xuong-dui','Xương đùi và gối','Đùi',dui,[440,540],NT(640),{moi:{khung:{x:230,y:330,x2:250,y2:790,d:-190,ch:4}}}),
+ lap('xuong-cang-chan','Xương cẳng chân và cổ chân','Cẳng chân',chan,[456,560],[[200,640,'Mác'],[700,640,'Chày']]),
+ lap('xuong-ban-chan','Xương bàn chân','Bàn chân',banChan,[440,600],[[200,900,'Trong'],[680,900,'Ngoài']],{huong:'Nhìn từ mặt mu, ngón ở trên'}),
+ lap('xuong-got','Xương gót','Bàn chân',got,[320,650],[[140,880,'Gót'],[790,880,'Ngón']],{huong:'Nhìn từ mặt ngoài'})
 ];

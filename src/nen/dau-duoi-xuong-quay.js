@@ -27,19 +27,11 @@ const DEFS='<defs><linearGradient id="ve-gb" x1="0" x2="1"><stop offset="0" stop
 /* Vị trí mặc định khi thêm mảnh */
 const NEW={volar:{x:565,y:742,a:0,k:1,n:3,f:[0,1,2,3,7,8,9]},straight:{x:363,y:850,a:0,k:1,n:5,f:[0,1,3,4]},head:{x:640,y:620,a:0,k:1},frag:{x:600,y:640,a:0,k:1},
  screw:{x:690,y:520,x2:540,y2:640},wire:{x:700,y:466,x2:516,y2:820},fx:{x:461,y:672,x2:684,y2:650},cut:{x:640,y:560,x2:600,y2:980},drain:{x:520,y:760,x2:780,y2:900},arrow:{x:800,y:420,x2:720,y2:500},text:{x:760,y:640,w:'Ghi chú'}};
-/* Mẫu có sẵn */
-const PRE={none:[],
- fx:[{t:'fx',x:461,y:672,x2:684,y2:650,s:3},{t:'fx',x:564,y:538,x2:574,y2:660,s:5}],
- plate:[{t:'fx',x:461,y:672,x2:684,y2:650,s:3},{t:'fx',x:564,y:538,x2:574,y2:660,s:5},{t:'volar',x:565,y:752,a:0,k:1,n:3,f:[0,1,2,3,4,6,7,8,9]}],
- wire:[{t:'fx',x:461,y:672,x2:684,y2:650,s:3},{t:'wire',x:702,y:452,x2:510,y2:830},{t:'wire',x:722,y:500,x2:506,y2:770},{t:'wire',x:452,y:552,x2:640,y2:830}]};
-
 export default {
- id:'dau-duoi-xuong-quay', ten:'Đầu dưới xương quay', nhom:'Xương', ben:'Tay', huong:'Nhìn từ mặt lòng',
- ve:BASE, defs:DEFS, moi:NEW,
+ id:'dau-duoi-xuong-quay', ten:'Đầu dưới xương quay', nhom:'Xương', ben:'Tay', huong:'',
+ mat:[{ten:'Nhìn từ mặt lòng',ve:BASE,nhan:[[566,1040,'Quay'],[363,1040,'Trụ']]}], defs:DEFS, moi:NEW,
  manh:['fx','frag','volar','straight','screw','head','wire','cut','drain','arrow','text','pen'],
  phong:[270,430,510,612],                       // khung Phóng to, theo bên phải
- nhan:[[566,1040,'Quay'],[363,1040,'Trụ']],
- mau:[['plate','Nẹp mặt lòng'],['wire','Xuyên kim'],['fx','Chỉ gãy xương'],['none','Để trống']].map(([id,ten])=>({id,ten,items:PRE[id]})),
  // Chưa có người duyệt thì ảnh tải về luôn in "Bản thử, chưa duyệt". Duyệt xong điền tên và ngày.
  the:{nguon:'Tự vẽ bằng mã, không chép từ sách',nguoiDuyet:'',ngayDuyet:''}
 };

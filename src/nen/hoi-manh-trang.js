@@ -14,16 +14,10 @@ const ve=`<path d="M420,560 C520,580 640,560 716,540 C736,700 700,860 640,934 C5
  +soft('M436,492 C418,512 418,566 438,588',6,'#22282a')
  +'<rect width="900" height="96" fill="#fff"/><rect y="95" width="900" height="60" fill="url(#ve-mo)"/>';
 const defs='<defs><linearGradient id="ve-mo" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>';
-const clip=(x,y,a)=>({t:'clip',x,y,a,k:1}),cat={t:'cut',x:508,y:766,x2:470,y2:856};
 export default {
- id:'hoi-manh-trang', ten:'Manh tràng, ruột thừa', nhom:'Trong ổ bụng', ben:null, huong:'Nhìn từ trước',
- ve, defs, phong:[270,440,510,612],
+ id:'hoi-manh-trang', ten:'Manh tràng, ruột thừa', nhom:'Bên trong', ben:null, huong:'',
+ mat:[{ten:'Nhìn từ trước',ve,nhan:[[92,600,'Phải'],[820,640,'Trái']]}], defs, phong:[270,440,510,612],
  manh:['thung','clip','khau','cut','drain','arrow','text','pen'],
  moi:{thung:{x:560,y:852,a:0,k:1},clip:{x:452,y:794,a:30,k:1},khau:{x:220,y:700,x2:380,y2:700},cut:{x:508,y:766,x2:470,y2:856},drain:{x:300,y:870,x2:90,y2:960},arrow:{x:800,y:800,x2:690,y2:900},text:{x:760,y:780,w:'Ghi chú'}},
- nhan:[[92,600,'Phải'],[820,640,'Trái']],
- mau:[
-  {id:'cat',ten:'Cắt ruột thừa',items:[clip(436,782,35),clip(464,798,32),cat]},
-  {id:'thung',ten:'Ruột thừa thủng',items:[{t:'thung',x:588,y:876,a:0,k:1}]},
-  {id:'none',ten:'Để trống',items:[]}],
  the:{nguon:'Tự vẽ bằng mã, không chép từ sách',nguoiDuyet:'',ngayDuyet:''}
 };

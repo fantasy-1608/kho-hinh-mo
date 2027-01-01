@@ -1,7 +1,7 @@
 // Hình bên ngoài da của chi dưới: đùi, cẳng chân, bàn chân, mỗi vùng hai mặt. Tất cả vẽ theo bên phải.
 import {smooth} from '../khung.js';
-import {khoi,net,lat,ngon,ngang,mong,mo,L,B,dl,nen as lap} from './da.js';
-const nen=lap('Chi dưới'),MO='#d9bfb0';
+import {khoi,net,lat,ngon,ngang,mong,mo,nen} from './da.js';
+const MO='#d9bfb0';
 const bau=(x,y,a,b)=>net(`M${x-a},${y}C${x-a},${y-b*1.3} ${x+a},${y-b*1.3} ${x+a},${y}C${x+a},${y+b*1.3} ${x-a},${y+b*1.3} ${x-a},${y}`,4);
 
 /* ---------- Đùi, háng ở trên. Mặt trước: phía ngoài nằm bên trái hình ---------- */
@@ -29,26 +29,7 @@ const muChan=lat(khoi([MU,...ngonCh])+NG.map(([a,b,w,k],i)=>mong(a,b,k*.7)+net(n
  +net('M344,884 C364,876 374,904 358,924',4)+net('M584,836 C564,828 554,858 570,878',4)+net('M384,886 Q456,914 536,876',4));
 
 export default [
- nen('dui-truoc','Đùi, mặt trước','Đùi','Nhìn từ trước, háng ở trên',duiTruoc,[430,640],[[130,700,'Ngoài'],[654,960,'Trong']],[
-  ['ngoai','Đường mổ phía ngoài',[L('cut',284,440,324,850,12)]],
-  ['rach','Vết rách',[L('rach',350,600,520,650,18)]],
-  ['dl','Khâu và dẫn lưu',[L('khau',284,440,324,850,12),dl(300,800,120,900)]]]),
- nen('dui-sau','Đùi, mặt sau','Đùi','Nhìn từ sau, háng ở trên',duiSau,[470,660],[[770,700,'Ngoài'],[246,960,'Trong']],[
-  ['giua','Đường mổ phía sau',[L('cut',470,500,474,870)]],
-  ['mat','Mất da',[B('matda',470,660,1.3)]]]),
- nen('cang-chan-truoc','Cẳng chân, mặt trước','Cẳng chân','Nhìn từ trước, gối ở trên',chanTruoc,[440,560],[[170,700,'Mác'],[700,700,'Chày']],[
-  ['tn','Đường trước ngoài',[L('cut',418,290,412,780,14)]],
-  ['ga','Rạch giải áp hai đường',[L('cut',340,340,378,800,14),L('cut',572,420,520,800,-10)]],
-  ['lo','Mất da lộ xương',[B('loxuong',462,590,1.1,80)]]]),
- nen('cang-chan-sau','Cẳng chân, mặt sau','Cẳng chân','Nhìn từ sau, gối ở trên',chanSau,[456,560],[[730,700,'Mác'],[200,700,'Chày']],[
-  ['got','Đường mổ gân gót',[L('cut',414,760,418,970)]],
-  ['rach','Vết rách vùng gân gót',[L('rach',396,860,520,872,8)]]]),
- nen('ban-chan-mu','Bàn chân, mặt mu','Bàn chân','Nhìn từ mặt mu',muChan,[440,620],[[180,760,'Trong'],[700,760,'Ngoài']],[
-  ['mo','Đường mổ mu chân',[L('cut',412,470,436,760)]],
-  ['rach','Rách mu chân',[L('rach',340,580,510,630,-14)]],
-  ['mat','Mất da mu chân',[B('matda',440,600,1.2)]]]),
- nen('ban-chan-gan','Bàn chân, mặt gan','Bàn chân','Nhìn từ mặt gan',ganChan,[450,650],[[720,760,'Trong'],[200,760,'Ngoài']],[
-  ['thung','Vết thủng gan chân',[B('thung',430,620,.8)]],
-  ['rach','Rách gan chân',[L('rach',360,620,520,680,14)]],
-  ['loet','Loét gót',[B('matda',456,934,.8)]]])
+ nen('dui','Đùi',[['Mặt trước',duiTruoc,[[130,700,'Ngoài'],[654,960,'Trong']]],['Mặt sau',duiSau,[[770,700,'Ngoài'],[246,960,'Trong']]]],[440,640],{huong:'Háng ở trên'}),
+ nen('cang-chan','Cẳng chân',[['Mặt trước',chanTruoc,[[170,700,'Mác'],[700,700,'Chày']]],['Mặt sau',chanSau,[[730,700,'Mác'],[200,700,'Chày']]]],[440,560],{huong:'Gối ở trên'}),
+ nen('ban-chan','Bàn chân',[['Mặt mu',muChan,[[180,760,'Trong'],[700,760,'Ngoài']]],['Mặt gan',ganChan,[[720,760,'Trong'],[200,760,'Ngoài']]]],[450,620])
 ];

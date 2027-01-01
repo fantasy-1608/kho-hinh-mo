@@ -15,11 +15,12 @@
 <button id="exp" class="main">Tải ảnh</button>
 </header>
 <nav id="rail" aria-label="Mảnh rời"></nav>
-<div id="stage"><svg id="cv" viewBox="0 0 900 1080" role="img" aria-label="Hình đang chỉnh"><g id="l1"></g><g id="l2"></g><g id="l3" pointer-events="none"></g></svg><button id="zoom" aria-pressed="false">Phóng to</button></div>
+<div id="stage"><svg id="cv" viewBox="0 0 900 1080" role="img" aria-label="Hình đang chỉnh"><g id="l1"></g><g id="l2"></g><g id="l3" pointer-events="none"></g></svg><div id="xem" role="group" aria-label="Phần đang xem"></div></div>
 <div id="bar" aria-live="polite"></div>
 </div>
+<div id="bong" aria-hidden="true" hidden></div>
 
-<dialog id="kho" aria-labelledby="k1"><div class="dau"><h2 id="k1">Kho hình</h2><button data-dong>Đóng</button></div><input id="tim" type="search" aria-label="Tìm hình" placeholder="Tìm: đùi, ruột thừa, đinh…" autocomplete="off"><div id="khoND"></div></dialog>
+<dialog id="kho" aria-labelledby="k1"><div class="dau"><h2 id="k1">Kho hình</h2><button data-dong>Đóng</button></div><input id="tim" type="search" aria-label="Tìm hình" placeholder="Tìm: cẳng tay, đùi, ruột thừa…" autocomplete="off"><div id="khoND"></div></dialog>
 
 <dialog id="dlg" aria-labelledby="dh"><h2 id="dh">Ảnh đã xong</h2>
 <img id="png" alt="Ảnh vừa tạo"><p id="kiem"></p>

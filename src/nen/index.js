@@ -9,7 +9,7 @@ import ruot from './hoi-manh-trang.js';
 const [toanCanh,duongMat,ben]=oBung;
 // Hai kho lớn. Trong mỗi kho, hình chia tiếp theo `nhom` của từng hình nền.
 export const KHO=[
- {ten:'Tổng quát',nen:[bung,ben,toanCanh,duongMat,ruot]},
+ {ten:'Tổng quát',nen:[bung,toanCanh,duongMat,ruot,ben]},
  {ten:'CTCH',nen:[...ngoai,...chan,quay,...xuong]}
 ];
 export const NEN=KHO.flatMap(k=>k.nen);

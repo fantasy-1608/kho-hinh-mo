@@ -1,8 +1,7 @@
 // Hình bên ngoài da của chi trên: bàn tay, cẳng tay, cánh tay, mỗi vùng hai mặt. Tất cả vẽ theo bên phải.
 // Mặt sau dùng lại đường viền của mặt trước, lật ngang rồi vẽ chi tiết riêng.
 import {smooth} from '../khung.js';
-import {khoi,net,lat,ngon,ngang,mong,mo,L,B,dl,nen as lap} from './da.js';
-const nen=lap('Chi trên');
+import {khoi,net,lat,ngon,ngang,mong,mo,nen} from './da.js';
 
 /* ---------- Bàn tay, ngón hướng lên ---------- */
 const NG=[[[566,612],[616,236],82,62],[[488,560],[498,184],84,64],[[404,570],[382,226],80,60],[[338,650],[280,352],74,52]];
@@ -30,25 +29,7 @@ const canhTruoc=canh+net('M880,236 C790,214 700,244 600,214',4.5)+net('M652,252 
 const canhSau=lat(canh+net('M860,330 C770,286 680,262 590,232',4.5)+net('M590,236 C560,340 520,440 430,540',4)+net('M634,512 C680,486 740,500 800,540',4)+net('M452,540 C446,640 448,720 456,790')+net('M400,600 C392,690 404,760 430,820',3,'#d9bfb0')+net('M530,600 C532,690 516,760 490,820',3,'#d9bfb0')+net('M416,930 C430,900 480,900 494,932 C504,966 480,996 456,996 C430,996 406,966 416,930',4)+net('M396,1030 Q456,1052 516,1030')+ria);
 
 export default [
- nen('canh-tay-truoc','Cánh tay, mặt trước','Cánh tay','Nhìn từ trước, vai ở trên',canhTruoc,[450,680],[[190,700,'Ngoài'],[654,860,'Trong']],[
-  ['delta','Đường delta ngực',[L('cut',648,262,476,520,-10)]],
-  ['truocngoai','Đường trước ngoài',[L('cut',392,560,424,850,12)]],
-  ['vt','Vết rách',[L('rach',400,640,530,690,16)]]]),
- nen('canh-tay-sau','Cánh tay, mặt sau','Cánh tay','Nhìn từ sau, vai ở trên',canhSau,[450,680],[[710,700,'Ngoài'],[246,860,'Trong']],[
-  ['giua','Đường mổ phía sau',[L('cut',446,520,444,880)]],
-  ['dl','Khâu và dẫn lưu',[L('khau',446,520,444,860),dl(470,840,700,930)]]]),
- nen('cang-tay-truoc','Cẳng tay, mặt lòng','Cẳng tay','Nhìn từ mặt lòng, bàn tay ở trên',cangLong,[456,640],[[720,700,'Quay'],[200,700,'Trụ']],[
-  ['henry','Đường mổ phía trước',[L('cut',508,336,530,900,-16)]],
-  ['rach','Vết rách',[L('rach',380,560,540,600,18)]],
-  ['dl','Khâu và dẫn lưu',[L('khau',500,420,520,780,-10),dl(530,760,740,850)]]]),
- nen('cang-tay-sau','Cẳng tay, mặt mu','Cẳng tay','Nhìn từ mặt mu, bàn tay ở trên',cangMu,[450,640],[[180,700,'Quay'],[710,700,'Trụ']],[
-  ['tru','Đường mổ xương trụ',[L('cut',520,370,500,890,-34)]],
-  ['mat','Mất da',[B('matda',440,620,1.2,10)]]]),
- nen('ban-tay-long','Bàn tay, mặt lòng','Bàn tay','Nhìn từ mặt lòng',tayLong,[460,760],[[720,1000,'Quay'],[200,1000,'Trụ']],[
-  ['oct','Đường mổ ống cổ tay',[L('cut',446,800,450,926,8)]],
-  ['rach','Rách lòng bàn tay',[L('rach',370,720,540,760,14)]],
-  ['ngon','Vết rách ngón',[L('rach',462,420,530,400,6)]]]),
- nen('ban-tay-mu','Bàn tay, mặt mu','Bàn tay','Nhìn từ mặt mu',tayMu,[440,760],[[180,1000,'Quay'],[700,1000,'Trụ']],[
-  ['mat','Mất da mu tay',[B('matda',440,760,1.1)]],
-  ['rach','Rách mu tay',[L('rach',360,700,520,750,-14)]]])
+ nen('canh-tay','Cánh tay',[['Mặt trước',canhTruoc,[[190,700,'Ngoài'],[654,860,'Trong']]],['Mặt sau',canhSau,[[710,700,'Ngoài'],[246,860,'Trong']]]],[450,680],{huong:'Vai ở trên'}),
+ nen('cang-tay','Cẳng tay',[['Mặt trước (lòng)',cangLong,[[720,700,'Quay'],[200,700,'Trụ']]],['Mặt sau (mu)',cangMu,[[180,700,'Quay'],[710,700,'Trụ']]]],[456,640],{huong:'Bàn tay ở trên'}),
+ nen('ban-tay','Bàn tay',[['Mặt lòng',tayLong,[[720,1000,'Quay'],[200,1000,'Trụ']]],['Mặt mu',tayMu,[[180,1000,'Quay'],[700,1000,'Trụ']]]],[460,760])
 ];

@@ -14,9 +14,10 @@ const mong=(a,b,w)=>{const p=(t,o)=>diem(a,b,t,o).join(),{L}=truc(a,b),h=w/2,t0=
 const mo=(y,cao)=>`<rect width="900" height="${y}" fill="#fff"/><rect y="${y-1}" width="900" height="${cao}" fill="url(#ve-mo)"/>`;
 const defs='<defs><linearGradient id="ve-mo" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="ve-ben" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>';
 
-const DS=['cut','rach','matda','loxuong','xat','bam','khau','drain','thung','arrow','text','pen'];
-const L=(t,x,y,x2,y2,c=0)=>({t,x,y,x2,y2,c}),B=(t,x,y,k=1,a=0)=>({t,x,y,a,k}),dl=(x,y,x2,y2)=>({t:'drain',x,y,x2,y2});
-const moi=(x,y)=>({cut:{x,y:y-130,x2:x,y2:y+130,c:0},rach:{x:x-80,y:y-30,x2:x+80,y2:y+30,c:14},matda:{x,y,a:0,k:1},loxuong:{x,y,a:0,k:1},xat:{x,y,a:0,k:1},bam:{x,y,a:0,k:1},khau:{x,y:y-100,x2:x,y2:y+100,c:0},drain:{x:x+10,y:y+60,x2:x+260,y2:y+130},thung:{x,y,a:0,k:.8},arrow:{x:820,y:y-120,x2:x+110,y2:y-30},text:{x:780,y:y+230,w:'Ghi chú'}});
-const nen=nhom=>(id,ten,ben,huong,ve,tam,nhan,mau)=>({id,ten,nhom,ben,huong,ve,defs,manh:DS,moi:moi(...tam),phong:[Math.max(0,Math.min(390,tam[0]-255)),Math.min(468,tam[1]-306),510,612],nhan,
- mau:[...mau.map(([i,t,items])=>({id:i,ten:t,items})),{id:'none',ten:'Để trống',items:[]}],the:{nguon:'Tự vẽ bằng mã, không chép từ sách',nguoiDuyet:'',ngayDuyet:''}});
-export {khoi,net,lat,ngon,ngang,mong,mo,L,B,dl,nen};
+const DS=['rach','matda','loxuong','xat','bam','thung','cut','khau','drain','wire','khung','arrow','text','pen'];
+const the={nguon:'Tự vẽ bằng mã, không chép từ sách',nguoiDuyet:'',ngayDuyet:''};
+// (x,y): chỗ mảnh rơi xuống khi chạm để thêm.
+const moi=(x,y)=>({cut:{x,y:y-130,x2:x,y2:y+130,c:0},rach:{x:x-80,y:y-30,x2:x+80,y2:y+30,c:14},matda:{x,y,a:0,k:1},loxuong:{x,y,a:0,k:1},xat:{x,y,a:0,k:1},bam:{x,y,a:0,k:1},khau:{x,y:y-100,x2:x,y2:y+100,c:0},drain:{x:x+10,y:y+60,x2:x+260,y2:y+130},thung:{x,y,a:0,k:.8},wire:{x:x+60,y:y-90,x2:x-40,y2:y+90},khung:{x:x+170,y:y-200,x2:x+170,y2:y+200,d:170,ch:4},arrow:{x:820,y:y-120,x2:x+110,y2:y-30},text:{x:760,y:y+230,w:'Ghi chú'}});
+// mat: [tên mặt, hình, nhãn hai bên]. Mặt trước nằm trái, mặt sau nằm phải.
+const nen=(id,ten,mat,tam,{huong='',manh=DS,nhom='Bên ngoài',ben=ten,them={}}={})=>({id,ten,nhom,ben,huong,mat:mat.map(([ten,ve,nhan])=>({ten,ve,nhan})),defs,manh,moi:{...moi(...tam),...them},the});
+export {khoi,net,lat,ngon,ngang,mong,mo,DS,nen};

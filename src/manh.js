@@ -10,11 +10,11 @@ const rnd=(s,i)=>{const v=Math.sin(s*91.7+i*47.3)*9973;return v-Math.floor(v)};
 const jag=it=>{const L=Math.hypot(it.x2-it.x,it.y2-it.y)||1,n=Math.max(3,Math.round(L/26)),ux=(it.x2-it.x)/L,uy=(it.y2-it.y)/L;let d='';for(let i=0;i<=n;i++){const k=i/n*L,o=i&&i<n?(i%2?1:-1)*(4+rnd(it.s||1,i)*9):0;d+=(i?'L':'M')+r1(it.x+ux*k-uy*o)+','+r1(it.y+uy*k+ux*o)}return d};
 const ang=it=>Math.atan2(it.y2-it.y,it.x2-it.x)*180/Math.PI,len=it=>Math.hypot(it.x2-it.x,it.y2-it.y);
 // Đường cong được: c là độ vồng ở giữa đường, 0 là thẳng.
-const cong=(it,t)=>{const L=len(it)||1,c=2*(it.c||0),nx=-(it.y2-it.y)/L,ny=(it.x2-it.x)/L,mx=(it.x+it.x2)/2+nx*c,my=(it.y+it.y2)/2+ny*c,s=1-t;
+const cong=(it,t)=>{const L=len(it)||1,c=2*(it.c??(it.t==='drain'?-.09*L:0)),nx=-(it.y2-it.y)/L,ny=(it.x2-it.x)/L,mx=(it.x+it.x2)/2+nx*c,my=(it.y+it.y2)/2+ny*c,s=1-t;
  const dx=2*s*(mx-it.x)+2*t*(it.x2-mx),dy=2*s*(my-it.y)+2*t*(it.y2-my),d=Math.hypot(dx,dy)||1;
  return{x:s*s*it.x+2*s*t*mx+t*t*it.x2,y:s*s*it.y+2*s*t*my+t*t*it.y2,nx:-dy/d,ny:dx/d}};
 const duong=it=>{let d='';for(let i=0;i<=24;i++){const q=cong(it,i/24);d+=(i?'L':'M')+r1(q.x)+','+r1(q.y)}return d};
-const UON=['cut','khau','rach'];
+const UON=['cut','khau','rach','drain'];
 const LINE={
  fx:it=>{const d=jag(it);return `<path d="${d}" fill="none" stroke="#fff" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#b3261e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`},
  wire:it=>{const L=len(it);return `<g transform="translate(${r1(it.x)},${r1(it.y)}) rotate(${r1(ang(it))})"><path d="M-2,-5H${r1(L-16)}L${r1(L)},0L${r1(L-16)},5H-2Z" fill="${STEEL}" stroke="${EDGE}" stroke-width="3.5" stroke-linejoin="round"/></g>`},
@@ -28,7 +28,7 @@ const LINE={
  khung:it=>{const L=Math.max(120,len(it)),n=it.ch,d=it.d,h=Math.ceil(n/2);let s='';for(let i=0;i<n;i++){const x=r1(i<h?18+i*58:L-18-(n-1-i)*58);s+=`<path d="M${x},${d>0?-20:20}V${d}" stroke="${EDGE}" stroke-width="11" stroke-linecap="round"/><path d="M${x},${d>0?-20:20}V${d}" stroke="${STEEL}" stroke-width="5" stroke-linecap="round"/><rect x="${x-15}" y="-17" width="30" height="34" rx="5" fill="#4a5458" stroke="${EDGE}" stroke-width="3"/>`}
   return `<g transform="translate(${r1(it.x)},${r1(it.y)}) rotate(${r1(ang(it))})"><rect x="-14" y="-9" width="${r1(L+28)}" height="18" rx="9" fill="#39424a" stroke="${EDGE}" stroke-width="3"/>${s}</g>`},
  noi:it=>{const L=len(it),n=Math.max(2,Math.round(L/14));let t='';for(let i=0;i<n;i++){const x=(i+.5)*L/n;t+=`M${r1(x-3)},-7V7M${r1(x+3)},-7V7`}return `<g transform="translate(${r1(it.x)},${r1(it.y)}) rotate(${r1(ang(it))})"><path d="M0,-13H${r1(L)}M0,13H${r1(L)}" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="M0,-13H${r1(L)}M0,13H${r1(L)}${t}" fill="none" stroke="#1d4f91" stroke-width="4" stroke-linecap="round"/></g>`},
- drain:it=>{const q=`M${r1(it.x)},${r1(it.y)}Q${r1((it.x+it.x2)/2+(it.y2-it.y)*.18)},${r1((it.y+it.y2)/2-(it.x2-it.x)*.18)} ${r1(it.x2)},${r1(it.y2)}`;return `<path d="${q}" fill="none" stroke="${EDGE}" stroke-width="19" stroke-linecap="round"/><path d="${q}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="${q}" fill="none" stroke="${EDGE}" stroke-width="5" stroke-dasharray="2 20"/>`},
+ drain:it=>{const q=duong(it);return `<path d="${q}" fill="none" stroke="${EDGE}" stroke-width="19" stroke-linecap="round"/><path d="${q}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="${q}" fill="none" stroke="${EDGE}" stroke-width="5" stroke-dasharray="2 20"/>`},
  arrow:it=>{const L=len(it);return `<g transform="translate(${r1(it.x)},${r1(it.y)}) rotate(${r1(ang(it))})"><path d="M0,0H${r1(L-20)}" stroke="#fff" stroke-width="15"/><path d="M0,0H${r1(L-20)}" stroke="${EDGE}" stroke-width="6"/><path d="M${r1(L)},0l-32,-16v32Z" fill="${EDGE}"/></g>`}};
 const LOANG='M-78,-6C-84,-40 -50,-62 -20,-56C6,-70 50,-64 62,-36C88,-22 84,20 62,34C50,62 14,58 -6,54C-40,66 -74,42 -78,-6Z';
 const BOX={
@@ -49,4 +49,6 @@ const VET=['matda','loxuong','xat','bam'];
 const size=it=>it.t==='volar'?[-98,-188,98,66+(it.n-1)*58]:it.t==='straight'?[-38,-it.n*29-28,38,it.n*29+28]:it.t==='frag'?[-50,-40,52,44]:VET.includes(it.t)?[-84,-68,86,64]:it.t==='thep'?[-64,-18,64,56]:it.t==='luoi'?[-94,-62,94,62]:it.t==='khop'?[-156,-92,92,404]:it.t==='clip'?[-22,-42,22,42]:it.t==='hmnt'?[-46,-46,46,46]:it.t==='thung'?[-34,-32,36,34]:it.t==='trocar'?[-34,-34,34,34]:[-22,-22,22,22];
 const isL=it=>it.t in LINE,isB=it=>it.t in BOX;
 const NAME={volar:'Nẹp mặt lòng',straight:'Nẹp thẳng',head:'Vít nhìn đầu',screw:'Vít nhìn ngang',wire:'Kim Kirschner',fx:'Đường gãy',frag:'Mảnh xương rời',cut:'Đường mổ, cắt',rach:'Vết rách',matda:'Mất da',loxuong:'Lộ xương',xat:'Trầy xước',bam:'Bầm tím',drain:'Dẫn lưu',khau:'Đường khâu',trocar:'Lỗ trocar',clip:'Clip',dinh:'Đinh nội tủy',khung:'Khung ngoài',thep:'Chỉ thép',khop:'Khớp háng nhân tạo',luoi:'Lưới thoát vị',noi:'Miệng nối',thung:'Chỗ thủng',hmnt:'Hậu môn nhân tạo',arrow:'Mũi tên',text:'Chữ',pen:'Vẽ tay'};
-export {cong,duong,UON,VET,STEEL,EDGE,holes,head,plate,jag,ang,len,LINE,BOX,size,isL,isB,NAME};
+// Cột công cụ chia theo các nhóm này.
+const NHOM=[['Vết thương',['rach','matda','loxuong','xat','bam','thung']],['Xương gãy',['fx','frag']],['Xử trí',['cut','khau','drain','trocar','hmnt','noi','clip','luoi','volar','straight','screw','head','wire','dinh','thep','khung','khop']],['Ghi chú',['arrow','text','pen']]];
+export {NHOM,cong,duong,UON,VET,STEEL,EDGE,holes,head,plate,jag,ang,len,LINE,BOX,size,isL,isB,NAME};
