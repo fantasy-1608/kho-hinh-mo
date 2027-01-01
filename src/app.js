@@ -190,6 +190,8 @@ const xuatAnh=()=>{const c=document.createElement('canvas'),g=c.getContext('2d')
   $('kiem').textContent=(nen.ben?`Hình này là ${tenBen(nen,S.side).toLowerCase()}. `:'')+'Xem lại bên và dụng cụ trước khi dùng.';say('');if(!$('dlg').open)$('dlg').showModal()},'image/png')};
 $('den').onclick=()=>{den=!den;xuatAnh()};
 $('save').onclick=()=>{taive(blob,tenTep()+(den?'-den-trang':'')+'.png');say('Đã tải ảnh PNG.')};
+$('jpg').onclick=async()=>{try{await $('png').decode();const c=document.createElement('canvas'),g=c.getContext('2d');c.width=$('png').naturalWidth;c.height=$('png').naturalHeight;g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage($('png'),0,0);   // JPEG không có nền trong suốt nên lót trắng
+ c.toBlob(b=>{if(!b)return say('Chưa tạo được JPEG. Dùng Tải PNG giúp mình.');taive(b,tenTep()+(den?'-den-trang':'')+'.jpg');say('Đã tải ảnh JPEG.')},'image/jpeg',.93)}catch{say('Chưa tạo được JPEG. Dùng Tải PNG giúp mình.')}};
 $('svgtai').onclick=()=>{taive(new Blob([tepSvg(nen,S)],{type:'image/svg+xml'}),tenTep()+'.svg');say('Đã tải ảnh SVG.')};
 $('copyimg').onclick=()=>{try{navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(()=>say('Đã chép ảnh.')).catch(()=>say('Chưa chép được. Dùng Tải PNG giúp mình.'))}catch{say('Chưa chép được. Dùng Tải PNG giúp mình.')}};
 

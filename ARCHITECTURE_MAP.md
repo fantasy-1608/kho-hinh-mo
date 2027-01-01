@@ -1,7 +1,7 @@
 # Kho hình mổ (TTPT)
 
 ## Overview
-Trang web tĩnh tạo hình minh họa phẫu thuật 2D: chọn một tấm trống theo vùng, kéo vết thương, đường mổ, dẫn lưu, dụng cụ vào để ghép thành ca thật, tải PNG/SVG. Người dùng tự đưa ảnh đi nơi khác. Không liên quan HIS, không có dữ liệu người bệnh, không máy chủ, không gọi mạng ngoài (CSP chặn).
+Trang web tĩnh tạo hình minh họa phẫu thuật 2D: chọn một tấm trống theo vùng, kéo vết thương, đường mổ, dẫn lưu, dụng cụ vào để ghép thành ca thật, tải PNG/JPEG/SVG. Người dùng tự đưa ảnh đi nơi khác. Không liên quan HIS, không có dữ liệu người bệnh, không máy chủ, không gọi mạng ngoài (CSP chặn).
 
 ## Architecture Diagram
 ```text

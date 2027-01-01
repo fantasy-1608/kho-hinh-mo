@@ -1,6 +1,6 @@
 # Kho hình mổ
 
-Trang web tạo hình minh họa phẫu thuật 2D: chọn một tấm trống (mặt trước và mặt sau), kéo vết thương, đường mổ, dẫn lưu, dụng cụ vào cho đúng từng ca, tải ảnh PNG hoặc SVG.
+Trang web tạo hình minh họa phẫu thuật 2D: chọn một tấm trống (mặt trước và mặt sau), kéo vết thương, đường mổ, dẫn lưu, dụng cụ vào cho đúng từng ca, tải ảnh PNG, JPEG hoặc SVG.
 
 Mở trang: https://fantasy-1608.github.io/kho-hinh-mo/
 
