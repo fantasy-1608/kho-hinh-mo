@@ -29,3 +29,8 @@ test('tệp mẫu hỏng hoặc lạ thì từ chối',()=>{for(const x of['','{
 
 test('chữ gõ vào được thoát ký tự',()=>assert.doesNotMatch(lopManh(NEN[0],{side:'P',items:[{t:'text',id:1,x:1,y:1,w:'<img onerror=x>'}]}),/<img/));
 test('mẫu dùng chung trong mau/ đều đọc được',()=>{for(const f of readdirSync(new URL('../mau/',import.meta.url)))if(f.endsWith('.json'))assert.ok(docMau(readFileSync(new URL('../mau/'+f,import.meta.url),'utf8')),f)});
+
+test('đường cong: nút giữa nằm đúng độ vồng, c=0 thì thẳng',async()=>{const{cong}=await import('../src/manh.js'),q=cong({x:0,y:0,x2:100,y2:0,c:20},.5);
+ assert.deepEqual([Math.round(q.x),Math.round(q.y)],[50,20]);assert.equal(cong({x:0,y:0,x2:100,y2:0},.5).y,0)});
+test('hình bên ngoài: đủ hai mặt cho từng vùng, tên và mã không trùng',()=>{assert.equal(new Set(NEN.map(n=>n.id)).size,NEN.length);
+ for(const v of['canh-tay','cang-tay','ban-tay'])assert.equal(NEN.filter(n=>n.id.startsWith(v)&&n.ben).length,2,v)});

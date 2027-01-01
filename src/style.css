@@ -63,3 +63,4 @@ header .tro{font-weight:400}
 #luumau form{display:flex;gap:8px;flex-wrap:wrap}#luumau input{flex:1 1 200px;border-color:var(--line);background:var(--bg)}
 #side[hidden]{display:none}
 @media(max-width:760px){h1{flex:1 1 calc(100% - 168px)}#undo,#redo,#them{order:1;width:44px;padding:0}.side,#mo,#exp{order:2}#mo{flex:1 1 90px;padding:0 10px}.luoi{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
+.nhom{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px}.nhom button[aria-pressed=true]{background:var(--ink);color:var(--on)}

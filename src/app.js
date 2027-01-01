@@ -1,5 +1,5 @@
 import {W,H,r1,esc} from './khung.js';
-import {LINE,BOX,size,holes,isL,isB,NAME} from './manh.js';
+import {LINE,BOX,size,holes,UON,VET,isL,isB,NAME} from './manh.js';
 import {lopNen,lopManh,lopChu,tepSvg,thieuBen,daDuyet,tenBen,hopLe} from './hinh.js';
 import {NEN,timNen} from './nen/index.js';
 import {taoMau,docMau,tuMau,mauHopLe} from './mau.js';
@@ -33,10 +33,10 @@ const bar=canhBao=>{const it=get(),B=$('bar'),b=document.createElement('div'),p=
  add('Nhân đôi',()=>{const o=structuredClone(it);o.id=S.id++;if(o.p)o.p=o.p.map(q=>[q[0]+30,q[1]+30]);else{o.x+=30;o.y+=30;if('x2'in o){o.x2+=30;o.y2+=30}}if(o.s)o.s=o.id;S.items.push(o);sel=o.id});
  add('Ra sau',()=>{S.items=[it,...S.items.filter(x=>x!==it)]});
  add('Xóa',()=>{S.items=S.items.filter(x=>x!==it);sel=null});
- p.textContent='n'in it?'Chạm lỗ nẹp để đặt hoặc bỏ vít.':isL(it)?'Kéo hai nút vàng để đổi hướng và độ dài.':isB(it)&&it.t!=='head'?'Nút trên để xoay, nút dưới để đổi cỡ.':'Kéo để dời chỗ.'};
+ p.textContent='n'in it?'Chạm lỗ nẹp để đặt hoặc bỏ vít.':UON.includes(it.t)?'Kéo nút ở giữa để uốn cong, hai nút đầu để đổi hướng.':isL(it)?'Kéo hai nút vàng để đổi hướng và độ dài.':isB(it)&&it.t!=='head'?'Nút trên để xoay, nút dưới để đổi cỡ.':'Kéo để dời chỗ.'};
 
 const ICON={volar:['-120 -210 240 440',{n:3,f:[0,1,2,3,7,8,9]}],straight:['-130 -190 260 380',{n:5,f:[0,1,3,4]}],head:['-34 -34 68 68'],frag:['-70 -60 140 130'],trocar:['-44 -44 88 88',{mm:10}],thung:['-46 -44 92 92'],clip:['-60 -56 120 120'],hmnt:['-60 -60 120 120'],
- screw:['-20 -80 190 190',{x:16,y:-40,x2:140,y2:70}],wire:['0 0 200 200',{x:30,y:30,x2:175,y2:175}],fx:['0 0 160 160',{x:15,y:95,x2:145,y2:65,s:3}],cut:['0 0 160 160',{x:40,y:25,x2:120,y2:140}],khau:['0 0 160 160',{x:25,y:120,x2:135,y2:40}],drain:['0 0 200 200',{x:35,y:60,x2:165,y2:140}],arrow:['0 0 160 160',{x:25,y:125,x2:135,y2:35}],
+ screw:['-20 -80 190 190',{x:16,y:-40,x2:140,y2:70}],wire:['0 0 200 200',{x:30,y:30,x2:175,y2:175}],fx:['0 0 160 160',{x:15,y:95,x2:145,y2:65,s:3}],cut:['0 0 160 160',{x:40,y:25,x2:120,y2:140}],matda:['-96 -96 192 192'],loxuong:['-96 -96 192 192'],xat:['-96 -96 192 192'],bam:['-96 -96 192 192'],rach:['0 0 160 160',{x:20,y:110,x2:140,y2:50,c:12}],khau:['0 0 160 160',{x:25,y:120,x2:135,y2:40}],drain:['0 0 200 200',{x:35,y:60,x2:165,y2:140}],arrow:['0 0 160 160',{x:25,y:125,x2:135,y2:35}],
  text:['0 0 100 100','<text x="50" y="70" font-size="56" font-weight="700" text-anchor="middle" fill="#16191a">A</text>'],pen:['0 0 100 100','<path d="M18,66C34,20 46,84 58,48S78,34 84,54" fill="none" stroke="#16191a" stroke-width="7" stroke-linecap="round"/>']};
 const icon=k=>{const[v,o]=ICON[k];return `<svg viewBox="${v}" aria-hidden="true">${typeof o==='string'?o:(LINE[k]||BOX[k])({t:k,...o})}</svg>`};
 const veRail=()=>{$('rail').innerHTML='<b>Chạm để thêm, rồi kéo</b>'+nen.manh.map(k=>`<button data-k="${k}">${icon(k)}${NAME[k]}</button>`).join('')};
@@ -66,8 +66,9 @@ $('cv').onpointermove=e=>{if(!mode||!e.isPrimary)return;const[x,y]=pt(e),{o,k}=m
  const dx=x-mode.x,dy=y-mode.y;
  if(k==='m'){const q=mode.ox;if(o.p)o.p=q.p.map(z=>[z[0]+dx,z[1]+dy]);else{o.x=Math.min(W-10,Math.max(10,q.x+dx));o.y=Math.min(H-10,Math.max(10,q.y+dy));if('x2'in o){o.x2=q.x2+(o.x-q.x);o.y2=q.y2+(o.y-q.y)}}}
  else if(k==='1'){o.x=x;o.y=y}else if(k==='2'){o.x2=x;o.y2=y}
+ else if(k==='c'){const L=Math.hypot(o.x2-o.x,o.y2-o.y)||1,c=((x-(o.x+o.x2)/2)*-(o.y2-o.y)+(y-(o.y+o.y2)/2)*(o.x2-o.x))/L;o.c=Math.abs(c)<6?0:Math.max(-300,Math.min(300,r1(c)))}
  else if(k==='r'){let a=Math.atan2(y-o.y,x-o.x)*180/Math.PI+90;if(Math.abs(a-Math.round(a/90)*90)<3)a=Math.round(a/90)*90;o.a=a}
- else if(k==='s'){const b=size(o);o.k=r1(Math.min(2,Math.max(.5,Math.hypot(x-o.x,y-o.y)/Math.hypot(b[2],b[3])))*10)/10}
+ else if(k==='s'){const b=size(o);o.k=r1(Math.min(VET.includes(o.t)?3.5:2,Math.max(VET.includes(o.t)?.3:.5,Math.hypot(x-o.x,y-o.y)/Math.hypot(b[2],b[3])))*10)/10}
  ve()};
 $('cv').onpointerup=$('cv').onpointercancel=e=>{if(!mode||!e.isPrimary)return;const m=mode;mode=null;
  if(m.k==='pen'&&m.o.p.length<2){S.items.pop();past.pop()}
@@ -86,16 +87,18 @@ addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName)||documen
 /* ---------- Kho hình ---------- */
 for(const b of document.querySelectorAll('[data-dong]'))b.onclick=()=>b.closest('dialog').close();
 const anh=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
-let chon=[];
+let chon=[],nhomMo=null;
 const theMau=(n,ten,items,xoa)=>{const i=chon.push([n.id,items])-1;
  return `<div class="the"><button data-i="${i}"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${nho(n,items)}</svg>${esc(ten)}</button>${xoa==null?'':`<button class="bo" data-x="${xoa}" aria-label="Xóa mẫu ${esc(ten)}">Xóa</button>`}</div>`};
 const nho=(n,items)=>{const T={nen:n.id,side:null,items};return `<image width="${W}" height="${H}" href="${esc(anh(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="300" height="360">${lopNen(n,T)}${lopManh(n,T)}</svg>`))}"/>`};
-const veKho=()=>{chon=[];let h='';
- if(rieng.length)h+='<h3>Mẫu của tôi</h3><div class="luoi">'+rieng.map((m,i)=>theMau(timNen(m.nen),m.ten,m.items,i)).join('')+'</div>';
- for(const n of NEN)h+=`<h3>${esc(n.nhom)}: ${esc(n.ten)}</h3><div class="luoi">`+[...n.mau,...CHUNG.filter(m=>m.nen===n.id)].map(m=>theMau(n,m.ten,m.items)).join('')+'</div>';
+const veKho=()=>{chon=[];const nhom=[...new Set(NEN.map(n=>n.nhom)),...(rieng.length?['Mẫu của tôi']:[])];if(!nhom.includes(nhomMo))nhomMo=timNen(S.nen).nhom;
+ let h='<div class="nhom" role="group" aria-label="Nhóm hình">'+nhom.map(t=>`<button data-n="${esc(t)}" aria-pressed="${t===nhomMo}">${esc(t)}</button>`).join('')+'</div>';
+ if(nhomMo==='Mẫu của tôi')h+='<div class="luoi">'+rieng.map((m,i)=>theMau(timNen(m.nen),m.ten,m.items,i)).join('')+'</div>';
+ for(const n of NEN.filter(n=>n.nhom===nhomMo))h+=`<h3>${esc(n.ten)}</h3><div class="luoi">`+[...n.mau,...CHUNG.filter(m=>m.nen===n.id)].map(m=>theMau(n,m.ten,m.items)).join('')+'</div>';
  $('khoND').innerHTML=h};
 $('mo').onclick=()=>{veKho();$('kho').showModal()};
 $('khoND').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.n){nhomMo=b.dataset.n;veKho();$('khoND').querySelector('[aria-pressed=true]').focus();return}
  if(b.dataset.x!=null){if(b.dataset.chac){rieng.splice(+b.dataset.x,1);ghi(KMAU,rieng);veKho()}else{b.dataset.chac=1;b.textContent='Xóa hẳn?'}return}
  mark();const[id,items]=chon[+b.dataset.i];S=tuMau(id,items);sel=null;pen=false;all();$('kho').close()};
 

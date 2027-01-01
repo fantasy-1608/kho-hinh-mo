@@ -16,6 +16,9 @@ Lệnh: `pnpm test`, `pnpm run build`. `docs/` là bản để đưa lên web, s
 - Hình nền mới: tạo `src/nen/<tên>.js` theo khung 900×1080, thêm vào `src/nen/index.js`. `ben` là chữ in trước Phải/Trái (vd. `Tay`), để `null` nếu không lật. Id gradient phải bắt đầu bằng `ve-` để không trùng nút trên trang.
 - Mẫu mới: chỉnh trên trang, bấm ⋯ → Tải tệp mẫu, bỏ tệp vào `mau/` rồi gộp lại.
 
+- Nhóm trong kho lấy từ `nhom` của từng hình nền. `chi-tren-ngoai.js` chứa 6 hình bên ngoài da (cánh tay, cẳng tay, bàn tay, mỗi vùng hai mặt); mặt sau là đường viền mặt trước lật ngang.
+- Đường mổ, đường khâu, vết rách uốn cong bằng `c` (độ vồng ở giữa, 0 là thẳng).
+
 ## Blast Radius Matrix
 | Phần | Ảnh hưởng | Sai thì sao |
 |---|---|---|

@@ -34,7 +34,7 @@ const PRE={none:[],
  wire:[{t:'fx',x:461,y:672,x2:684,y2:650,s:3},{t:'wire',x:702,y:452,x2:510,y2:830},{t:'wire',x:722,y:500,x2:506,y2:770},{t:'wire',x:452,y:552,x2:640,y2:830}]};
 
 export default {
- id:'dau-duoi-xuong-quay', ten:'Đầu dưới xương quay', nhom:'Chấn thương', ben:'Tay', huong:'Nhìn từ mặt lòng',
+ id:'dau-duoi-xuong-quay', ten:'Đầu dưới xương quay', nhom:'Xương', ben:'Tay', huong:'Nhìn từ mặt lòng',
  ve:BASE, defs:DEFS, moi:NEW,
  manh:['fx','frag','volar','straight','screw','head','wire','cut','drain','arrow','text','pen'],
  phong:[270,430,510,612],                       // khung Phóng to, theo bên phải
