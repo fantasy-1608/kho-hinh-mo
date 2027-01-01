@@ -24,7 +24,7 @@ const day=(y=1000)=>`<rect y="${y}" width="900" height="${1081-y}" fill="url(#ve
 const defs='<defs><linearGradient id="ve-day" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><linearGradient id="ve-kia" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".72"/></linearGradient><linearGradient id="ve-mo" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="ve-ben" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>';
 
 const DS=['rach','matda','loxuong','xat','bam','thung','cut','khau','drain','wire','khung','arrow','text','pen',...Object.keys(TEN)];
-const the={nguon:'Tự vẽ bằng mã, không chép từ sách',nguoiDuyet:'',ngayDuyet:''};
+const the={nguon:'Tự vẽ bằng mã, không chép từ sách'};
 // (x,y): chỗ mảnh rơi xuống khi chạm để thêm.
 const moi=(x,y)=>({cut:{x,y:y-130,x2:x,y2:y+130,c:0},rach:{x:x-80,y:y-30,x2:x+80,y2:y+30,c:14},matda:{x,y,a:0,k:1},loxuong:{x,y,a:0,k:1},xat:{x,y,a:0,k:1},bam:{x,y,a:0,k:1},khau:{x,y:y-100,x2:x,y2:y+100,c:0},drain:{x:x+10,y:y+60,x2:x+260,y2:y+130},thung:{x,y,a:0,k:.8},wire:{x:x+60,y:y-90,x2:x-40,y2:y+90},khung:{x:x+170,y:y-200,x2:x+170,y2:y+200,d:170,ch:4},arrow:{x:820,y:y-120,x2:x+110,y2:y-30},text:{x:760,y:y+230,w:'Ghi chú'}});
 // mat: [tên mặt, hình, nhãn hai bên]. Mặt trước nằm trái, mặt sau nằm phải.

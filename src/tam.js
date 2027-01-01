@@ -9,9 +9,9 @@ const nho=new Map();
 export const tam=S=>{const o=cacO(S),khoa=o.join('|');if(nho.has(khoa))return nho.get(khoa);
  const goc=o.map(q=>timNen(q[0])),dau=goc[0],rieng=[...new Set(goc)];let t;
  if(rieng.length===1&&o.length===dau.mat.length&&o.every((q,i)=>q[1]===i))t=dau;
- else{const ben=rieng.find(n=>n.ben),duyet=rieng.every(n=>n.the.nguoiDuyet&&n.the.ngayDuyet);
+ else{const ben=rieng.find(n=>n.ben);
   const mot=o.filter(q=>q[0]===dau.id);
-  t={...dau,ten:mot.length===1&&dau.mat[mot[0][1]].rieng||dau.ten,ghep:true,ben:ben?ben.ben:null,benDau:dau.ben,defs:[...new Set(rieng.map(n=>n.defs))].join(''),manh:[...new Set(rieng.flatMap(n=>n.manh))],the:duyet?dau.the:{nguon:dau.the.nguon,nguoiDuyet:'',ngayDuyet:''},
+  t={...dau,ten:mot.length===1&&dau.mat[mot[0][1]].rieng||dau.ten,ghep:true,ben:ben?ben.ben:null,benDau:dau.ben,defs:[...new Set(rieng.map(n=>n.defs))].join(''),manh:[...new Set(rieng.flatMap(n=>n.manh))],
    mat:o.map(([,i],j)=>({...goc[j].mat[i],goc:goc[j],lat:!!goc[j].ben,...(goc[j]===dau?{}:{them:true})}))}}
  nho.set(khoa,t);return t};
 export const gocCua=(t,i)=>t.mat[i].goc||t;

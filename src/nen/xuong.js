@@ -74,7 +74,7 @@ const goiNgoai=mem([[518,-60],[552,-60],[566,80],[612,220],[664,326],[624,330],[
 const DS=['fx','frag','straight','screw','head','wire','dinh','thep','khung','drain','arrow','text','pen'];
 const lap=(id,ten,ben,ve,[x,y],nhan,{huong='Nhìn từ trước',them=[],moi={}}={})=>({id,ten,nhom:'Xương',ben,huong:'',mat:[{ten:huong,ve,nhan}],defs,manh:[...them,...DS],phong:[Math.max(0,Math.min(390,x-255)),Math.max(0,Math.min(468,y-306)),510,612],
  moi:{fx:{x:x-60,y:y+10,x2:x+60,y2:y-10},frag:{x:x+20,y,a:0,k:1},straight:{x,y,a:0,k:.8,n:6,f:[0,1,4,5]},screw:{x:x-110,y:y-40,x2:x+50,y2:y+20},head:{x,y:y+60,a:0,k:1},wire:{x:x+110,y:y-130,x2:x-30,y2:y+130},dinh:{x,y:y-250,x2:x,y2:y+250,ct:3},thep:{x,y:y+30,a:0,k:1},khung:{x:x+170,y:y-220,x2:x+170,y2:y+220,d:170,ch:4},
-  khop:{x,y,a:0,k:1,tp:1},drain:{x:x+20,y:y+120,x2:x+270,y2:y+200},arrow:{x:810,y:y-130,x2:x+100,y2:y-30},text:{x:780,y:y+180,w:'Ghi chú'},...moi},the:{nguon:'Tự vẽ bằng mã, không chép từ sách',nguoiDuyet:'',ngayDuyet:''}});
+  khop:{x,y,a:0,k:1,tp:1},drain:{x:x+20,y:y+120,x2:x+270,y2:y+200},arrow:{x:810,y:y-130,x2:x+100,y2:y-30},text:{x:780,y:y+180,w:'Ghi chú'},...moi},the:{nguon:'Tự vẽ bằng mã, không chép từ sách'}});
 const hai=(n,ve,nhan)=>{n.mat.push({ten:'Nhìn từ ngoài',ve,nhan});return n};
 const NT=(y,a=150,b=730)=>[[a,y,'Ngoài'],[b,y,'Trong']];
 

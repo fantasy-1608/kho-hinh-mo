@@ -36,7 +36,7 @@ Lệnh: `pnpm test`, `pnpm run build`. `docs/` là bản để đưa lên web, s
 ## Known Issues & Key Decisions
 - **Bên phải/trái:** tọa độ mảnh là đúng chỗ nhìn thấy; đổi bên thì `doiBen` soi gương từng mảnh trong mặt của nó. Tệp mẫu luôn lưu theo bên phải và không ghi bên; chưa chọn bên thì không tải được ảnh.
 - **Không làm ca dựng sẵn (chốt 01/01/2027):** kho chỉ có tấm trống, người dùng tự ghép. Trước đó có 78 mẫu dựng sẵn, đã bỏ vì hiểu sai ý.
-- **Duyệt hình:** chưa điền `the.nguoiDuyet` và `the.ngayDuyet` thì chỉ màn hình báo "Hình chưa được duyệt". Ảnh tải về không in dòng này (chốt 02/01/2027): người dùng tự duyệt ảnh trước khi tải. Hình bụng cần bác sĩ Ngoại tổng hợp duyệt.
+- **Duyệt hình (chốt lại 02/01/2027, thay quyết định không in trước đó):** trạng thái, người và ngày duyệt của từng hình nằm ở `src/duyet.js`, thiếu gì cũng coi là chưa duyệt. Hình chưa duyệt thì `lopDuyet` trong `hinh.js` in "Hình chưa được duyệt" ở dải riêng dưới từng hình, chung cho màn hình và mọi kiểu xuất. Mẫu của người dùng không mang trạng thái này. Sửa nét hình đã duyệt thì trả về chưa duyệt. Hình bụng cần bác sĩ Ngoại tổng hợp duyệt.
 - **Đưa lên web:** chủ dự án muốn hoàn thiện kho và công cụ rồi mới đẩy; hỏi trước mỗi lần đẩy.
 - **Nguồn hình:** tự vẽ bằng mã, trừ các tấm ngoài da chi dưới và mu bàn tay dùng nét của Servier Medical Art (`src/nen/servier.js`, CC BY 4.0). Giấy phép bắt ghi nguồn và nói có chỉnh, nên `servier()` trong `da.js` gắn `mat.nguon`, `hinh.js` in dòng đó ở góc từng mặt: không được bỏ. Không lấy hình AO hay sách phẫu thuật (bản quyền).
 - **Chốt 01/01/2027:** bỏ phần dò HIS, đoạn tường trình soạn sẵn, sổ đo thời gian.

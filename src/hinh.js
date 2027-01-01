@@ -1,11 +1,14 @@
 // Dựng hình SVG từ trạng thái {side,items}. Không đụng tới màn hình nên kiểm thử được.
 import {W,H,r1,esc} from './khung.js';
-import {oHopLe,oCua} from './tam.js';
+import {oHopLe,oCua,gocCua} from './tam.js';
+import {hinhDaDuyet} from './duyet.js';
 import {lopMat} from './om.js';
 import {EDGE,LINE,BOX,size,cong,duong,UON,isL,isB,NAME} from './manh.js';
 
 const F='system-ui,-apple-system,Arial,sans-serif';
-export const daDuyet=nen=>!!(nen.the.nguoiDuyet&&nen.the.ngayDuyet);
+// Các hình trong ảnh còn chờ duyệt (ảnh ghép thì mỗi hình tính riêng).
+export const choDuyet=nen=>nen.mat.flatMap((_,i)=>hinhDaDuyet(gocCua(nen,i).id)?[]:[i]);
+export const CHUADUYET='Hình chưa được duyệt';
 export const tenBen=(nen,side)=>nen.ben+(side==='T'?' trái':' phải');
 export const thieuBen=(nen,S)=>!!nen.ben&&S.side!=='P'&&S.side!=='T';
 
@@ -54,14 +57,16 @@ export const lopNen=(nen,S)=>`<rect width="${rong(nen)}" height="${H}" fill="#ff
  +nen.mat.slice(1).map((_,i)=>`<path d="M${(i+1)*W},110V${H-30}" stroke="#d3d8d1" stroke-width="2"/>`).join('');
 // Chú thích: các số có ghi lời thì in thành danh sách dưới ảnh, chia cột theo số hình.
 const loi=S=>S.items.filter(i=>i.t==='so'&&i.w.trim()).sort((a,b)=>a.stt-b.stt);
-const HANG=46;
-export const cao=(nen,S)=>{const n=loi(S).length;return H+(n?44+Math.ceil(n/nen.mat.length)*HANG:0)};
-const lopLoi=(nen,S)=>{const ds=loi(S);if(!ds.length)return '';const hang=Math.ceil(ds.length/nen.mat.length);
- return `<g pointer-events="none"><rect y="${H}" width="${rong(nen)}" height="${cao(nen,S)-H}" fill="#fff"/><path d="M24,${H+8}H${rong(nen)-24}" stroke="#d3d8d1" stroke-width="2"/>`+ds.map((o,i)=>chu(24+Math.floor(i/hang)*W,H+54+i%hang*HANG,28,400,EDGE,'start',`${o.stt}. ${o.w.trim()}`)).join('')+'</g>'};
+const HANG=46,DAI=48;
+const day=nen=>H+(choDuyet(nen).length?DAI:0);        // dải ghi trạng thái duyệt nằm dưới hình nên không che nét vẽ
+export const cao=(nen,S)=>{const n=loi(S).length;return day(nen)+(n?44+Math.ceil(n/nen.mat.length)*HANG:0)};
+const lopDuyet=nen=>{const ds=choDuyet(nen);return ds.length?`<g pointer-events="none"><rect y="${H-1}" width="${rong(nen)}" height="${DAI+2}" fill="#fff"/>${ds.map(i=>chu(i*W+24,H+33,28,600,'#a11f17','start',CHUADUYET)).join('')}</g>`:''};
+const lopLoi=(nen,S)=>{const ds=loi(S);if(!ds.length)return '';const Y=day(nen),hang=Math.ceil(ds.length/nen.mat.length);
+ return `<g pointer-events="none"><rect y="${Y-1}" width="${rong(nen)}" height="${cao(nen,S)-Y+1}" fill="#fff"/><path d="M24,${Y+8}H${rong(nen)-24}" stroke="#d3d8d1" stroke-width="2"/>`+ds.map((o,i)=>chu(24+Math.floor(i/hang)*W,Y+54+i%hang*HANG,28,400,EDGE,'start',`${o.stt}. ${o.w.trim()}`)).join('')+'</g>'};
 // Đánh lại số 1, 2, 3... theo thứ tự đã đặt, để xóa một số không bị hụt.
 export const danhSo=S=>S.items.filter(i=>i.t==='so').map((o,i)=>[o,i]).sort((a,b)=>a[0].stt-b[0].stt||a[1]-b[1]).forEach(([o],i)=>{o.stt=i+1});
 export const lopManh=(nen,S,{sua=false,sel=null}={})=>{const o=sua&&S.items.find(i=>i.id===sel);
- const ds=S.items.map(it=>sua?`<g data-id="${it.id}">${hit(it)}${body(it)}</g>`:body(it)).join(''),mat=lopMat(nen,S);return(sua?`<g clip-path="url(#ve-to)">${mat}${ds}</g>`:mat+ds)+lopLoi(nen,S)+(o?handles(o):'')};
+ const ds=S.items.map(it=>sua?`<g data-id="${it.id}">${hit(it)}${body(it)}</g>`:body(it)).join(''),mat=lopMat(nen,S);return(sua?`<g clip-path="url(#ve-to)">${mat}${ds}</g>`:mat+ds)+lopDuyet(nen)+lopLoi(nen,S)+(o?handles(o):'')};
 
 // Tọa độ mảnh là đúng chỗ nhìn thấy. Đổi bên thì từng mảnh soi gương trong mặt của nó, nên mặt trước vẫn ở bên trái.
 export const guong=(it,nen)=>{const i=oCua(it,nen.mat.length),f=x=>(2*i+1)*W-x,o=structuredClone(it);if(!coBen(nen,nen.mat[i]))return o;

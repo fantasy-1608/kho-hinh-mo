@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {readdirSync,readFileSync} from 'node:fs';
 import {NEN,KHO,timNen,khoCua} from '../src/nen/index.js';
 import {NAME,LINE,BOX,NHOM} from '../src/manh.js';
-import {tepSvg,hopLe,lopManh,doiBen,guong,cao,coAnh,danhSo} from '../src/hinh.js';
+import {DUYET,duDuyet,hinhDaDuyet} from '../src/duyet.js';
+import {choDuyet,tepSvg,hopLe,lopManh,doiBen,guong,cao,coAnh,danhSo} from '../src/hinh.js';
 import {taoMau,docMau,tuMau,mauHopLe,doiMaCu} from '../src/mau.js';
 import {OM,cacNgon,omNgon,omTai,mucNgon,chonNgon,ngonKe} from '../src/om.js';
 import {timManh,KHAC} from '../src/tim.js';
@@ -23,14 +24,21 @@ test('hình có bên: chưa chọn thì không xuất được, chọn rồi th�
  assert.match(p,/TAY PHẢI/);assert.doesNotMatch(p,/TAY TRÁI|translate\(900,0\)/);
  assert.match(t,/TAY TRÁI/);assert.doesNotMatch(t,/TAY PHẢI/);assert.match(t,/translate\(900,0\) scale\(-1,1\)/)});
 
-test('ảnh tải về không in dòng chưa duyệt',()=>{for(const n of NEN)assert.doesNotMatch(tepSvg(n,voi(n,[],n.ben?'P':null)),/chưa duyệt|Bản thử/)});
+const DONG=/Hình chưa được duyệt/g,demDong=v=>(v.match(DONG)||[]).length,anhCua=n=>tepSvg(n,voi(n,[],n.ben?'P':null));
+const duyetThu=(id,d,f)=>{const cu=DUYET[id];DUYET[id]=d;try{f()}finally{DUYET[id]=cu}};
+test('bảng duyệt có đủ mọi hình, không thừa tên; hình đánh dấu đã duyệt phải đủ người và ngày',()=>{assert.deepEqual(Object.keys(DUYET).sort(),NEN.map(n=>n.id).sort());
+ for(const[id,d]of Object.entries(DUYET))assert.ok(d.duyet===false&&!d.nguoi&&!d.ngay||duDuyet(d),id);
+ const ok={duyet:true,nguoi:'BS. Thử',ngay:'2027-01-02'};assert.ok(duDuyet(ok));for(const x of[{duyet:false},{duyet:'true'},{nguoi:' '},{ngay:''},{ngay:'2027-02-30'},{ngay:'02/01/2027'}])assert.ok(!duDuyet({...ok,...x}),JSON.stringify(x));assert.ok(!hinhDaDuyet('la'))});
+test('hình chưa duyệt thì ảnh nào cũng in dòng báo, nằm dưới hình; duyệt rồi thì hết và ảnh về cỡ cũ',()=>{for(const n of NEN)if(!hinhDaDuyet(n.id)){assert.equal(demDong(anhCua(n)),n.mat.length,n.id);assert.ok(cao(n,voi(n,[]))>1080)}
+ const n=timNen('ben');duyetThu('ben',{duyet:true,nguoi:'BS. Thử',ngay:'2027-01-02'},()=>{const v=tepSvg(n,voi(n,[],'P'));assert.equal(demDong(v),0);assert.match(v,/viewBox="0 0 900 1080"/);assert.deepEqual(coAnh(n,voi(n,[])),[1800,2160]);
+  const o=[['ben',0],['duong-mat',0]],S={nen:'ben',o,side:'P',id:1,items:[]};duyetThu('duong-mat',{duyet:false,nguoi:'',ngay:''},()=>{assert.deepEqual(choDuyet(tam(S)),[1]);assert.equal(demDong(tepSvg(tam(S),S)),1)})})});
 
 test('mẫu không mang theo bên, lưu từ bên trái rồi mở lại vẫn đúng chỗ',()=>{for(const n of [timNen('dau-duoi-xuong-quay'),timNen('cang-tay')]){const goc=du(n),P=voi(n,goc,'P'),T=doiBen(n,P,'T'),m=docMau(JSON.stringify(taoMau(T,' Ca của tôi ')));
  assert.equal(m.ten,'Ca của tôi');assert.ok(!('side'in m));const L=tuMau(m.nen,m.items);assert.equal(L.side,null);assert.equal(lopManh(n,doiBen(n,L,'T')),lopManh(n,T));assert.equal(lopManh(n,L),lopManh(n,P))}});
 
 test('tấm hai mặt: đổi bên thì mảnh ở mặt nào vẫn ở mặt đó, chữ không bị lật',()=>{const n=timNen('cang-tay');
  assert.equal(guong({t:'rach',id:1,x:1100,y:5,x2:1200,y2:9,c:14},n).x,1600);assert.equal(guong({t:'matda',id:1,x:300,y:5,a:20,k:1},n).x,600);
- const t=tepSvg(n,voi(n,[],'T'));assert.match(t,/viewBox="0 0 1800 1080"/);assert.match(t,/Mặt trước/);assert.match(t,/Mặt sau/)});
+ const t=tepSvg(n,voi(n,[],'T'));assert.match(t,/viewBox="0 0 1800 1128"/);assert.match(t,/Mặt trước/);assert.match(t,/Mặt sau/)});
 
 test('mẫu cũ của từng mặt riêng chuyển sang tấm hai mặt',()=>{const c=(nen,x)=>{const m=doiMaCu({kho:1,nen,ten:'a',items:[{t:'matda',x,y:5,a:0,k:1}]});assert.ok(mauHopLe(m),nen);return[m.nen,m.items[0].x]};
  assert.deepEqual(c('cang-tay-sau',300),['cang-tay',1200]);assert.deepEqual(c('ban-chan-mu',300),['ban-chan',300]);assert.deepEqual(c('ban-chan-gan',300),['ban-chan',1200]);assert.deepEqual(c('ben',300),['ben',300])});
@@ -55,7 +63,7 @@ test('tấm bụng mở sẵn nhóm có trocar; mọi hình mở sẵn một nh�
  for(const mm of[5,10,12])assert.match(BOX.trocar({mm}),new RegExp('>'+mm+'</text>'))});
 test('ghép hình: bụng thêm ruột thừa, bỏ mặt sau thì mảnh vẫn theo đúng hình của nó',()=>{const b={nen:'thanh-bung',side:null,id:9,items:[{t:'trocar',id:1,x:450,y:500,a:0,k:1,mm:10},{t:'bam',id:2,x:1300,y:500,a:0,k:1}]};
  let S=themO(b,['hoi-manh-trang',0]);S.items.push({t:'cut',id:3,x:2200,y:500,x2:2300,y2:560,c:0});assert.ok(hopLe(S));let t=tam(S);assert.equal(t.mat.length,3);for(const k of['trocar','clip','thung'])assert.ok(t.manh.includes(k),k);
- assert.match(tepSvg(t,S),/viewBox="0 0 2700 1080"/);assert.match(tepSvg(t,S),/ruột thừa/);
+ assert.match(tepSvg(t,S),/viewBox="0 0 2700 1128"/);assert.match(tepSvg(t,S),/ruột thừa/);
  S=boO(S,1);assert.deepEqual(S.items.map(i=>[i.t,i.x]),[['trocar',450],['cut',1300]]);assert.equal(tam(S).mat.length,2);assert.doesNotMatch(tepSvg(tam(S),S),/Mặt sau/);
  const m=docMau(JSON.stringify(taoMau(S,'a')));assert.deepEqual(m.o,S.o);assert.equal(boO(boO(S,0),0).o.length,1)});
 test('ghép hình có bên với hình không bên: bắt chọn bên, chỉ hình có bên bị lật',()=>{const S=themO({nen:'thanh-bung',side:null,id:3,items:[{t:'bam',id:1,x:300,y:5,a:0,k:1}]},['ben',0]),t=tam(S);assert.throws(()=>tepSvg(t,S));
@@ -63,8 +71,8 @@ test('ghép hình có bên với hình không bên: bắt chọn bên, chỉ hì
 test('danh sách hình ghép hỏng thì từ chối',()=>{for(const o of[[],[['la',0]],[['ben',3]],[['ben',0],['ben',0]],'x'])assert.equal(hopLe({side:null,id:1,items:[],o}),false)});
 test('nơ Roeder có ở mọi hình trong bụng, đứng trước clip',()=>{for(const v of['hoi-manh-trang','o-bung','duong-mat','ben']){const m=timNen(v).manh;assert.ok(m.includes('roeder')&&m.indexOf('roeder')<m.indexOf('clip'),v)}});
 test('chú thích số: xóa thì đánh lại, có lời thì in dưới ảnh và ảnh cao thêm, không có lời thì giữ cỡ',()=>{const n=timNen('hoi-manh-trang'),c=(id,stt,w)=>({t:'so',id,stt,w,x:100*id,y:100,a:0,k:1}),S={side:null,id:9,items:[c(1,1,'Gốc <b>'),c(3,99,'Manh tràng'),c(2,3,'')]};
- danhSo(S);assert.deepEqual(S.items.map(i=>i.stt),[1,3,2]);assert.ok(hopLe(S));const v=tepSvg(n,S);assert.match(v,/3\. Manh tràng/);assert.doesNotMatch(v,/<b>/);assert.ok(cao(n,S)>1080);
- const[w,h]=coAnh(n,S);assert.ok(Math.abs(h/w-cao(n,S)/900)<.001);assert.deepEqual(coAnh(n,{...S,items:[c(1,1,' ')]}),[1800,2160])});
+ danhSo(S);assert.deepEqual(S.items.map(i=>i.stt),[1,3,2]);assert.ok(hopLe(S));const v=tepSvg(n,S);assert.match(v,/3\. Manh tràng/);assert.doesNotMatch(v,/<b>/);assert.ok(cao(n,S)>cao(n,{...S,items:[]}));
+ const[w,h]=coAnh(n,S);assert.ok(Math.abs(h/w-cao(n,S)/900)<.001);assert.deepEqual(coAnh(n,{...S,items:[c(1,1,' ')]}),coAnh(n,{...S,items:[]}))});
 test('đổi bên thì số và chữ thước đo không bị lật ngược',()=>{const n=timNen('cang-tay'),S=doiBen(n,{nen:'cang-tay',side:'P',id:3,items:[{t:'so',id:1,stt:1,w:'a',x:300,y:5,a:0,k:1},{t:'do',id:2,w:'5 cm',x:200,y:300,x2:400,y2:300}]},'T');assert.ok(!S.items[0].lat);assert.match(lopManh(n,S),/5 cm/)});
 test('mảnh nhỏ: nút xoay, đổi cỡ đứng ngoài vùng kéo và vùng kéo nằm trên vùng bắt của nút',()=>{const n=timNen('xuong-ban-tay'),it={t:'frag',id:1,x:400,y:500,a:0,k:.5},v=lopManh(n,{side:'P',items:[it]},{sua:true,sel:1});
  const nut=[...v.matchAll(/data-h="([rs])" style="[^"]*"><circle cx="([\d.]+)" cy="([\d.]+)"/g)];assert.equal(nut.length,2);for(const[,,x,y]of nut)assert.ok(Math.hypot(x-400,y-500)>60);

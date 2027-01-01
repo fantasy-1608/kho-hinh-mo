@@ -32,6 +32,5 @@ export default {
  mat:[{ten:'Nhìn từ mặt lòng',ve:BASE,nhan:[[566,1040,'Quay'],[363,1040,'Trụ']]}], defs:DEFS, moi:NEW,
  manh:['fx','frag','volar','straight','screw','head','wire','cut','drain','arrow','text','pen'],
  phong:[270,430,510,612],                       // khung Phóng to, theo bên phải
- // Chưa có người duyệt thì màn hình báo "Hình chưa được duyệt", ảnh tải về không in gì. Duyệt xong điền tên và ngày.
- the:{nguon:'Tự vẽ bằng mã, không chép từ sách',nguoiDuyet:'',ngayDuyet:''}
+ the:{nguon:'Tự vẽ bằng mã, không chép từ sách'}
 };

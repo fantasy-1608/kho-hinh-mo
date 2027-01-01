@@ -4,7 +4,7 @@ const V='#22282a',khoi=(p,f,w=5)=>`<path d="${smooth(p)}" fill="${f}" stroke="${
 const net=(d,w=3.5,c='#a58f86',x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
 const ong=(d,w,f,v=10)=>net(d,w+v,V)+net(d,w,f);
 const khuc=(d,w,f)=>ong(d,w,f)+`<path d="${d}" fill="none" stroke="#a58f86" stroke-width="${w*.9}" stroke-dasharray="3 42"/>`+`<path d="${d}" fill="none" stroke="${f}" stroke-width="${w*.34}"/>`;
-const the={nguon:'Tự vẽ bằng mã, không chép từ sách',nguoiDuyet:'',ngayDuyet:''};
+const the={nguon:'Tự vẽ bằng mã, không chép từ sách'};
 const chung=(x,y)=>({cut:{x:x-60,y:y-60,x2:x+60,y2:y+60,c:0},khau:{x:x-80,y,x2:x+80,y2:y,c:0},noi:{x:x-40,y,x2:x+40,y2:y},thung:{x,y,a:0,k:1},clip:{x,y,a:0,k:1},roeder:{x,y,a:0,k:1},hmnt:{x,y,a:0,k:1},luoi:{x,y,a:0,k:1},drain:{x,y,x2:x-280,y2:y+150},arrow:{x:820,y:y-140,x2:x+110,y2:y-30},text:{x:760,y:y+200,w:'Ghi chú'}});
 
 const DT='M300,836 C276,740 272,600 292,500 C340,452 390,520 460,530 C540,540 610,470 668,430 C706,540 700,690 676,790 C650,870 590,830 550,856 C500,886 470,920 464,1000';

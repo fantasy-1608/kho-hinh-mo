@@ -1,7 +1,7 @@
 import {W,H,r1,esc} from './khung.js';
 import {LINE,BOX,size,holes,UON,VET,isL,isB,NAME,NHOM} from './manh.js';
 import {SIZE} from './manh-them.js';
-import {lopNen,lopManh,lopChu,tepSvg,thieuBen,daDuyet,tenBen,hopLe,rong,cao,coAnh,danhSo,guong,doiBen,XA} from './hinh.js';
+import {lopNen,lopManh,lopChu,tepSvg,thieuBen,choDuyet,CHUADUYET,tenBen,hopLe,rong,cao,coAnh,danhSo,guong,doiBen,XA} from './hinh.js';
 import {KHO,timNen,khoCua} from './nen/index.js';
 import {tam,cacO,gocCua,tenO,oCua,themO,boO,TOIDA} from './tam.js';
 import {taoMau,docMau,tuMau,mauHopLe,doiMaCu} from './mau.js';
@@ -103,7 +103,7 @@ for(const t of['pointerup','pointercancel'])addEventListener(t,thaKeo);
 const trongKhung=e=>{const r=$('stage').getBoundingClientRect();return e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom};
 
 let nenCu='';
-const all=()=>{danhSo(S);nen=tam(S);if(!nen.ben)S.side=null;const khoa=cacO(S).join('|');if(nenCu!==khoa){nenCu=khoa;xem=0;nhomCC=null;$('timcc').value='';veXem();veRail();$('ten').textContent=nen.ten;$('phu').textContent=daDuyet(nen)?'':'Hình chưa được duyệt';$('side').hidden=!nen.ben;$('cv').setAttribute('aria-label','Hình đang chỉnh: '+nen.ten)}
+const all=()=>{danhSo(S);nen=tam(S);if(!nen.ben)S.side=null;const khoa=cacO(S).join('|');if(nenCu!==khoa){nenCu=khoa;xem=0;nhomCC=null;$('timcc').value='';veXem();veRail();$('ten').textContent=nen.ten;{const c=choDuyet(nen).length;$('phu').textContent=!c?'':c<nen.mat.length?'Có hình chưa được duyệt':CHUADUYET};$('side').hidden=!nen.ben;$('cv').setAttribute('aria-label','Hình đang chỉnh: '+nen.ten)}
  draw();bar();ghi(KEY,S);$('undo').disabled=!past.length;$('redo').disabled=!next.length;
  for(const k of['P','T'])$('s'+k).setAttribute('aria-pressed',S.side===k);if(S.side)$('side').classList.remove('need');
  $('rail').querySelector('[data-k=pen]')?.setAttribute('aria-pressed',pen)};
