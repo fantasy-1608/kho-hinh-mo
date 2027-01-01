@@ -33,40 +33,41 @@ const bar=canhBao=>{const it=get(),B=$('bar'),b=document.createElement('div'),p=
  if(it.t==='text'){const i=document.createElement('input');i.value=it.w;i.maxLength=40;i.setAttribute('aria-label','Nội dung chữ');i.onfocus=()=>{mark();i.select()};i.oninput=()=>{it.w=i.value;ve();ghi(KEY,S)};b.append(i)}
  if('n'in it){const lo=it.t==='volar'?2:3,hi=it.t==='volar'?5:9;
   add('Bớt lỗ',()=>{it.n--;const q=holes(it).length;it.f=it.f.filter(x=>x<q)},it.n<=lo);add('Thêm lỗ',()=>{it.n++},it.n>=hi)}
- if(it.t==='trocar'){const C=[5,10,12];add('Đổi cỡ',()=>{it.mm=C[(C.indexOf(it.mm)+1)%3]})}
+ if(it.t==='trocar'){add('Đổi cỡ',()=>{it.mm=CO[(CO.indexOf(it.mm)+1)%3]})}
  if(it.t==='dinh')add('Đổi chốt',()=>{it.ct=(it.ct+3)%4});
  if(it.t==='khung'){add('Bớt đinh',()=>{it.ch--},it.ch<=2);add('Thêm đinh',()=>{it.ch++},it.ch>=8);add('Đổi phía',()=>{it.d=-it.d})}
  if(it.t==='dutlia')add(it.sx===2?'Một xương':'Hai xương',()=>{it.sx=it.sx===2?1:2});
  if(it.t==='logan')add(['Chỉ gân','Chỉ mạch','Chỉ thần kinh','Cả ba'][it.kg||0],()=>{it.kg=((it.kg||0)+1)%4});
  if(it.t==='khop')add(it.tp?'Sang bán phần':'Sang toàn phần',()=>{it.tp=it.tp?0:1});
  if(it.t==='text'){const C=[24,34,48];add('Cỡ chữ',()=>{it.co=C[(C.indexOf(it.co||34)+1)%3]})}
- if(isB(it)&&!['head','trocar','straight','luoi','clip','gac'].includes(it.t))add('Lật',()=>{it.lat=!it.lat});
+ if(isB(it)&&!['head','trocar','trocarkhau','straight','luoi','clip','gac'].includes(it.t))add('Lật',()=>{it.lat=!it.lat});
  add('Nhân đôi',()=>{const o=structuredClone(it);o.id=S.id++;if(o.p)o.p=o.p.map(q=>[q[0]+30,q[1]+30]);else{o.x+=30;o.y+=30;if('x2'in o){o.x2+=30;o.y2+=30}}if(o.s)o.s=o.id;S.items.push(o);sel=o.id});
  add('Ra sau',()=>{S.items=[it,...S.items.filter(x=>x!==it)]});
  add('Xóa',()=>{S.items=S.items.filter(x=>x!==it);sel=null});
  p.textContent='n'in it?'Chạm lỗ nẹp để đặt hoặc bỏ vít.':it.rg?'Nút bên cạnh chỉnh bề rộng, hai đầu chỉnh hướng.':UON.includes(it.t)?'Kéo nút ở giữa để uốn cong, hai nút đầu để đổi hướng.':isL(it)?'Kéo hai nút vàng để đổi hướng và độ dài.':isB(it)&&it.t!=='head'?'Nút trên để xoay, nút dưới để đổi cỡ.':'Kéo để dời chỗ.'};
 
 const DOC={x:80,y:25,x2:80,y2:135},NGANG={x:20,y:95,x2:140,y2:65};
-const ICON={...Object.fromEntries(Object.entries(SIZE).map(([k,b])=>{const c=Math.max(b[2]-b[0],b[3]-b[1])+26;return[k,[`${(b[0]+b[2]-c)/2} ${(b[1]+b[3]-c)/2} ${c} ${c}`]]})),cua:['0 0 160 160',{...NGANG,c:6}],dutlia:['0 0 200 200',{x:110,y:100,x2:190,y2:100,rg:150}],momcut:['0 0 200 200',{x:70,y:100,x2:190,y2:100,rg:140}],danbinh:['0 0 220 220',{x:25,y:50,x2:100,y2:110,c:-20}],penrose:['0 0 160 160',{...NGANG,c:-16}],muiroi:['0 0 160 160',DOC],ghim:['0 0 160 160',DOC],bang:['0 0 200 200',{x:45,y:100,x2:155,y2:100,rg:84}],nepbot:['0 0 300 300',{x:40,y:150,x2:260,y2:150,rg:90}],dinh:['-10 -60 220 220',{x:20,y:20,x2:180,y2:80,ct:3}],khung:['-20 -30 260 260',{x:20,y:20,x2:220,y2:20,d:140,ch:4}],thep:['-76 -56 152 152'],khop:['-290 -110 530 530',{tp:1}],luoi:['-106 -106 212 212'],noi:['0 0 120 120',{x:14,y:60,x2:106,y2:60}],volar:['-120 -210 240 440',{n:3,f:[0,1,2,3,7,8,9]}],straight:['-130 -190 260 380',{n:5,f:[0,1,3,4]}],head:['-34 -34 68 68'],frag:['-70 -60 140 130'],trocar:['-44 -44 88 88',{mm:10}],thung:['-46 -44 92 92'],clip:['-60 -56 120 120'],hmnt:['-60 -60 120 120'],
+const ICON={...Object.fromEntries(Object.entries(SIZE).map(([k,b])=>{const c=Math.max(b[2]-b[0],b[3]-b[1])+26;return[k,[`${(b[0]+b[2]-c)/2} ${(b[1]+b[3]-c)/2} ${c} ${c}`]]})),cua:['0 0 160 160',{...NGANG,c:6}],dutlia:['0 0 200 200',{x:110,y:100,x2:190,y2:100,rg:150}],momcut:['0 0 200 200',{x:70,y:100,x2:190,y2:100,rg:140}],danbinh:['0 0 220 220',{x:25,y:50,x2:100,y2:110,c:-20}],penrose:['0 0 160 160',{...NGANG,c:-16}],muiroi:['0 0 160 160',DOC],ghim:['0 0 160 160',DOC],bang:['0 0 200 200',{x:45,y:100,x2:155,y2:100,rg:84}],nepbot:['0 0 300 300',{x:40,y:150,x2:260,y2:150,rg:90}],dinh:['-10 -60 220 220',{x:20,y:20,x2:180,y2:80,ct:3}],khung:['-20 -30 260 260',{x:20,y:20,x2:220,y2:20,d:140,ch:4}],thep:['-76 -56 152 152'],khop:['-290 -110 530 530',{tp:1}],luoi:['-106 -106 212 212'],noi:['0 0 120 120',{x:14,y:60,x2:106,y2:60}],volar:['-120 -210 240 440',{n:3,f:[0,1,2,3,7,8,9]}],straight:['-130 -190 260 380',{n:5,f:[0,1,3,4]}],head:['-34 -34 68 68'],frag:['-70 -60 140 130'],trocar:['-44 -44 88 88',{mm:10}],trocarcam:['-84 -146 168 168'],trocarkhau:['-44 -44 88 88'],thung:['-46 -44 92 92'],clip:['-60 -56 120 120'],hmnt:['-60 -60 120 120'],
  screw:['-20 -80 190 190',{x:16,y:-40,x2:140,y2:70}],wire:['0 0 200 200',{x:30,y:30,x2:175,y2:175}],fx:['0 0 160 160',{x:15,y:95,x2:145,y2:65,s:3}],cut:['0 0 160 160',{x:40,y:25,x2:120,y2:140}],matda:['-96 -96 192 192'],loxuong:['-96 -96 192 192'],xat:['-96 -96 192 192'],bam:['-96 -96 192 192'],rach:['0 0 160 160',{x:20,y:110,x2:140,y2:50,c:12}],khau:['0 0 160 160',{x:25,y:120,x2:135,y2:40}],drain:['0 0 200 200',{x:35,y:60,x2:165,y2:140}],arrow:['0 0 160 160',{x:25,y:125,x2:135,y2:35}],
  text:['0 0 100 100','<text x="50" y="70" font-size="56" font-weight="700" text-anchor="middle" fill="#16191a">A</text>'],pen:['0 0 100 100','<path d="M18,66C34,20 46,84 58,48S78,34 84,54" fill="none" stroke="#16191a" stroke-width="7" stroke-linecap="round"/>']};
-const icon=k=>{const[v,o]=ICON[k];return `<svg viewBox="${v}" aria-hidden="true">${typeof o==='string'?o:(LINE[k]||BOX[k])({t:k,...o})}</svg>`};
-const veRail=()=>{$('rail').innerHTML=NHOM.map(([t,ds])=>{const co=ds.filter(k=>nen.manh.includes(k));return co.length?`<b>${t}</b>`+co.map(k=>`<button data-k="${k}">${icon(k)}${NAME[k]}</button>`).join(''):''}).join('')};
+const icon=(k,mm)=>{let[v,o]=ICON[k];if(mm)o={...o,mm};return `<svg viewBox="${v}" aria-hidden="true">${typeof o==='string'?o:(LINE[k]||BOX[k])({t:k,...o})}</svg>`};
+const CO=[5,10,12];   // cỡ trocar, mỗi cỡ một nút
+const veRail=()=>{$('rail').innerHTML=NHOM.map(([t,ds])=>{const co=ds.filter(k=>nen.manh.includes(k));return co.length?`<b>${t}</b>`+co.map(k=>k==='trocar'?CO.map(mm=>`<button data-k="trocar" data-mm="${mm}">${icon(k,mm)}Lỗ trocar ${mm}</button>`).join(''):`<button data-k="${k}">${icon(k)}${NAME[k]}</button>`).join(''):''}).join('')};
 const doi=(o,dx,dy)=>{o.x+=dx;o.y+=dy;if('x2'in o){o.x2+=dx;o.y2+=dy}};
 // Mảnh mới: hướng theo bên đang chọn, rơi vào mặt đang nhìn gần (không thì mặt đầu).
-const manhMoi=k=>{const o={t:k,id:S.id++,...structuredClone(nen.moi[k])};if(k==='fx')o.s=o.id;return S.side==='T'?guong(o,nen):o};
-$('rail').onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return;
+const manhMoi=(k,mm)=>{const o={t:k,id:S.id++,...structuredClone(nen.moi[k])};if(mm)o.mm=+mm;if(k==='fx')o.s=o.id;return S.side==='T'?guong(o,nen):o};
+$('rail').onclick=e=>{const{k,mm}=e.target.closest('[data-k]')?.dataset||{};if(!k)return;
  if(k==='pen'){pen=!pen;sel=null;all();return}
- pen=false;mark();const o=manhMoi(k),d=S.items.filter(i=>i.t===k).length%6*26;doi(o,d+(nen.mat.length>1&&xem===2?W:0),d);S.items.push(o);sel=o.id;all()};
+ pen=false;mark();const o=manhMoi(k,mm),n=S.items.filter(i=>i.t===k).length%6,noi=k.startsWith('trocar'),d=n*26;doi(o,(noi?n*78*(S.side==='T'?-1:1):d)+(nen.mat.length>1&&xem===2?W:0),noi?0:d);S.items.push(o);sel=o.id;all()};
 // Kéo thẳng từ cột công cụ: bóng biểu tượng theo ngón tay, vào tới hình thì thành mảnh thật.
 let keo=null;
 const thaKeo=()=>{keo=null;$('bong').hidden=true};
-$('rail').onpointerdown=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(k&&k!=='pen'&&e.isPrimary&&!e.button)keo={k,x:e.clientX,y:e.clientY}};
+$('rail').onpointerdown=e=>{const{k,mm}=e.target.closest('[data-k]')?.dataset||{};if(k&&k!=='pen'&&e.isPrimary&&!e.button)keo={k,mm,x:e.clientX,y:e.clientY}};
 addEventListener('pointermove',e=>{if(!keo||!e.isPrimary)return;
- if(!keo.on){if(Math.hypot(e.clientX-keo.x,e.clientY-keo.y)<8)return;keo.on=true;$('bong').innerHTML=icon(keo.k);$('bong').hidden=false}
+ if(!keo.on){if(Math.hypot(e.clientX-keo.x,e.clientY-keo.y)<8)return;keo.on=true;$('bong').innerHTML=icon(keo.k,keo.mm);$('bong').hidden=false}
  $('bong').style.transform=`translate(${e.clientX-28}px,${e.clientY-28}px)`;
  if(!trongKhung(e))return;
- const[x,y]=pt(e),truoc=JSON.stringify(S),o=manhMoi(keo.k);doi(o,x-(isL(o)?(o.x+o.x2)/2:o.x),y-(isL(o)?(o.y+o.y2)/2:o.y));
+ const[x,y]=pt(e),truoc=JSON.stringify(S),o=manhMoi(keo.k,keo.mm);doi(o,x-(isL(o)?(o.x+o.x2)/2:o.x),y-(isL(o)?(o.y+o.y2)/2:o.y));
  past.push(truoc);next=[];pen=false;S.items.push(o);sel=o.id;mode={k:'m',o,x,y,ox:structuredClone(o),on:true,moi:true};
  thaKeo();try{$('cv').setPointerCapture(e.pointerId)}catch{}draw();bar()});
 for(const t of['pointerup','pointercancel'])addEventListener(t,thaKeo);

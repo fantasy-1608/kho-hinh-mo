@@ -49,3 +49,5 @@ test('hai kho: Tổng quát và CTCH, mỗi hình nằm đúng một kho',()=>{a
  assert.equal(khoCua('ben').ten,'Tổng quát');assert.equal(khoCua('xuong-got').ten,'CTCH');assert.equal(khoCua('dui').ten,'CTCH')});
 test('tấm chi có đủ vết thương nặng và cách xử trí mới; bề rộng hỏng thì từ chối',()=>{for(const v of['canh-tay','cang-tay','ban-tay','dui','cang-chan','ban-chan'])for(const k of['cua','dapnat','dutlia','momcut','logan','hoaitu','bong','danbinh','penrose','vac','nepbot','ghim'])assert.ok(timNen(v).manh.includes(k),v+k);
  assert.equal(hopLe({side:null,id:1,items:[{t:'dutlia',x:1,y:1,x2:9,y2:9}]}),false)});
+test('tấm bụng: nhóm Mổ nội soi đứng đầu cột công cụ, trocar đủ cỡ vẽ đúng số',()=>{const n=timNen('thanh-bung');assert.equal(NHOM[0][0],'Mổ nội soi');for(const k of NHOM[0][1])assert.ok(n.manh.includes(k),k);
+ for(const mm of[5,10,12])assert.match(BOX.trocar({mm}),new RegExp('>'+mm+'</text>'))});
