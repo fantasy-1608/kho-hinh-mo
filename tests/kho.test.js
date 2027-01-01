@@ -68,3 +68,5 @@ test('đổi bên thì số và chữ thước đo không bị lật ngược',(
 test('mảnh nhỏ: nút xoay, đổi cỡ đứng ngoài vùng kéo và vùng kéo nằm trên vùng bắt của nút',()=>{const n=timNen('xuong-ban-tay'),it={t:'frag',id:1,x:400,y:500,a:0,k:.5},v=lopManh(n,{side:'P',items:[it]},{sua:true,sel:1});
  const nut=[...v.matchAll(/data-h="([rs])" style="[^"]*"><circle cx="([\d.]+)" cy="([\d.]+)"/g)];assert.equal(nut.length,2);for(const[,,x,y]of nut)assert.ok(Math.hypot(x-400,y-500)>60);
  assert.ok(v.lastIndexOf('r="46"')<v.lastIndexOf('data-id="1"')&&v.lastIndexOf('data-id="1"')<v.lastIndexOf('<g data-h='))});
+test('chỉ giữ một mặt: bụng chỉ còn mặt trước thì tiêu đề là Bụng, mảnh mặt trước còn nguyên',()=>{const S=boO({nen:'thanh-bung',side:null,id:3,items:[{t:'thung',id:1,x:400,y:500,a:0,k:1},{t:'thung',id:2,x:1350,y:500,a:0,k:1}]},1);
+ assert.deepEqual(S.items.map(i=>i.id),[1]);assert.equal(tam(S).ten,'Bụng');assert.match(tepSvg(tam(S),S),/>BỤNG</);assert.equal(tam({nen:'thanh-bung'}).ten,'Bụng và lưng')});

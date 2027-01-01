@@ -12,6 +12,7 @@ const [canhTay,cangTay,banTay]=ngoai,[dui,cangChan,banChan]=chan,x=id=>xuong.fin
 // dau: nhóm công cụ mở sẵn khi chọn hình.
 const TT='Tổn thương',DV='Đường mổ, trocar',CK='Cột, khâu, nối';
 const xep=(nhom,loai,dau,ds)=>ds.map(n=>Object.assign(n,{nhom,loai,dau}));
+bung.mat[0].rieng='Bụng';bung.mat[1].rieng='Lưng';   // tên khi chỉ giữ một mặt
 export const KHO=[
  {ten:'Tổng quát',nen:[...xep('Bụng','Ngoài da',DV,[bung]),...xep('Bụng','Bên trong',CK,[toanCanh,duongMat,ruot,ben])]},
  {ten:'CTCH',nen:[

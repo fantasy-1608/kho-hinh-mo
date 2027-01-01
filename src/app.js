@@ -30,11 +30,16 @@ const veXem=()=>{const n=nen.mat.length;$('xem').className=n===2?'hai':'';
 $('xem').onclick=e=>{const v=e.target.closest('[data-v]')?.dataset.v;if(v==null)return;xem=+v;veXem();veRail();draw()};
 
 const nutXoaHet=b=>{const e=document.createElement('button');e.textContent='Xóa hết';e.onclick=()=>{mark();S.items=[];all()};b.append(e)};
+// Tấm hai mặt: giữ một mặt, hoặc gọi lại mặt đã bỏ.
+const nutMat=b=>{const g=timNen(S.nen),o=cacO(S),co=i=>o.findIndex(q=>q[0]===g.id&&q[1]===i),ten=i=>g.mat[i].ten.replace(/ \(.*/,'').toLowerCase();if(g.mat.length!==2)return;
+ const them=(t,f)=>{const e=document.createElement('button');e.textContent=t;e.onclick=f;b.append(e)},du=co(0)>=0&&co(1)>=0;
+ for(const i of[0,1])if(du)them('Chỉ '+ten(i),()=>{const n=S.items.length;mark();S=boO(S,co(1-i));all();const mat=n-S.items.length;$('bar').querySelector('p').textContent=`Đã bỏ ${ten(1-i)}${mat?` và ${mat} mảnh trên đó. Bấm ↶ để lấy lại`:''}.`});
+  else if(co(i)<0&&o.length<TOIDA)them('Thêm '+ten(i),()=>{mark();S=themO(S,[g.id,i]);all()})};
 const nutGhep=b=>{const e=document.createElement('button');e.textContent='Ghép hình';e.className='nho';e.onclick=moGhep;b.append(e)};
 const bar=canhBao=>{const it=get(),B=$('bar'),b=document.createElement('div'),p=document.createElement('p');B.textContent='';B.append(p,b);
  const add=(t,f,c)=>{const e=document.createElement('button');e.textContent=t;e.onclick=()=>{mark();f();all()};e.disabled=!!c;b.append(e)};
  if(canhBao){p.textContent=canhBao;p.style.cssText='color:var(--red);font-weight:600';return}
- if(!it){p.textContent=pen?'Vẽ thẳng lên hình. Chạm lại Vẽ tay để dừng.':S.items.length?'Chạm một mảnh trên hình để sửa.':'Kéo vết thương, đường mổ, dẫn lưu từ cột công cụ vào hình.';nutGhep(b);if(S.items.length&&!pen)nutXoaHet(b);return}
+ if(!it){p.textContent=pen?'Vẽ thẳng lên hình. Chạm lại Vẽ tay để dừng.':S.items.length?'Chạm một mảnh trên hình để sửa.':'Kéo vết thương, đường mổ, dẫn lưu từ cột công cụ vào hình.';nutGhep(b);if(!pen)nutMat(b);if(S.items.length&&!pen)nutXoaHet(b);return}
  if(['text','so','do'].includes(it.t)){const i=document.createElement('input');i.value=it.w;i.maxLength=it.t==='so'?56:40;i.setAttribute('aria-label',it.t==='so'?'Lời chú thích':'Nội dung chữ');if(it.t==='so')i.placeholder='Lời chú thích số '+it.stt;i.onfocus=()=>{mark();i.select()};i.oninput=()=>{it.w=i.value;ve();ghi(KEY,S)};b.append(i)}
  if('n'in it){const lo=it.t==='volar'?2:3,hi=it.t==='volar'?5:9;
   add('Bớt lỗ',()=>{it.n--;const q=holes(it).length;it.f=it.f.filter(x=>x<q)},it.n<=lo);add('Thêm lỗ',()=>{it.n++},it.n>=hi)}
