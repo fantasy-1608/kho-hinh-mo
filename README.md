@@ -7,7 +7,7 @@ Mở trang: https://fantasy-1608.github.io/kho-hinh-mo/
 - Chạy ngay trên trình duyệt, dùng được khi mất mạng sau lần mở đầu tiên.
 - Không có máy chủ, không thu thập dữ liệu, không có ô nhập thông tin người bệnh.
 - Ghép tối đa 4 hình trong một ảnh, đánh số chú thích, thêm thước đo, xuất ảnh màu hoặc đen trắng.
-- Hình tự vẽ. Hình chưa được bác sĩ duyệt thì ảnh tải về có dòng "Bản thử, chưa duyệt".
+- Hình tự vẽ, trừ các tấm ngoài da chi dưới và mu bàn tay: lấy từ [Servier Medical Art](https://smart.servier.com/), giấy phép [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), đã đổi cỡ, màu, nét. Ảnh tải về có ghi nguồn ở góc. Hình chưa được bác sĩ duyệt thì ảnh tải về có dòng "Bản thử, chưa duyệt".
 
 Sửa mã trong `src/`, rồi chạy `pnpm install`, `pnpm test`, `pnpm run build`. Cách thêm hình: xem `ARCHITECTURE_MAP.md`.
 

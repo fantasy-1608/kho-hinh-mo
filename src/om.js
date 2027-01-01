@@ -8,7 +8,7 @@ export const OM=['dutlia','momcut','bang','nepbot'];
 const CAT=['dutlia','momcut'],kep=(v,a,b)=>Math.max(a,Math.min(b,v));
 const lat=(nen,S,i)=>S.side==='T'&&(nen.mat[i].lat??!!nen.ben);
 // Mọi ngón đang thấy trên ảnh, đúng chỗ nhìn thấy.
-export const cacNgon=(nen,S)=>nen.mat.flatMap((m,o)=>(m.ngon||[]).map(([a,b,w,k],i)=>{const f=([x,y])=>[(lat(nen,S,o)?W-x:x)+o*W,y];return{o,so:i+1,a:f(a),b:f(b),w,k}}));
+export const cacNgon=(nen,S)=>nen.mat.flatMap((m,o)=>(m.ngon||[]).map(([a,b,w,k],i)=>{const f=([x,y])=>[(lat(nen,S,o)?W-x:x)+o*W,y];return{o,so:i+1,a:f(a),b:f(b),w,k,vien:m.vien?.[i],bien:lat(nen,S,o)?`translate(${(o+1)*W},0) scale(-1,1)`:`translate(${o*W},0)`}}));
 const chieu=(d,x,y)=>{const u=d.b[0]-d.a[0],v=d.b[1]-d.a[1],L=Math.hypot(u,v),t=((x-d.a[0])*u+(y-d.a[1])*v)/L/L,c=kep(t,0,1);return{t,L,xa:Math.hypot(x-d.a[0]-u*c,y-d.a[1]-v*c)}};
 // Mức (0 là gốc ngón, 1 là đầu ngón) mà mảnh đang nằm.
 const tam=it=>CAT.includes(it.t)?[it.x,it.y]:[(it.x+it.x2)/2,(it.y+it.y2)/2];
@@ -42,6 +42,10 @@ export const ngonKe=(it,nen,S)=>{const o=oCua(it,nen.mat.length);for(let i=1;i<5
 const mep=(d,t0,t1,w0,w1)=>{const L=Math.hypot(d.b[0]-d.a[0],d.b[1]-d.a[1]),u=(d.b[0]-d.a[0])/L,v=(d.b[1]-d.a[1])/L,p=(t,w)=>`${r1(d.a[0]+u*L*t-v*w)},${r1(d.a[1]+v*L*t+u*w)}`;return `M${p(t0,-w0)}L${p(t1,-w1)}L${p(t1,w1)}L${p(t0,w0)}Z`};
 export const lopMat=(nen,S)=>{const cat=S.items.filter(i=>CAT.includes(i.t)&&i.ng>0&&coNgon(i,nen));if(!cat.length)return '';
  const n=nen.mat.length,ds=cacNgon(nen,S),muc=d=>Math.min(9,...cat.filter(i=>i.ng===d.so&&oCua(i,n)===d.o).map(i=>mucNgon(i,d)));
- return cat.map(it=>{const d=ds.find(d=>d.so===it.ng&&d.o===oCua(it,n)),t=mucNgon(it,d),L=Math.hypot(d.b[0]-d.a[0],d.b[1]-d.a[1]),vung=mep(d,t,1+(d.k*.63+10)/L,rongNgon(d,t)/2+11,d.k/2+14),
+ // Mặt có khai báo viền thật: xóa đúng hình ngón bị cắt, chừa đúng hình ngón bên (ngón bên cũng cắt thì chỉ chừa phần còn lại).
+ const vienCat=(it,d)=>{const nua=(x,a,b)=>{const L=Math.hypot(x.b[0]-x.a[0],x.b[1]-x.a[1]);return mep(x,a??-200/L,b??1+300/L,200,200)},id='ve-mat'+it.id,hinh=x=>`<path d="${x.vien}" transform="${x.bien}"/>`;let clip=`<clipPath id="${id}"><path d="${nua(d,mucNgon(it,d))}"/></clipPath>`;
+  const ben=ds.filter(x=>x.o===d.o&&x.so!==d.so).map(x=>{const m=muc(x);if(m>1)return hinh(x);clip+=`<clipPath id="${id}-${x.so}"><path d="${nua(x,null,m)}"/></clipPath>`;return `<g clip-path="url(#${id}-${x.so})">${hinh(x)}</g>`}).join(''),trang=`<g fill="#fff" stroke="#fff" stroke-width="24" stroke-linejoin="round">${hinh(d)}</g>`;
+  return `<defs>${clip}<mask id="${id}b" maskUnits="userSpaceOnUse" x="${d.o*W}" y="0" width="${W}" height="1080">${trang}<g fill="#000">${ben}</g></mask></defs><g clip-path="url(#${id})" pointer-events="none"><g mask="url(#${id}b)">${trang}<g fill="none" stroke="#22282a" stroke-width="5.5">${ben}</g></g></g>`};
+ return cat.map(it=>{const d=ds.find(d=>d.so===it.ng&&d.o===oCua(it,n));if(d.vien)return vienCat(it,d);const t=mucNgon(it,d),L=Math.hypot(d.b[0]-d.a[0],d.b[1]-d.a[1]),vung=mep(d,t,1+(d.k*.63+10)/L,rongNgon(d,t)/2+11,d.k/2+14),
   ben=ds.filter(x=>x.o===d.o&&x.so!==d.so).map(x=>{const m=muc(x);return `<path d="${m>1?ngon(x.a,x.b,x.w,x.k):mep(x,0,m,x.w/2,rongNgon(x,m)/2)}"/>`}).join(''),id='ve-mat'+it.id;
   return `<defs><clipPath id="${id}"><path d="${vung}"/></clipPath><mask id="${id}b" maskUnits="userSpaceOnUse" x="${d.o*W}" y="0" width="${W}" height="1080"><rect x="${d.o*W}" width="${W}" height="1080" fill="#fff"/><g fill="#000">${ben}</g></mask></defs><g clip-path="url(#${id})" pointer-events="none"><g mask="url(#${id}b)"><path d="${vung}" fill="#fff"/><g fill="none" stroke="#22282a" stroke-width="10">${ben}</g></g></g>`}).join('')};

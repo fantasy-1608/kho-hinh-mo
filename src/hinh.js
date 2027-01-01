@@ -44,8 +44,8 @@ const coBen=(nen,m)=>m.lat??!!nen.ben;              // hình này có lật theo
 export const lopChu=(nen,S)=>{const hai=nen.mat.length>1,ben0=nen.ghep?nen.benDau:nen.ben,thieu=thieuBen(nen,S);
  return chu(24,48,38,700,thieu?'#b3261e':EDGE,'start',thieu?'CHƯA CHỌN BÊN':(ben0?tenBen({ben:ben0},S.side):nen.ten).toUpperCase())
  +nen.mat.map((m,i)=>{const t=S.side==='T'&&coBen(nen,m),g=m.goc,x0=i*W+W/2;
-  return(m.them?chu(x0,54,28,700,EDGE,'middle',g.ten+(g.ben&&!thieu?(S.side==='T'?' trái':' phải'):''))+chu(x0,86,22,400,EDGE,'middle',m.ten):hai?chu(x0,84,28,600,EDGE,'middle',m.ten):chu(24,84,26,400,EDGE,'start',m.ten))
-   +m.nhan.map(([x,y,n])=>chu(i*W+(t?W-x:x),y,26,600,EDGE,'middle',n)).join('')}).join('')
+  return(m.them?chu(x0,54,28,700,EDGE,'middle',(g.chu||g.ten)+(g.ben&&!thieu?(S.side==='T'?' trái':' phải'):''))+chu(x0,86,22,400,EDGE,'middle',m.ten):hai?chu(x0,84,28,600,EDGE,'middle',m.ten):chu(24,84,26,400,EDGE,'start',m.ten))
+   +m.nhan.map(([x,y,n])=>chu(i*W+(t?W-x:x),y,26,600,EDGE,'middle',n)).join('')+(m.nguon?chu(i*W+W-14,H-12,16,400,'#4b534e','end',m.nguon):'')}).join('')
  +(hai&&nen.huong?chu(24,84,22,400,EDGE,'start',nen.huong):'')};
 
 // Nền chỉ vẽ lại khi đổi hình hoặc đổi bên; lúc kéo chỉ vẽ lại lớp mảnh. Nhờ vậy máy yếu vẫn mượt.

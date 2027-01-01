@@ -1,11 +1,12 @@
 // Đồ nghề chung cho các hình bên ngoài da: nét da, ngón, móng, mảnh vết thương mặc định.
 import {TEN,moiThem} from '../manh-them.js';
 import {r1} from '../khung.js';
-const VIEN='#22282a',DA='#fbeee4',NEP='#b08f7e';
+import {NGUON} from './servier.js';
+const VIEN='#22282a',DA='#fde9e0',NEP='#b08f7e';
 // Khối da: viền ngoài, nền da, rồi lớp bóng dọc một cạnh cho có độ tròn. Mã lớp cắt tính từ nội dung nên hình giống nhau mới trùng mã.
 const ma=t=>{let h=7;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;return h.toString(36)};
 const khoi=ds=>{const p=ds.map(d=>`<path d="${d}"/>`).join(''),id='ve-da'+ma(p);
- return `<defs><clipPath id="${id}">${p}</clipPath></defs><g fill="${VIEN}" stroke="${VIEN}" stroke-width="10" stroke-linejoin="round">${p}</g><g clip-path="url(#${id})"><g fill="#efd3c2">${p}</g><g fill="#f6e1d3" transform="translate(-9,-3)">${p}</g><g fill="${DA}" transform="translate(-20,-6)">${p}</g></g>`};
+ return `<defs><clipPath id="${id}">${p}</clipPath></defs><g fill="${VIEN}" stroke="${VIEN}" stroke-width="10" stroke-linejoin="round">${p}</g><g clip-path="url(#${id})"><g fill="#f9cebc">${p}</g><g fill="#fbdacc" transform="translate(-9,-3)">${p}</g><g fill="${DA}" transform="translate(-20,-6)">${p}</g></g>`};
 // Thu nhỏ, dời hoặc soi gương một nét vẽ (chỉ số đi theo cặp x,y).
 const doi=(d,k,x,y,kx=k)=>d.replace(/(-?[\d.]+),(-?[\d.]+)/g,(_,a,b)=>`${r1(a*kx+x)},${r1(b*k+y)}`);
 const bau=(x,y,a,b,w=4)=>net(`M${x-a},${y}C${x-a},${y-b*1.3} ${x+a},${y-b*1.3} ${x+a},${y}C${x+a},${y+b*1.3} ${x-a},${y+b*1.3} ${x-a},${y}`,w);
@@ -28,4 +29,6 @@ const the={nguon:'Tự vẽ bằng mã, không chép từ sách',nguoiDuyet:'',n
 const moi=(x,y)=>({cut:{x,y:y-130,x2:x,y2:y+130,c:0},rach:{x:x-80,y:y-30,x2:x+80,y2:y+30,c:14},matda:{x,y,a:0,k:1},loxuong:{x,y,a:0,k:1},xat:{x,y,a:0,k:1},bam:{x,y,a:0,k:1},khau:{x,y:y-100,x2:x,y2:y+100,c:0},drain:{x:x+10,y:y+60,x2:x+260,y2:y+130},thung:{x,y,a:0,k:.8},wire:{x:x+60,y:y-90,x2:x-40,y2:y+90},khung:{x:x+170,y:y-200,x2:x+170,y2:y+200,d:170,ch:4},arrow:{x:820,y:y-120,x2:x+110,y2:y-30},text:{x:760,y:y+230,w:'Ghi chú'}});
 // mat: [tên mặt, hình, nhãn hai bên]. Mặt trước nằm trái, mặt sau nằm phải.
 const nen=(id,ten,mat,tam,{huong='',manh=DS,nhom='Bên ngoài',ben=ten,them={},chi}={})=>({id,ten,nhom,ben,huong,mat:mat.map(([ten,ve,nhan])=>({ten,ve,nhan})),defs,manh,moi:{...moi(...tam),...moiThem(...tam,chi),...them},the});
-export {khoi,net,doi,bau,day,lat,ngon,ngang,mong,mo,DS,nen};
+// Đánh dấu mặt dùng hình Servier: giấy phép bắt ghi nguồn, hinh.js in ở góc dưới của đúng mặt đó.
+const servier=(n,ds=n.mat.map((_,i)=>i))=>{ds.forEach(i=>{n.mat[i].nguon=NGUON});n.the={...n.the,nguon:ds.length===n.mat.length?NGUON:`${n.the.nguon}; ${ds.map(i=>n.mat[i].ten.toLowerCase()).join(', ')}: ${NGUON}`};return n};
+export {servier,khoi,net,doi,bau,day,lat,ngon,ngang,mong,mo,DS,nen};

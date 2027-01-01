@@ -17,11 +17,11 @@ Lệnh: `pnpm test`, `pnpm run build`. `docs/` là bản để đưa lên web, s
 - Mẫu mới: chỉnh trên trang, bấm Lưu → Tải tệp mẫu, bỏ tệp vào `mau/` rồi gộp lại.
 
 - Hai kho (chốt 01/01/2027): **Tổng quát** và **CTCH**, khai báo ở `KHO` trong `src/nen/index.js`. Vùng (`nhom`), lớp (`loai`) và nhóm công cụ mở sẵn (`dau`) gán tại `xep(...)` ở đó, đè lên `nhom` ghi trong từng hình. Hình ngoài da dùng chung `da.js`; mặt sau thường là đường viền mặt trước lật ngang.
-- Tổng 25 tấm: 9 tấm ngoài da hai mặt (cánh tay, khuỷu, cẳng tay, bàn tay, đùi, gối, cẳng chân, bàn chân, bụng và lưng), 12 tấm xương (khuỷu và gối có thêm góc nhìn từ ngoài), 4 tấm trong bụng. Cột công cụ chia nhóm theo `NHOM` trong `manh.js`, xếp theo trình tự ca mổ; mỗi mảnh nằm đúng một nhóm.
+- Tổng 33 tấm: 9 tấm ngoài da hai mặt (cánh tay, khuỷu, cẳng tay, bàn tay, đùi, gối, cẳng chân, bàn chân, bụng và lưng), 8 tấm chi dưới nhìn từ ngoài và từ trong (mã `<vùng>-ben`, `<vùng>-trong`, để riêng cho mẫu cũ của tấm hai mặt không xê dịch; ghép thêm được), 12 tấm xương (khuỷu và gối có thêm góc nhìn từ ngoài), 4 tấm trong bụng. Cột công cụ chia nhóm theo `NHOM` trong `manh.js`, xếp theo trình tự ca mổ; mỗi mảnh nằm đúng một nhóm.
 - `manh-them.js`: mảnh cho hình ngoài da (vết thương nặng, mỏm cụt, dẫn lưu, che phủ, nẹp bột), tự nhập vào `manh.js` và mọi tấm dùng `da.js`. `rg` là bề rộng, `lo` là độ loe của phần che. Tên mảnh mới phải có trong `NHOM`.
 - `tam.js`: ghép nhiều hình (tối đa 4) cạnh nhau trong một ảnh, lưu ở `S.o`. `tam(S)` trả về đúng dạng một hình nền nên phần vẽ dùng chung. Chỉ hình có `ben` mới lật theo Phải/Trái; cả ảnh dùng chung một bên.
 - Chú thích số (`so`) và thước đo (`do`) có ở mọi hình, thêm tại `src/nen/index.js`. `danhSo` đánh lại số khi xóa; lời in dưới ảnh nên chiều cao ảnh lấy từ `cao(nen,S)`, không dùng thẳng `H`. Số đo do người dùng gõ, không phải tỉ lệ thật.
-- `om.js`: đứt lìa, mỏm cụt, băng, nẹp bột tự ôm theo ngón ở tấm bàn tay, bàn chân. Trục ngón (`ngon`) và bề ngang theo mức (`than`) khai báo cạnh hình vẽ, gắn vào từng mặt bằng `gan`. `it.ng`: 1-5 là ngón, 0 là cả bàn, không có là tự chỉnh. Sửa nét ngón thì phải sửa trục theo.
+- `om.js`: đứt lìa, mỏm cụt, băng, nẹp bột tự ôm theo ngón ở tấm bàn tay, bàn chân. Trục ngón (`ngon`) và bề ngang theo mức (`than`) khai báo cạnh hình vẽ, gắn vào từng mặt. `it.ng`: 1-5 là ngón, 0 là cả bàn, không có là tự chỉnh. Sửa nét hay chỗ đặt hình thì phải đo lại trục. Ngón chân sát nhau nên có thêm `vien` (viền thật từng ngón): cắt một ngón thì chừa đúng viền ngón bên.
 - `tim.js`: ô tìm dụng cụ trong cột công cụ; tên gọi khác của từng mảnh ở `KHAC`, thêm mảnh mới thì nên thêm ở đây.
 - Mảnh có trường số mới thì thêm tên trường vào `SO` trong `hinh.js` để tệp mẫu hỏng bị từ chối.
 - Đường mổ, đường khâu, vết rách uốn cong bằng `c` (độ vồng ở giữa, 0 là thẳng).
@@ -38,7 +38,7 @@ Lệnh: `pnpm test`, `pnpm run build`. `docs/` là bản để đưa lên web, s
 - **Không làm ca dựng sẵn (chốt 01/01/2027):** kho chỉ có tấm trống, người dùng tự ghép. Trước đó có 78 mẫu dựng sẵn, đã bỏ vì hiểu sai ý.
 - **Duyệt hình:** chưa điền `the.nguoiDuyet` và `the.ngayDuyet` thì ảnh tải về in "Bản thử, chưa duyệt". Hình bụng cần bác sĩ Ngoại tổng hợp duyệt.
 - **Đưa lên web:** chủ dự án muốn hoàn thiện kho và công cụ rồi mới đẩy; hỏi trước mỗi lần đẩy.
-- **Nguồn hình:** tự vẽ bằng mã. Không lấy hình AO hay sách phẫu thuật (bản quyền).
+- **Nguồn hình:** tự vẽ bằng mã, trừ các tấm ngoài da chi dưới và mu bàn tay dùng nét của Servier Medical Art (`src/nen/servier.js`, CC BY 4.0). Giấy phép bắt ghi nguồn và nói có chỉnh, nên `servier()` trong `da.js` gắn `mat.nguon`, `hinh.js` in dòng đó ở góc từng mặt: không được bỏ. Không lấy hình AO hay sách phẫu thuật (bản quyền).
 - **Chốt 01/01/2027:** bỏ phần dò HIS, đoạn tường trình soạn sẵn, sổ đo thời gian.
 - Bản thử 31/12/2026 nằm ở `luu-tru/`.
 - **Tấm ngoài da phải nhìn ra ngay (góp ý 01/01/2027):** mỗi tấm chi vẽ kèm mốc quen mắt (cổ ngực, khung chậu, bàn tay, bàn chân), chừa khoảng trắng giữa hai mặt. Không cắt cụt chỉ còn một đoạn chi.

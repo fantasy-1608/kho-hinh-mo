@@ -48,7 +48,7 @@ test('hình bên ngoài: một tấm có đủ hai mặt, tên và mã không tr
  for(const v of['canh-tay','khuyu','cang-tay','ban-tay','dui','goi','cang-chan','ban-chan'])for(const k of['rach','cut','drain','khau'])assert.ok(timNen(v).manh.includes(k),v+k)});
 test('khung ngoài hỏng thì từ chối',()=>assert.equal(hopLe({side:null,id:1,items:[{t:'khung',x:1,y:1,x2:9,y2:9,d:9,ch:1e9}]}),false));
 test('mọi loại mảnh đều có chỗ trong cột công cụ',()=>{const co=NHOM.flatMap(g=>g[1]);assert.deepEqual([...co].sort(),Object.keys(NAME).sort())});
-test('hai kho: Tổng quát và CTCH, mỗi hình nằm đúng một kho',()=>{assert.deepEqual(KHO.map(k=>k.ten),['Tổng quát','CTCH']);assert.equal(NEN.length,25);assert.equal(new Set(NEN).size,25);
+test('hai kho: Tổng quát và CTCH, mỗi hình nằm đúng một kho',()=>{assert.deepEqual(KHO.map(k=>k.ten),['Tổng quát','CTCH']);assert.equal(NEN.length,33);assert.equal(new Set(NEN).size,33);
  assert.equal(khoCua('ben').ten,'Tổng quát');assert.equal(khoCua('xuong-got').ten,'CTCH');assert.equal(khoCua('dui').ten,'CTCH')});
 test('tấm chi có đủ vết thương nặng và cách xử trí mới; bề rộng hỏng thì từ chối',()=>{for(const v of['canh-tay','khuyu','cang-tay','ban-tay','dui','goi','cang-chan','ban-chan'])for(const k of['cua','dapnat','dutlia','momcut','logan','hoaitu','bong','danbinh','penrose','vac','nepbot','ghim'])assert.ok(timNen(v).manh.includes(k),v+k);
  assert.equal(hopLe({side:null,id:1,items:[{t:'dutlia',x:1,y:1,x2:9,y2:9}]}),false)});
@@ -74,7 +74,7 @@ test('chỉ giữ một mặt: bụng chỉ còn mặt trước thì tiêu đề
  assert.deepEqual(S.items.map(i=>i.id),[1]);assert.equal(tam(S).ten,'Bụng');assert.match(tepSvg(tam(S),S),/>BỤNG</);assert.equal(tam({nen:'thanh-bung'}).ten,'Bụng và lưng')});
 
 test('khuỷu và gối có đủ ngoài da và xương, đứng đúng thứ tự từ gốc chi ra ngọn',()=>{const v=(nhom,loai)=>KHO[1].nen.filter(n=>n.nhom===nhom&&n.loai===loai).map(n=>n.id);
- assert.deepEqual(v('Chi trên','Ngoài da'),['canh-tay','khuyu','cang-tay','ban-tay']);assert.deepEqual(v('Chi dưới','Ngoài da'),['dui','goi','cang-chan','ban-chan']);
+ assert.deepEqual(v('Chi trên','Ngoài da'),['canh-tay','khuyu','cang-tay','ban-tay']);assert.deepEqual(v('Chi dưới','Ngoài da'),['dui','goi','cang-chan','ban-chan'].flatMap(i=>[i,i+'-ben',i+'-trong']));
  for(const i of['xuong-khuyu','xuong-goi']){const n=timNen(i);assert.equal(n.mat.length,2);assert.ok(KHO[1].nen.includes(n));assert.match(tepSvg(n,voi(n,[],'T')),/TRÁI/)}});
 
 test('tìm dụng cụ: không dấu, tên gọi khác, cỡ trocar; mọi dụng cụ đều tìm được bằng chính tên nó',()=>{const het=Object.keys(NAME),m=s=>timManh(s,het).map(n=>n.k);
@@ -86,3 +86,17 @@ test('mảnh tự ôm ngón: đủ 5 ngón ở hai mặt tay và chân, đổi b
   const e=cacNgon(n,T).find(x=>x.o===d.o&&x.so===d.so);if(t!=='nepbot')assert.ok(Math.abs(mucNgon(T.items[0],e)-.5)<.02,id+t+d.so);assert.ok(omTai({...it},n,T,T.items[0].x,T.items[0].y))}
  const a=chonNgon({t:'dutlia',id:1,...n.moi.dutlia},n,S,2);S.items=[a];assert.equal(ngonKe(a,n,S),3);chonNgon(a,n,S,0);assert.equal(a.ng,0);assert.ok(a.rg>150);assert.doesNotMatch(tepSvg(n,S),/ve-mat/)}
  const c=timNen('cang-tay');assert.equal(omTai({t:'dutlia',...c.moi.dutlia},c,{nen:'cang-tay',side:'P',items:[]},450,700),false)});
+
+test('hình Servier: mặt nào dùng thì ảnh in nguồn, kể cả khi chỉ giữ một mặt; mặt tự vẽ thì không in',()=>{const in_=(nen,o)=>/Servier, CC BY 4\.0/.test(tepSvg(tam({nen,o}),{nen,o,side:'P',id:1,items:[]}));
+ for(const v of['dui','goi','cang-chan','ban-chan'])for(const o of[[[v,0]],[[v,1]],[[v+'-ben',0]],[[v+'-trong',0]]])assert.ok(in_(o[0][0],o),o+'');
+ assert.ok(in_('ban-tay',[['ban-tay',1]]));assert.ok(!in_('ban-tay',[['ban-tay',0]]));assert.ok(!in_('canh-tay'));
+ const o=[['dui',0],['dui-ben',0]];assert.match(tepSvg(tam({nen:'dui',o}),{nen:'dui',o,side:'T',id:1,items:[]}),/>Đùi trái</)});
+
+test('ngón chân sát nhau: mặt nào của bàn chân cũng có đủ viền thật 5 ngón, cắt ngón không sinh số lỗi',()=>{const n=timNen('ban-chan');
+ for(const[o,m]of n.mat.entries()){assert.equal(m.vien.length,5);for(const side of['P','T'])for(let so=1;so<6;so++){const S={nen:'ban-chan',side,id:9,items:[]},it={t:'momcut',id:1,...structuredClone(n.moi.momcut)};it.x+=o*900;it.x2+=o*900;
+  chonNgon(it,n,S,so);S.items.push(it);const v=tepSvg(n,S);assert.equal(it.ng,so);assert.match(v,/id="ve-mat1b"/);assert.doesNotMatch(v,/NaN|undefined/)}}});
+
+test('nhìn từ ngoài và từ trong soi gương nhau: nhãn trước, sau và hướng mỏm cụt bàn chân ngược chiều; ghép đủ 4 góc nhìn thì xuất được',()=>{for(const v of['dui','goi','cang-chan','ban-chan']){
+  const x=(id,c)=>timNen(id).mat[0].nhan.find(n=>n[2]===c)[0];assert.ok(x(v+'-ben','Sau')<x(v+'-ben','Trước'));assert.ok(x(v+'-trong','Trước')<x(v+'-trong','Sau'));
+  const o=[[v,0],[v,1],[v+'-ben',0],[v+'-trong',0]],S={nen:v,o,side:'T',id:1,items:[]};assert.ok(hopLe(S));assert.doesNotMatch(tepSvg(tam(S),S),/NaN|undefined/)}
+ const c=timNen('ban-chan-trong').moi.momcut,d=timNen('ban-chan-ben').moi.momcut;assert.ok(c.x2<c.x&&d.x2>d.x)});

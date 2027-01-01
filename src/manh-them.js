@@ -1,7 +1,7 @@
 // Mảnh cho hình ngoài da: vết thương nặng, mỏm cụt, dẫn lưu, che phủ, bất động.
 // Mảnh có `rg` là bề rộng, chỉnh bằng nút bên cạnh; `lo` là độ loe của phần che, `c` là độ vồng.
 import {r1,smooth} from './khung.js';
-const EDGE='#22282a',STEEL='#dde3e6',DO='#c8453b',DAM='#7d1a14',DA='#fbeee4',XUONG='#fffdf3';
+const EDGE='#22282a',STEEL='#dde3e6',DO='#c8453b',DAM='#7d1a14',DA='#fde9e0',XUONG='#fffdf3';
 const LOANG='M-78,-6C-84,-40 -50,-62 -20,-56C6,-70 50,-64 62,-36C88,-22 84,20 62,34C50,62 14,58 -6,54C-40,66 -74,42 -78,-6Z';
 const BE='M-76,10C-88,-22 -58,-40 -40,-50C-18,-66 20,-52 40,-56C72,-54 84,-20 76,4C82,34 48,48 26,50C4,66 -26,54 -44,48C-62,46 -72,30 -76,10Z';
 export const taoThem=({cong,duong,len,ang,rnd})=>{

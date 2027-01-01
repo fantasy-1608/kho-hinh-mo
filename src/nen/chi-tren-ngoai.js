@@ -1,7 +1,8 @@
 // Hình bên ngoài da của chi trên: bàn tay, cẳng tay, cánh tay, mỗi vùng hai mặt. Tất cả vẽ theo bên phải.
 // Mặt sau dùng lại đường viền của mặt trước, lật ngang rồi vẽ chi tiết riêng.
 import {smooth} from '../khung.js';
-import {khoi,net,doi,bau,day,lat,ngon,ngang,mong,mo,nen} from './da.js';
+import {dat,muTay as MUTAY} from './servier.js';
+import {servier,khoi,net,doi,bau,day,lat,ngon,ngang,mong,mo,nen} from './da.js';
 
 const MO='#d9bfb0';
 
@@ -17,12 +18,12 @@ const tayLong=tay+longTay;
 const ngonMu=NG.map(([a,b,w,k])=>[[.5,k*.55],[.54,k*.62],[.58,k*.5],[.79,k*.5],[.82,k*.5]].map(([t,r])=>net(ngang(a,b,t,r,-4),3)).join('')+mong(a,b,k*.72)).join('')+net(ngang(CAI[1][0],CAI[1][1],.52,46,-4),3)+net(ngang(CAI[1][0],CAI[1][1],.58,42,-4),3)+mong(CAI[1][0],CAI[1][1],50);
 const muTay=ngonMu+NG.map(([a])=>net(`M${a[0]-20},${a[1]+38}Q${a[0]},${a[1]+22} ${a[0]+20},${a[1]+38}`)).join('')
  +net('M566,650 C548,740 510,830 482,920',3,'#d9bfb0')+net('M486,640 C484,740 474,830 464,920',3,'#d9bfb0')+net('M406,644 C414,740 430,830 446,920',3,'#d9bfb0')+net('M340,670 C360,760 400,840 428,920',3,'#d9bfb0')+net('M362,948 C350,966 354,990 372,1000');
-const tayMu=lat(tay+muTay);
+const tayMu=dat(MUTAY,2.05,2.05,185,112);   // nét của Servier; mặt lòng vẫn là nét tự vẽ
 
 // Trục ngón 1-5 và bề ngang bàn tay theo mức, để mảnh tự ôm (om.js).
 const NGON=[[[696,716],[784,524],90,77],...NG],THAN={dau:970,cai:690,het:[240,815],muc:[[200,262,645],[560,300,608],[640,298,614],[689,294,622],[690,294,752],[780,302,706],[838,318,660],[896,335,612],[944,347,566],[970,350,552],[1060,344,556]]};
-const gan=(n,sau)=>{const f=([x,y])=>[900-x,y];n.mat.forEach((m,i)=>{const l=i===sau;m.ngon=l?n.ngon.map(([a,b,w,k])=>[f(a),f(b),w,k]):n.ngon;m.than=l?{...n.than,het:[900-n.than.het[1],900-n.than.het[0]],muc:n.than.muc.map(([y,a,b])=>[y,900-b,900-a])}:n.than});delete n.ngon;delete n.than;return n};
-export {gan};
+const MU={ngon:[[[270,630],[228,462],84,78],[[384,520],[353,186],96,70],[[480,505],[465,162],94,70],[[570,530],[604,226],84,66],[[657,570],[692,338],76,58]],
+ than:{dau:980,cai:630,het:[185,718],muc:[[200,320,640],[500,335,700],[610,310,690],[629,305,690],[630,230,690],[700,237,682],[800,275,650],[900,310,625],[1000,363,622],[1060,372,621]]}};
 
 /* ---------- Cẳng tay: đủ bàn tay ở trên, khuỷu ở dưới ---------- */
 const TN=[.52,450-450*.52,34],nho=s=>`<g transform="translate(${TN[1]},${TN[2]}) scale(${TN[0]})">${s}</g>`,co=d=>doi(d,...TN);
@@ -46,10 +47,11 @@ const khuyu=khoi([KHUYU,kh(MOCAI),...NG.map(n=>kh(ngon(...n))),kh(smooth([[296,6
 const khuyuTruoc=khuyu+nhoK(longTay)+net('M366,368 Q470,412 586,378',5)+net('M384,392 Q470,426 566,402',3,MO)+net('M412,170 C400,250 420,320 462,374',4)+net('M556,180 C560,250 530,320 486,372',4)+net('M392,416 C404,470 436,520 452,600',4)+net('M556,424 C548,480 500,520 470,566',4)+net('M404,330 C440,380 500,390 552,330',3,MO)+net('M470,392 C440,480 410,600 412,740',3,MO)+mo(96,50);
 const khuyuSau=lat(khuyu+nhoK(muTay)+bau(478,380,36,44)+net('M440,436 Q478,462 518,434',4)+net('M478,150 C470,220 470,280 476,318',4)+net('M402,180 C400,250 424,300 446,330',3,MO)+net('M560,180 C556,250 534,300 512,330',3,MO)+net('M378,366 C390,352 406,360 408,378',4)+net('M572,372 C560,358 546,366 546,384',4)+net('M484,450 C470,560 440,680 424,770',3.5,MO)+net('M396,420 C386,520 396,620 408,700',3,MO)+mo(96,50));
 
+const banTay=n=>{Object.assign(n.mat[0],{ngon:NGON,than:THAN});Object.assign(n.mat[1],MU);return servier(n,[1])};
 // Bàn tay: đứt lìa, mỏm cụt, băng, nẹp mặc định vừa một ngón; kéo nút bên cạnh để rộng ra cả bàn.
 export default [
  nen('canh-tay','Cánh tay',[['Mặt trước',canhTruoc,[[110,640,'Ngoài'],[430,930,'Trong']]],['Mặt sau',canhSau,[[790,640,'Ngoài'],[470,930,'Trong']]]],[300,660],{huong:'Vai ở trên',chi:{xa:1,rg:250},them:{dutlia:{x:290,y:680,x2:190,y2:1090,rg:230,lo:1.06,sx:1},momcut:{x:290,y:680,x2:190,y2:1090,rg:230,lo:1.06},bang:{x:308,y:600,x2:272,y2:760,rg:236},nepbot:{x:330,y:520,x2:226,y2:960,rg:170}}}),
  nen('khuyu','Khuỷu tay',[['Mặt trước',khuyuTruoc,[[230,520,'Ngoài'],[690,520,'Trong']]],['Mặt sau',khuyuSau,[[670,520,'Ngoài'],[210,520,'Trong']]]],[460,420],{huong:'Vai ở trên',chi:{xa:1,rg:256},them:{dutlia:{x:456,y:440,x2:436,y2:1090,rg:262,lo:1.5,sx:1},momcut:{x:456,y:440,x2:436,y2:1090,rg:262,lo:1.5}}}),
  nen('cang-tay','Cẳng tay',[['Mặt trước (lòng)',cangLong,[[700,760,'Quay'],[210,760,'Trụ']]],['Mặt sau (mu)',cangMu,[[200,760,'Quay'],[690,760,'Trụ']]]],[452,700],{huong:'Bàn tay ở trên',chi:{xa:-1,rg:220,sx:2,lo:2}}),
- gan(Object.assign(nen('ban-tay','Bàn tay',[['Mặt lòng',tayLong,[[720,1000,'Quay'],[200,1000,'Trụ']]],['Mặt mu',tayMu,[[180,1000,'Quay'],[700,1000,'Trụ']]]],[460,760],{them:{dutlia:{x:497,y:400,x2:497,y2:130,rg:94,lo:1.06,sx:1},momcut:{x:497,y:400,x2:497,y2:130,rg:94,lo:1.06},bang:{x:497,y:300,x2:497,y2:420,rg:108},nepbot:{x:497,y:190,x2:497,y2:700,rg:64}}}),{ngon:NGON,than:THAN}),1)
+ banTay(nen('ban-tay','Bàn tay',[['Mặt lòng',tayLong,[[720,1000,'Quay'],[200,1000,'Trụ']]],['Mặt mu',tayMu,[[180,1000,'Quay'],[700,1000,'Trụ']]]],[460,760],{them:{dutlia:{x:497,y:400,x2:497,y2:130,rg:94,lo:1.06,sx:1},momcut:{x:497,y:400,x2:497,y2:130,rg:94,lo:1.06},bang:{x:497,y:300,x2:497,y2:420,rg:108},nepbot:{x:497,y:190,x2:497,y2:700,rg:64}}}))
 ];
