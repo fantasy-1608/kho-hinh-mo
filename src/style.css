@@ -65,3 +65,5 @@ header .tro{font-weight:400}
 @media(max-width:760px){h1{flex:1 1 calc(100% - 168px)}#undo,#redo,#them{order:1;width:44px;padding:0}.side,#mo,#exp{order:2}#mo{flex:1 1 90px;padding:0 10px}.luoi{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
 .nhom{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px}.nhom button[aria-pressed=true]{background:var(--ink);color:var(--on)}
 #tim{width:100%;margin-top:12px;border-color:var(--line);background:var(--bg);font-size:16px}
+.chonkho{display:flex;background:var(--ctl);border-radius:6px;margin:14px 0 0}.chonkho button{flex:1;background:none;min-height:48px;font-size:16px}.chonkho button[aria-pressed=true]{background:var(--agar);color:#16191a}
+.tenkho{margin:22px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--sub);font-size:14px}.tenkho+h3{margin-top:6px}

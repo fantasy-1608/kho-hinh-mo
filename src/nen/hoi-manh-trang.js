@@ -16,7 +16,7 @@ const ve=`<path d="M420,560 C520,580 640,560 716,540 C736,700 700,860 640,934 C5
 const defs='<defs><linearGradient id="ve-mo" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>';
 const clip=(x,y,a)=>({t:'clip',x,y,a,k:1}),cat={t:'cut',x:508,y:766,x2:470,y2:856};
 export default {
- id:'hoi-manh-trang', ten:'Manh tràng, ruột thừa', nhom:'Bụng', ben:null, huong:'Nhìn từ trước',
+ id:'hoi-manh-trang', ten:'Manh tràng, ruột thừa', nhom:'Trong ổ bụng', ben:null, huong:'Nhìn từ trước',
  ve, defs, phong:[270,440,510,612],
  manh:['thung','clip','khau','cut','drain','arrow','text','pen'],
  moi:{thung:{x:560,y:852,a:0,k:1},clip:{x:452,y:794,a:30,k:1},khau:{x:220,y:700,x2:380,y2:700},cut:{x:508,y:766,x2:470,y2:856},drain:{x:300,y:870,x2:90,y2:960},arrow:{x:800,y:800,x2:690,y2:900},text:{x:760,y:780,w:'Ghi chú'}},

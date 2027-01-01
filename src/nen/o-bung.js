@@ -36,13 +36,13 @@ const ben=`<path d="M0,110 H900 V1080 H0 Z" fill="#fdf7f2"/>`+soi(11,i=>net(`M${
  +'<rect width="900" height="111" fill="#fff"/>';
 
 export default [
- {id:'o-bung',ten:'Toàn cảnh ổ bụng',nhom:'Bụng',ben:null,huong:'Nhìn từ trước',ve:oBung,defs:'',phong:[195,380,510,612],nhan:[[100,600,'Phải'],[826,600,'Trái']],
+ {id:'o-bung',ten:'Toàn cảnh ổ bụng',nhom:'Trong ổ bụng',ben:null,huong:'Nhìn từ trước',ve:oBung,defs:'',phong:[195,380,510,612],nhan:[[100,600,'Phải'],[826,600,'Trái']],
   manh:['cut','noi','khau','thung','clip','hmnt','drain','arrow','text','pen'],moi:chung(450,640),
   mau:mau([['dd','Khâu thủng dạ dày',[B('thung',500,430,.7),L('drain',440,470,150,560)]],['dtp','Cắt đại tràng phải',[L('cut',396,452,372,566,{c:0}),L('cut',350,780,410,860,{c:0})]],['dts','Cắt đại tràng sigma',[L('cut',630,730,730,750,{c:0}),L('cut',420,950,512,956,{c:0})]],['hm','Hậu môn nhân tạo',[B('hmnt',690,650,.9)]]]),the},
- {id:'duong-mat',ten:'Gan, túi mật, đường mật',nhom:'Bụng',ben:null,huong:'Nhìn từ trước, gan vén lên',ve:mat,defs:'',phong:[250,380,510,612],nhan:[[250,330,'Gan'],[150,760,'Túi mật'],[806,930,'Tá tràng']],
+ {id:'duong-mat',ten:'Gan, túi mật, đường mật',nhom:'Trong ổ bụng',ben:null,huong:'Nhìn từ trước, gan vén lên',ve:mat,defs:'',phong:[250,380,510,612],nhan:[[250,330,'Gan'],[150,760,'Túi mật'],[806,930,'Tá tràng']],
   manh:['clip','cut','khau','thung','drain','arrow','text','pen'],moi:{...chung(480,600),clip:{x:478,y:570,a:50,k:.8},drain:{x:536,y:700,x2:200,y2:900}},
   mau:mau([['cat','Cắt túi mật',[B('clip',472,566,.55,42),B('clip',500,594,.55,42),B('clip',462,505,.45,15),B('clip',490,513,.45,15),L('cut',470,604,500,560,{c:0})]],['kehr','Dẫn lưu đường mật',[L('drain',540,690,210,900)]],['dl','Dẫn lưu dưới gan',[L('drain',420,500,60,640)]]]),the},
- {id:'ben',ten:'Vùng bẹn',nhom:'Bụng',ben:'Bẹn',huong:'Nhìn từ trước',ve:ben,defs:'',phong:[250,250,510,612],nhan:[[196,420,'Ngoài'],[820,880,'Trong']],
+ {id:'ben',ten:'Vùng bẹn',nhom:'Thành bụng, bẹn',ben:'Bẹn',huong:'Nhìn từ trước',ve:ben,defs:'',phong:[250,250,510,612],nhan:[[196,420,'Ngoài'],[820,880,'Trong']],
   manh:['cut','khau','luoi','clip','drain','arrow','text','pen'],moi:chung(540,520),
   mau:mau([['luoi','Đặt lưới',[B('luoi',540,500,1.5,42)]],['khau','Khâu phục hồi thành bẹn',[L('khau',420,470,660,670,{c:0})]],['mo','Đường mổ bẹn',[L('cut',330,330,640,560,{c:0})]]]),the}
 ];

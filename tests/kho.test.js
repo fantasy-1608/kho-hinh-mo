@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readdirSync,readFileSync} from 'node:fs';
-import {NEN,timNen} from '../src/nen/index.js';
+import {NEN,KHO,timNen,khoCua} from '../src/nen/index.js';
 import {NAME,LINE,BOX} from '../src/manh.js';
 import {tepSvg,hopLe,lopManh} from '../src/hinh.js';
 import {taoMau,docMau,tuMau} from '../src/mau.js';
@@ -22,7 +22,7 @@ test('hình có bên: chưa chọn thì không xuất được, chọn rồi th�
 test('chưa duyệt thì ảnh phải in dòng chưa duyệt',()=>{for(const n of NEN){const s=S=>tepSvg(S,voi(S,[],S.ben?'P':null));
  assert.match(s({...n,the:{...n.the,nguoiDuyet:''}}),/chưa duyệt/);assert.doesNotMatch(s({...n,the:{nguoiDuyet:'A',ngayDuyet:'2027-01-02'}}),/chưa duyệt/)}});
 
-test('mẫu không mang theo bên phải trái, đọc lại còn nguyên',()=>{const n=NEN[0],S=voi(n,n.mau[0].items,'T'),m=docMau(JSON.stringify(taoMau(S,' Nẹp của tôi ')));
+test('mẫu không mang theo bên phải trái, đọc lại còn nguyên',()=>{const n=timNen('dau-duoi-xuong-quay'),S=voi(n,n.mau[0].items,'T'),m=docMau(JSON.stringify(taoMau(S,' Nẹp của tôi ')));
  assert.equal(m.ten,'Nẹp của tôi');assert.ok(!('side'in m));const L=tuMau(m.nen,m.items);assert.equal(L.side,null);assert.deepEqual(L.items.map(({id,...o})=>o),S.items.map(({id,...o})=>o))});
 
 test('tệp mẫu hỏng hoặc lạ thì từ chối',()=>{for(const x of['','{}','[]','{"kho":1,"nen":"la","ten":"a","items":[]}','{"kho":1,"nen":"thanh-bung","ten":"a","items":[{"t":"cut","x":1}]}','{"kho":1,"nen":"thanh-bung","ten":"a","items":[{"t":"trocar","x":1,"y":1,"a":0,"k":1,"mm":"<script>"}]}'])assert.equal(docMau(x),null,x)});
@@ -38,3 +38,6 @@ test('hình bên ngoài: đủ hai mặt cho từng vùng, tên và mã không t
 test('mẫu dùng mảnh có trong bộ công cụ của hình đó; khung ngoài hỏng thì từ chối',()=>{for(const n of NEN)for(const m of n.mau)for(const i of m.items)assert.ok(n.manh.includes(i.t),n.id+' '+m.ten+' '+i.t);
  assert.equal(hopLe({side:null,id:1,items:[{t:'khung',x:1,y:1,x2:9,y2:9,d:9,ch:1e9}]}),false)});
 test('mẫu Cắt túi mật: không clip nào nằm trên ống gan chung, ống mật chủ',()=>{const m=timNen('duong-mat').mau.find(x=>x.id==='cat');for(const i of m.items)assert.ok(Math.max(i.x,i.x2||0)<514,JSON.stringify(i))});
+
+test('hai kho: Tổng quát và CTCH, mỗi hình nằm đúng một kho',()=>{assert.deepEqual(KHO.map(k=>k.ten),['Tổng quát','CTCH']);assert.equal(NEN.length,27);assert.equal(new Set(NEN).size,27);
+ assert.ok(NEN.every(Boolean));assert.equal(khoCua('ben').ten,'Tổng quát');assert.equal(khoCua('xuong-got').ten,'CTCH');assert.equal(khoCua('dui-truoc').ten,'CTCH')});

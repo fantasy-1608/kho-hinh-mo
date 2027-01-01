@@ -13,10 +13,10 @@ scripts/build.mjs gộp tất cả ─> docs/index.html (một tệp, kèm sw.js
 Lệnh: `pnpm test`, `pnpm run build`. `docs/` là bản để đưa lên web, sửa ở `src/` rồi gộp lại.
 
 ## Thêm hình
-- Hình nền mới: tạo `src/nen/<tên>.js` theo khung 900×1080, thêm vào `src/nen/index.js`. `ben` là chữ in trước Phải/Trái (vd. `Tay`), để `null` nếu không lật. Id gradient phải bắt đầu bằng `ve-` để không trùng nút trên trang.
+- Hình nền mới: tạo `src/nen/<tên>.js` theo khung 900×1080, thêm vào đúng kho trong `src/nen/index.js`. `ben` là chữ in trước Phải/Trái (vd. `Tay`), để `null` nếu không lật. Id gradient phải bắt đầu bằng `ve-` để không trùng nút trên trang.
 - Mẫu mới: chỉnh trên trang, bấm ⋯ → Tải tệp mẫu, bỏ tệp vào `mau/` rồi gộp lại.
 
-- Nhóm trong kho lấy từ `nhom` của từng hình nền. `chi-tren-ngoai.js` (cánh tay, cẳng tay, bàn tay) và `chi-duoi-ngoai.js` (đùi, cẳng chân, bàn chân) là hình bên ngoài da, mỗi vùng hai mặt, dùng chung `da.js`; mặt sau thường là đường viền mặt trước lật ngang.
+- Hai kho (chốt 01/01/2027): **Tổng quát** và **CTCH**, khai báo ở `KHO` trong `src/nen/index.js`. Nhóm trong kho lấy từ `nhom` của từng hình nền. `chi-tren-ngoai.js` (cánh tay, cẳng tay, bàn tay) và `chi-duoi-ngoai.js` (đùi, cẳng chân, bàn chân) là hình bên ngoài da, mỗi vùng hai mặt, dùng chung `da.js`; mặt sau thường là đường viền mặt trước lật ngang.
 - `xuong.js` có 9 hình xương, `o-bung.js` có toàn cảnh ổ bụng, đường mật, vùng bẹn. Tổng 27 hình nền (01/01/2027).
 - Mảnh có trường số mới thì thêm tên trường vào `SO` trong `hinh.js` để tệp mẫu hỏng bị từ chối.
 - Đường mổ, đường khâu, vết rách uốn cong bằng `c` (độ vồng ở giữa, 0 là thẳng).

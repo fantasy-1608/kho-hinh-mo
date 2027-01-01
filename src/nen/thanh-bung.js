@@ -12,7 +12,7 @@ const ve=`<path d="${than}" fill="url(#ve-da)"/><path d="M176,90 ${nua}M724,90 C
 const defs='<defs><linearGradient id="ve-da" x1="0" x2="1"><stop offset="0" stop-color="#efe3d8"/><stop offset=".3" stop-color="#fffdfa"/><stop offset=".7" stop-color="#fffdfa"/><stop offset="1" stop-color="#efe3d8"/></linearGradient><linearGradient id="ve-mo" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>';
 const tr=(x,y,mm)=>({t:'trocar',x,y,a:0,k:1,mm}),cut=(x,y,x2,y2)=>({t:'cut',x,y,x2,y2});
 export default {
- id:'thanh-bung', ten:'Thành bụng trước', nhom:'Bụng', ben:null, huong:'Nhìn từ trước',
+ id:'thanh-bung', ten:'Thành bụng trước', nhom:'Thành bụng, bẹn', ben:null, huong:'Nhìn từ trước',
  ve, defs, phong:[195,400,510,612],
  manh:['trocar','cut','khau','drain','hmnt','arrow','text','pen'],
  moi:{trocar:{x:450,y:500,a:0,k:1,mm:10},cut:{x:450,y:620,x2:450,y2:850},khau:{x:450,y:300,x2:450,y2:500},drain:{x:330,y:700,x2:130,y2:790},hmnt:{x:330,y:640,a:0,k:1},arrow:{x:800,y:420,x2:690,y2:500},text:{x:760,y:640,w:'Ghi chú'}},
