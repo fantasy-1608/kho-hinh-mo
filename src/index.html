@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Kho hình mổ</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline' 'self';style-src 'unsafe-inline';img-src 'self' data: blob:;font-src data:;manifest-src 'self';worker-src 'self';base-uri 'none';form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>/*CSS*/</style></head><body>
+<div id="app">
+<header>
+<h1><span id="ten"></span><small id="phu"></small></h1>
+<button id="mo">Kho hình</button>
+<div class="side" id="side" role="group" aria-label="Chọn bên"><button id="sP" aria-pressed="false">Phải</button><button id="sT" aria-pressed="false">Trái</button></div>
+<button id="undo" aria-label="Hoàn tác" title="Hoàn tác">↶</button><button id="redo" aria-label="Làm lại" title="Làm lại">↷</button><button id="them" aria-label="Lưu mẫu" title="Lưu mẫu">⋯</button>
+<button id="exp" class="main">Tải ảnh</button>
+</header>
+<nav id="rail" aria-label="Mảnh rời"></nav>
+<div id="stage"><svg id="cv" viewBox="0 0 900 1080" role="img" aria-label="Hình đang chỉnh"><g id="l1"></g><g id="l2"></g><g id="l3" pointer-events="none"></g></svg><button id="zoom" aria-pressed="false">Phóng to</button></div>
+<div id="bar" aria-live="polite"></div>
+</div>
+
+<dialog id="kho" aria-labelledby="k1"><div class="dau"><h2 id="k1">Kho hình</h2><button data-dong>Đóng</button></div><div id="khoND"></div></dialog>
+
+<dialog id="dlg" aria-labelledby="dh"><h2 id="dh">Ảnh đã xong</h2>
+<img id="png" alt="Ảnh vừa tạo"><p id="kiem"></p>
+<div class="row"><button id="save" class="main">Tải PNG</button><button id="copyimg">Chép ảnh</button><button id="svgtai">Tải SVG</button><button data-dong>Đóng</button></div>
+<p id="say" role="status"></p></dialog>
+
+<dialog id="luumau" aria-labelledby="l0"><h2 id="l0">Lưu mẫu</h2>
+<p>Mẫu lưu trên máy này, không kèm bên phải hay trái. Muốn dùng ở máy khác thì tải tệp mẫu về rồi mở lại ở máy kia.</p>
+<form><input id="tenmau" maxlength="50" required aria-label="Tên mẫu" placeholder="Tên mẫu, ví dụ: Nẹp 4 lỗ"><button class="main">Lưu vào kho</button></form>
+<p></p><div class="row"><button id="tepra">Tải tệp mẫu</button><button id="tepvao">Mở tệp mẫu</button><button data-dong>Đóng</button></div>
+<input id="tep" type="file" accept=".json,application/json" hidden>
+<p id="saym" role="status"></p></dialog>
+<script>/*JS*/</script></body></html>

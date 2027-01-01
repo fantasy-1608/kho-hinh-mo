@@ -1,0 +1,13 @@
+# Kho hình mổ
+
+Trang web tạo hình minh họa phẫu thuật 2D: chọn hình, kéo thả dụng cụ cho đúng từng ca, tải ảnh PNG hoặc SVG.
+
+Mở trang: https://fantasy-1608.github.io/kho-hinh-mo/
+
+- Chạy ngay trên trình duyệt, dùng được khi mất mạng sau lần mở đầu tiên.
+- Không có máy chủ, không thu thập dữ liệu, không có ô nhập thông tin người bệnh.
+- Hình tự vẽ. Hình chưa được bác sĩ duyệt thì ảnh tải về có dòng "Bản thử, chưa duyệt".
+
+Sửa mã trong `src/`, rồi chạy `pnpm install`, `pnpm test`, `pnpm run build`. Cách thêm hình: xem `ARCHITECTURE_MAP.md`.
+
+Phông chữ Be Vietnam Pro theo giấy phép SIL OFL 1.1 (`docs/GIAY-PHEP-PHONG-CHU.txt`).

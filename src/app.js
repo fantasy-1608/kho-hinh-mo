@@ -1,0 +1,130 @@
+import {W,H,r1,esc} from './khung.js';
+import {LINE,BOX,size,holes,isL,isB,NAME} from './manh.js';
+import {lopNen,lopManh,lopChu,tepSvg,thieuBen,daDuyet,tenBen,hopLe} from './hinh.js';
+import {NEN,timNen} from './nen/index.js';
+import {taoMau,docMau,tuMau,mauHopLe} from './mau.js';
+
+const $=i=>document.getElementById(i),KEY='kho-hinh-mo-1',KMAU='kho-hinh-mo-mau-1';
+const CHUNG=typeof MAU_CHUNG==='undefined'?[]:MAU_CHUNG.filter(mauHopLe);   // các tệp trong thư mục mau/
+let S,nen,sel=null,pen=false,past=[],next=[],mode=null,zoom=false;
+
+const doc=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+const ghi=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+let rieng=(a=>Array.isArray(a)?a.filter(mauHopLe):[])(doc(KMAU));
+const mark=()=>{past.push(JSON.stringify(S));if(past.length>80)past.shift();next=[]};
+const get=()=>S.items.find(i=>i.id===sel);
+
+/* ---------- Vẽ ---------- */
+let daVe='',hen=0;
+const veNen=()=>{const k=S.nen+S.side;if(k===daVe)return;daVe=k;$('l1').innerHTML=lopNen(nen,S);$('l3').innerHTML=lopChu(nen,S)};
+const veManh=()=>{hen=0;$('l2').innerHTML=lopManh(nen,S,{sua:true,sel})};
+const ve=()=>{if(!hen)hen=requestAnimationFrame(veManh)};          // kéo nhanh vẫn chỉ vẽ một lần mỗi khung hình
+const draw=()=>{if(sel&&!get())sel=null;const[x,y,w,h]=nen.phong;
+ $('cv').setAttribute('viewBox',zoom?`${S.side==='T'?W-x-w:x} ${y} ${w} ${h}`:`0 0 ${W} ${H}`);veNen();veManh()};
+
+const bar=canhBao=>{const it=get(),B=$('bar'),b=document.createElement('div'),p=document.createElement('p');B.textContent='';B.append(p,b);
+ const add=(t,f,c)=>{const e=document.createElement('button');e.textContent=t;e.onclick=()=>{mark();f();all()};e.disabled=!!c;b.append(e)};
+ if(canhBao){p.textContent=canhBao;p.style.cssText='color:var(--red);font-weight:600';return}
+ if(!it){p.textContent=pen?'Vẽ thẳng lên hình. Chạm lại Vẽ tay để dừng.':'Chạm một mảnh trên hình để sửa.';return}
+ if(it.t==='text'){const i=document.createElement('input');i.value=it.w;i.maxLength=40;i.setAttribute('aria-label','Nội dung chữ');i.onfocus=()=>{mark();i.select()};i.oninput=()=>{it.w=i.value;ve();ghi(KEY,S)};b.append(i)}
+ if('n'in it){const lo=it.t==='volar'?2:3,hi=it.t==='volar'?5:9;
+  add('Bớt lỗ',()=>{it.n--;const q=holes(it).length;it.f=it.f.filter(x=>x<q)},it.n<=lo);add('Thêm lỗ',()=>{it.n++},it.n>=hi)}
+ if(it.t==='trocar'){const C=[5,10,12];add('Đổi cỡ',()=>{it.mm=C[(C.indexOf(it.mm)+1)%3]})}
+ add('Nhân đôi',()=>{const o=structuredClone(it);o.id=S.id++;if(o.p)o.p=o.p.map(q=>[q[0]+30,q[1]+30]);else{o.x+=30;o.y+=30;if('x2'in o){o.x2+=30;o.y2+=30}}if(o.s)o.s=o.id;S.items.push(o);sel=o.id});
+ add('Ra sau',()=>{S.items=[it,...S.items.filter(x=>x!==it)]});
+ add('Xóa',()=>{S.items=S.items.filter(x=>x!==it);sel=null});
+ p.textContent='n'in it?'Chạm lỗ nẹp để đặt hoặc bỏ vít.':isL(it)?'Kéo hai nút vàng để đổi hướng và độ dài.':isB(it)&&it.t!=='head'?'Nút trên để xoay, nút dưới để đổi cỡ.':'Kéo để dời chỗ.'};
+
+const ICON={volar:['-120 -210 240 440',{n:3,f:[0,1,2,3,7,8,9]}],straight:['-130 -190 260 380',{n:5,f:[0,1,3,4]}],head:['-34 -34 68 68'],frag:['-70 -60 140 130'],trocar:['-44 -44 88 88',{mm:10}],thung:['-46 -44 92 92'],clip:['-60 -56 120 120'],hmnt:['-60 -60 120 120'],
+ screw:['-20 -80 190 190',{x:16,y:-40,x2:140,y2:70}],wire:['0 0 200 200',{x:30,y:30,x2:175,y2:175}],fx:['0 0 160 160',{x:15,y:95,x2:145,y2:65,s:3}],cut:['0 0 160 160',{x:40,y:25,x2:120,y2:140}],khau:['0 0 160 160',{x:25,y:120,x2:135,y2:40}],drain:['0 0 200 200',{x:35,y:60,x2:165,y2:140}],arrow:['0 0 160 160',{x:25,y:125,x2:135,y2:35}],
+ text:['0 0 100 100','<text x="50" y="70" font-size="56" font-weight="700" text-anchor="middle" fill="#16191a">A</text>'],pen:['0 0 100 100','<path d="M18,66C34,20 46,84 58,48S78,34 84,54" fill="none" stroke="#16191a" stroke-width="7" stroke-linecap="round"/>']};
+const icon=k=>{const[v,o]=ICON[k];return `<svg viewBox="${v}" aria-hidden="true">${typeof o==='string'?o:(LINE[k]||BOX[k])({t:k,...o})}</svg>`};
+const veRail=()=>{$('rail').innerHTML='<b>Chạm để thêm, rồi kéo</b>'+nen.manh.map(k=>`<button data-k="${k}">${icon(k)}${NAME[k]}</button>`).join('')};
+$('rail').onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return;
+ if(k==='pen'){pen=!pen;sel=null;all();return}
+ pen=false;mark();const d=S.items.filter(i=>i.t===k).length%6*26,o={t:k,id:S.id++,...structuredClone(nen.moi[k])};o.x+=d;o.y+=d;if('x2'in o){o.x2+=d;o.y2+=d}if(k==='fx')o.s=o.id;S.items.push(o);sel=o.id;all()};
+
+let nenCu='';
+const all=()=>{nen=timNen(S.nen);if(nenCu!==S.nen){nenCu=S.nen;veRail();$('ten').textContent=nen.ten;$('phu').textContent=daDuyet(nen)?'':'Hình chưa được duyệt';$('side').hidden=!nen.ben;$('cv').setAttribute('aria-label','Hình đang chỉnh: '+nen.ten)}
+ draw();bar();ghi(KEY,S);$('undo').disabled=!past.length;$('redo').disabled=!next.length;
+ for(const k of['P','T'])$('s'+k).setAttribute('aria-pressed',S.side===k);if(S.side)$('side').classList.remove('need');
+ $('rail').querySelector('[data-k=pen]')?.setAttribute('aria-pressed',pen)};
+
+/* ---------- Kéo thả ---------- */
+const pt=e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform($('cv').getScreenCTM().inverse());return[S.side==='T'?W-q.x:q.x,q.y]};
+$('cv').onpointerdown=e=>{if(mode||!e.isPrimary)return;const[x,y]=pt(e);try{$('cv').setPointerCapture(e.pointerId)}catch{}
+ if(pen){mark();const o={t:'pen',id:S.id++,p:[[x,y]]};S.items.push(o);mode={k:'pen',o};return}
+ const h=e.target.closest('[data-h]'),g=e.target.closest('[data-id]');
+ if(h){mode={k:h.dataset.h,o:get(),x,y,snap:JSON.stringify(S)};return}
+ if(!g){if(sel){sel=null;draw();bar()}return}
+ const id=+g.dataset.id,was=sel===id,o=S.items.find(i=>i.id===id),ho=e.target.closest('[data-hole]');
+ if(!was){sel=id;draw();bar()}
+ mode={k:'m',o,x,y,ox:structuredClone(o),snap:JSON.stringify(S),hole:was&&ho?+ho.dataset.hole:null}};
+$('cv').onpointermove=e=>{if(!mode||!e.isPrimary)return;const[x,y]=pt(e),{o,k}=mode;
+ if(k==='pen'){const l=o.p[o.p.length-1];if(Math.hypot(l[0]-x,l[1]-y)>5){o.p.push([x,y]);ve()}return}
+ if(!mode.on){if(Math.hypot(x-mode.x,y-mode.y)<8)return;mode.on=true;past.push(mode.snap);next=[]}
+ const dx=x-mode.x,dy=y-mode.y;
+ if(k==='m'){const q=mode.ox;if(o.p)o.p=q.p.map(z=>[z[0]+dx,z[1]+dy]);else{o.x=Math.min(W-10,Math.max(10,q.x+dx));o.y=Math.min(H-10,Math.max(10,q.y+dy));if('x2'in o){o.x2=q.x2+(o.x-q.x);o.y2=q.y2+(o.y-q.y)}}}
+ else if(k==='1'){o.x=x;o.y=y}else if(k==='2'){o.x2=x;o.y2=y}
+ else if(k==='r'){let a=Math.atan2(y-o.y,x-o.x)*180/Math.PI+90;if(Math.abs(a-Math.round(a/90)*90)<3)a=Math.round(a/90)*90;o.a=a}
+ else if(k==='s'){const b=size(o);o.k=r1(Math.min(2,Math.max(.5,Math.hypot(x-o.x,y-o.y)/Math.hypot(b[2],b[3])))*10)/10}
+ ve()};
+$('cv').onpointerup=$('cv').onpointercancel=e=>{if(!mode||!e.isPrimary)return;const m=mode;mode=null;
+ if(m.k==='pen'&&m.o.p.length<2){S.items.pop();past.pop()}
+ if(m.k==='m'&&!m.on&&m.hole!=null){mark();const f=m.o.f;m.o.f=f.includes(m.hole)?f.filter(i=>i!==m.hole):[...f,m.hole].sort((a,b)=>a-b)}
+ all()};
+const step=(a,b)=>{if(!a.length)return;b.push(JSON.stringify(S));S=JSON.parse(a.pop());sel=null;all()};
+$('undo').onclick=()=>step(past,next);$('redo').onclick=()=>step(next,past);
+$('zoom').onclick=()=>{zoom=!zoom;$('zoom').textContent=zoom?'Thu nhỏ':'Phóng to';$('zoom').setAttribute('aria-pressed',zoom);draw()};
+for(const k of['P','T'])$('s'+k).onclick=()=>{mark();S.side=k;all()};
+addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName)||document.querySelector('dialog[open]'))return;const c=e.ctrlKey||e.metaKey;
+ if(c&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?step(next,past):step(past,next)}
+ else if(sel&&(e.key==='Delete'||e.key==='Backspace')){e.preventDefault();mark();S.items=S.items.filter(i=>i.id!==sel);sel=null;all()}
+ else if(e.key==='Escape'){sel=null;pen=false;all()}
+ else if(sel&&e.key.startsWith('Arrow')){e.preventDefault();mark();const o=get(),d=e.shiftKey?20:4,x=(e.key==='ArrowRight'?d:e.key==='ArrowLeft'?-d:0)*(S.side==='T'?-1:1),y=e.key==='ArrowDown'?d:e.key==='ArrowUp'?-d:0;if(o.p)o.p=o.p.map(q=>[q[0]+x,q[1]+y]);else{o.x+=x;o.y+=y;if('x2'in o){o.x2+=x;o.y2+=y}}all()}});
+
+/* ---------- Kho hình ---------- */
+for(const b of document.querySelectorAll('[data-dong]'))b.onclick=()=>b.closest('dialog').close();
+const anh=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
+let chon=[];
+const theMau=(n,ten,items,xoa)=>{const i=chon.push([n.id,items])-1;
+ return `<div class="the"><button data-i="${i}"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${nho(n,items)}</svg>${esc(ten)}</button>${xoa==null?'':`<button class="bo" data-x="${xoa}" aria-label="Xóa mẫu ${esc(ten)}">Xóa</button>`}</div>`};
+const nho=(n,items)=>{const T={nen:n.id,side:null,items};return `<image width="${W}" height="${H}" href="${esc(anh(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="300" height="360">${lopNen(n,T)}${lopManh(n,T)}</svg>`))}"/>`};
+const veKho=()=>{chon=[];let h='';
+ if(rieng.length)h+='<h3>Mẫu của tôi</h3><div class="luoi">'+rieng.map((m,i)=>theMau(timNen(m.nen),m.ten,m.items,i)).join('')+'</div>';
+ for(const n of NEN)h+=`<h3>${esc(n.nhom)}: ${esc(n.ten)}</h3><div class="luoi">`+[...n.mau,...CHUNG.filter(m=>m.nen===n.id)].map(m=>theMau(n,m.ten,m.items)).join('')+'</div>';
+ $('khoND').innerHTML=h};
+$('mo').onclick=()=>{veKho();$('kho').showModal()};
+$('khoND').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.x!=null){if(b.dataset.chac){rieng.splice(+b.dataset.x,1);ghi(KMAU,rieng);veKho()}else{b.dataset.chac=1;b.textContent='Xóa hẳn?'}return}
+ mark();const[id,items]=chon[+b.dataset.i];S=tuMau(id,items);sel=null;pen=false;all();$('kho').close()};
+
+/* ---------- Mẫu riêng ---------- */
+const saym=t=>{$('saym').textContent=t};
+$('them').onclick=()=>{saym('');$('tenmau').value='';$('luumau').showModal()};
+$('luumau').querySelector('form').onsubmit=e=>{e.preventDefault();const t=$('tenmau').value.trim();if(!t)return;rieng.unshift(taoMau(S,t));
+ if(ghi(KMAU,rieng)){$('tenmau').value='';saym(`Đã lưu “${t}” vào Kho hình.`)}else{rieng.shift();saym('Trình duyệt không cho lưu. Hãy dùng Tải tệp mẫu.')}};
+const taive=(blob,ten)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=ten;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
+const khongDau=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+$('tepra').onclick=()=>{const t=$('tenmau').value.trim()||nen.ten;taive(new Blob([JSON.stringify(taoMau(S,t),null,1)],{type:'application/json'}),`mau-${khongDau(t)||'hinh'}.json`);saym('Đã tải tệp mẫu.')};
+$('tepvao').onclick=()=>$('tep').click();
+$('tep').onchange=async()=>{const f=$('tep').files[0];$('tep').value='';if(!f)return;const m=f.size<2e6?docMau(await f.text()):null;
+ if(!m){saym('Tệp này không phải mẫu của Kho hình.');return}mark();S=tuMau(m.nen,m.items);sel=null;pen=false;all();$('luumau').close()};
+
+/* ---------- Tải ảnh ---------- */
+let blob=null;const say=t=>{$('say').textContent=t};
+const tenTep=()=>khongDau(nen.ten)+(nen.ben?(S.side==='T'?'-trai':'-phai'):'');
+$('exp').onclick=()=>{if(thieuBen(nen,S)){$('side').classList.add('need');bar(`Chọn ${nen.ben.toLowerCase()} Phải hoặc Trái trước khi tải ảnh.`);$('sP').focus();return}
+ const loi=()=>bar('Chưa tạo được ảnh. Thử lại giúp mình.'),im=new Image();
+ im.onload=()=>{const c=document.createElement('canvas');c.width=W*2;c.height=H*2;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  c.toBlob(b=>{if(!b)return loi();blob=b;if($('png').src.startsWith('blob:'))URL.revokeObjectURL($('png').src);$('png').src=URL.createObjectURL(b);
+   $('kiem').textContent=(nen.ben?`Hình này là ${tenBen(nen,S.side).toLowerCase()}. `:'')+'Xem lại bên và dụng cụ trước khi dùng.';say('');$('dlg').showModal()},'image/png')};
+ im.onerror=loi;im.src=anh(tepSvg(nen,S))};
+$('save').onclick=()=>{taive(blob,tenTep()+'.png');say('Đã tải ảnh PNG.')};
+$('svgtai').onclick=()=>{taive(new Blob([tepSvg(nen,S)],{type:'image/svg+xml'}),tenTep()+'.svg');say('Đã tải ảnh SVG.')};
+$('copyimg').onclick=()=>{try{navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(()=>say('Đã chép ảnh.')).catch(()=>say('Chưa chép được. Dùng Tải PNG giúp mình.'))}catch{say('Chưa chép được. Dùng Tải PNG giúp mình.')}};
+
+const cu=doc(KEY);
+if(cu&&timNen(cu.nen)&&hopLe(cu))S=cu;else S=tuMau(NEN[0].id,NEN[0].mau[0].items);
+all();if(!cu)$('mo').click();
+if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});

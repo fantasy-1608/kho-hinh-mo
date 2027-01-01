@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Kho hình mổ, bản thử</title>
+<meta name="claude:search" content="Bản thử trình vẽ lược đồ phẫu thuật cho đầu dưới xương quay. Người dùng chọn tay phải hoặc trái, kéo thả nẹp, vít, kim Kirschner và đường gãy lên hình xương cổ tay, rồi xuất ảnh PNG cho tường trình phẫu thuật. Nền giấy trắng, cột công cụ màu hổ phách. Còn gọi là kho hình minh họa, lược đồ mổ.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1d1a);--desk:light-dark(#f1f3ef,#0c0e0c);--ctl:light-dark(#dfe3dc,#313731);--ink:light-dark(#16191a,#eceee8);--on:light-dark(#fff,#16191a);--sub:light-dark(#4b534e,#b5bcb3);--line:light-dark(#d6dbd3,#2e332e);--agar:light-dark(#d8a24a,#b9873a);--agar2:light-dark(#e9bf78,#d09d50);--red:light-dark(#a11f17,#ffb4a8);--redbg:light-dark(#fbe9e6,#3a1714);--focus:light-dark(#8a5608,#e6ba6c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Be Vietnam Pro',system-ui,sans-serif;overflow:hidden}
+button,select,input{font:inherit;color:inherit;min-height:44px;border:1px solid transparent;border-radius:6px;background:var(--ctl);padding:0 14px}
+button{cursor:pointer;font-weight:600;font-size:15px;white-space:nowrap}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.main{background:var(--ink);color:var(--on)}
+#app{height:100%;display:grid;grid-template:"head head" auto "rail stage" minmax(0,1fr) "rail bar" auto / 232px minmax(0,1fr)}
+header{grid-area:head;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}
+h1{font-size:19px;line-height:1.2;margin:0;flex:1 1 200px}
+h1 small{display:block;font-weight:400;font-size:13px;color:var(--sub);margin-top:2px}
+.side{display:flex;background:var(--ctl);border-radius:6px}
+.side button{background:none}
+.side button[aria-pressed=true]{background:var(--ink);color:var(--on)}
+.side.need{outline:2px solid var(--red);outline-offset:2px}
+nav{grid-area:rail;background:var(--agar);color:#16191a;padding:12px;overflow:auto;display:flex;flex-direction:column;gap:4px}
+nav b{font-size:14px;padding:6px 4px 2px}
+nav button{display:flex;align-items:center;gap:10px;background:none;text-align:left;padding:4px 8px;min-height:46px;color:#16191a}
+nav button:hover,nav button[aria-pressed=true]{background:var(--agar2)}
+nav button[aria-pressed=true]{border-color:#16191a}
+nav svg{width:34px;height:34px;flex:none;background:#fff;border-radius:50%;border:1px solid #16191a}
+#stage{grid-area:stage;background:var(--desk);position:relative;overflow:hidden}
+#zoom{position:absolute;right:12px;bottom:12px}
+#cv{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);touch-action:none;user-select:none;-webkit-user-select:none;display:block}
+#cv [data-id]{cursor:grab}
+#bar{grid-area:bar;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 16px;min-height:62px;border-top:1px solid var(--line)}
+#bar p{margin:0;font-size:14px;color:var(--sub);flex:1 1 220px}#bar div{display:flex;gap:8px}
+#bar input{background:var(--desk);border-bottom:2px solid var(--sub);border-radius:4px 4px 0 0;flex:1 1 150px;max-width:280px}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:16px;width:min(560px,calc(100vw - 24px));max-height:calc(100% - 24px);overflow:auto}
+dialog::backdrop{background:#000a}
+dialog h2{font-size:19px;margin:0 0 10px}
+dialog img{display:block;width:100%;max-height:52vh;object-fit:contain;background:#fff;border:1px solid var(--line)}
+dialog p{font-size:15px;margin:10px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+#out{background:var(--desk);padding:10px 12px;border-radius:6px}
+#say{min-height:1.4em;color:var(--sub)}
+@media(max-width:760px){
+#app{grid-template:"head" auto "stage" minmax(0,1fr) "bar" auto "rail" auto / minmax(0,1fr)}
+header{padding:8px 12px;gap:8px}h1{font-size:17px;flex:1 1 calc(100% - 112px)}#undo,#redo{order:1;width:44px;padding:0}
+.side,#preset,#exp{order:2}#preset{flex:1 1 80px;padding:0 8px}#exp{padding:0 12px}
+.side button{padding:0 12px}
+nav{flex-direction:row;padding:6px 8px;gap:2px}nav b{display:none}
+nav button{flex:none;flex-direction:column;gap:2px;font-size:13px;min-height:66px;padding:4px 6px}
+#cv{inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)}#zoom{right:8px;bottom:8px;padding:0 10px}
+#bar{display:block;padding:6px 12px;height:88px;min-height:0;overflow:hidden}#bar p{font-size:13px;min-height:19px;margin-bottom:6px}#bar div{overflow-x:auto;padding:2px}#bar button{flex:none;padding:0 12px}#bar input{flex:0 0 150px}
+}
+</style></head><body>
+<div id="app">
+<header>
+<h1>Đầu dưới xương quay<small>Bản thử, hình chưa được duyệt</small></h1>
+<div class="side" id="side" role="group" aria-label="Chọn bên"><button id="sP" aria-pressed="false">Phải</button><button id="sT" aria-pressed="false">Trái</button></div>
+<select id="preset" aria-label="Mẫu có sẵn"><option value="">Mẫu</option><option value="plate">Nẹp mặt lòng</option><option value="wire">Xuyên kim</option><option value="fx">Chỉ gãy xương</option><option value="none">Để trống</option></select>
+<button id="undo" aria-label="Hoàn tác" title="Hoàn tác">↶</button><button id="redo" aria-label="Làm lại" title="Làm lại">↷</button>
+<button id="exp" class="main">Xuất ảnh</button>
+</header>
+<nav id="rail" aria-label="Mảnh rời"><b>Chạm để thêm, rồi kéo</b></nav>
+<div id="stage"><svg id="cv" viewBox="0 0 900 1080" role="img" aria-label="Lược đồ đầu dưới xương quay"></svg><button id="zoom" aria-pressed="false">Phóng to</button></div>
+<div id="bar" aria-live="polite"></div>
+</div>
+<dialog id="dlg" aria-labelledby="dh">
+<h2 id="dh">Ảnh để đưa vào tường trình</h2>
+<img id="png" alt="Ảnh lược đồ đã xuất">
+<p id="out"></p>
+<div class="row"><button id="save" class="main">Lưu ảnh</button><button id="copyimg">Chép ảnh</button><button id="copytx">Chép mô tả</button><button id="close">Đóng</button></div>
+<p id="say" role="status">Không lưu được thì nhấn giữ vào ảnh để lưu.</p>
+</dialog>
+<script>
+{
+const W=900,H=1080,$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), r1=n=>Math.round(n*10)/10;
+
+/* ---------- Hình nền: tay phải, nhìn từ mặt lòng, ngón tay hướng lên.
+   Tay trái là hình lật của tay phải, nên mọi tọa độ luôn lưu theo tay phải. ---------- */
+const smooth=p=>{const n=p.length;let d=`M${p[0]}`;for(let i=0;i<n;i++){const a=p[(i+n-1)%n],b=p[i],c=p[(i+1)%n],e=p[(i+2)%n];
+  d+=`C${r1(b[0]+(c[0]-a[0])/6)},${r1(b[1]+(c[1]-a[1])/6)} ${r1(c[0]-(e[0]-b[0])/6)},${r1(c[1]-(e[1]-b[1])/6)} ${c}`}return d+'Z'};
+const RADIUS='M506,1100 C504,960 500,880 486,790 C476,726 458,690 453,650 C450,626 462,612 460,592 C458,580 452,572 456,562 C492,566 532,556 562,536 C574,530 582,524 592,512 C622,500 650,482 676,458 C688,450 700,458 704,474 C714,510 716,546 708,584 C698,636 668,690 650,760 C632,840 626,950 626,1100 Z';
+const ULNA='M314,1100 C316,960 320,860 318,760 C317,716 300,690 294,654 C288,626 288,600 290,582 C286,566 282,546 288,532 C296,522 308,530 312,546 C316,560 324,566 338,564 C366,558 400,560 420,572 C434,584 436,612 428,638 C420,668 410,700 408,760 C406,860 410,960 412,1100 Z';
+const META=[[[226,60],[268,60],[300,222],[312,246],[290,268],[250,268],[228,252],[230,200]],[[330,40],[372,40],[384,206],[396,236],[376,258],[336,256],[318,236],[330,190]],[[428,30],[476,30],[490,192],[500,226],[482,246],[428,246],[406,226],[420,180]],[[540,36],[588,40],[596,186],[606,222],[570,236],[530,240],[508,220],[534,170]],[[742,60],[792,86],[738,206],[738,238],[712,262],[668,262],[642,242],[672,190]]];
+const CARP={
+ cap:[[448,260],[490,254],[528,262],[536,300],[524,346],[530,388],[506,424],[472,430],[446,410],[446,360],[440,304]],
+ ham:[[262,280],[310,268],[372,268],[432,270],[436,320],[436,380],[428,414],[400,398],[350,352],[290,318]],
+ zoid:[[538,250],[578,246],[606,256],[606,300],[588,326],[556,324],[540,296]],
+ zium:[[616,274],[664,270],[706,280],[704,324],[676,350],[632,346],[612,316]],
+ tri:[[314,362],[352,372],[398,410],[412,444],[390,478],[346,470],[314,428]],
+ lun:[[424,452],[452,440],[490,440],[520,446],[532,484],[520,528],[484,546],[446,538],[426,500]],
+ sca:[[540,440],[556,396],[586,352],[628,344],[656,366],[648,412],[640,458],[612,486],[578,500],[548,488]],
+ pis:[[316,424],[342,414],[366,428],[370,458],[348,476],[320,466],[308,444]]};
+const bone=(d,f='url(#gb)')=>`<path d="${d}" fill="${f}" stroke="#22282a" stroke-width="5" stroke-linejoin="round"/>`;
+const soft=d=>`<path d="${d}" fill="none" stroke="#8b918c" stroke-width="3" stroke-linecap="round"/>`;
+const BASE=(()=>{let s=META.map(p=>bone(smooth(p),'#fff')).join('');
+ for(const k of['ham','zoid','zium','cap','tri','lun','sca','pis'])s+=bone(smooth(CARP[k]),'#fff');
+ s+=soft('M352,300 C366,318 372,338 362,352 C352,356 344,344 346,330')+soft('M468,404 C482,410 498,406 506,396')+soft('M452,520 C470,528 494,526 508,514')+soft('M590,470 C606,458 618,440 620,420')+soft('M628,366 C636,372 638,384 634,394');
+ s+='<rect x="0" y="0" width="900" height="100" fill="#fff"/><rect x="0" y="99" width="900" height="62" fill="url(#fade)"/>';
+ s+=bone(ULNA)+bone(RADIUS);
+ s+=soft('M474,606 C520,614 600,590 690,530')+soft('M600,524 C603,536 602,548 598,558')+soft('M524,1075 C522,960 518,880 506,810')+soft('M610,1075 C610,960 614,880 626,810')+soft('M334,1075 C336,960 338,880 336,800')+soft('M306,600 C330,612 390,610 420,604');
+ return s})();
+const DEFS='<defs><linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset=".62" stop-color="#fbfaf5"/><stop offset="1" stop-color="#e4e3d9"/></linearGradient><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>';
+
+/* ---------- Mảnh rời ---------- */
+const STEEL='#dde3e6',EDGE='#22282a';
+const holes=it=>it.t==='volar'?[[-66,-118],[-22,-130],[24,-141],[68,-150],[-46,-76],[0,-88],[46,-99],...Array.from({length:it.n},(_,i)=>[0,16+i*58])]:Array.from({length:it.n},(_,i)=>[0,(i-(it.n-1)/2)*58]);
+const outline=it=>{if(it.t==='volar'){const e=16+(it.n-1)*58+20;return `M-94,-116C-98,-140 -92,-148 -76,-151L70,-184C92,-188 98,-176 97,-158L92,-116C86,-72 52,-52 40,-22L38,${e}C38,${e+34} -38,${e+34} -38,${e}L-40,-22C-48,-48 -88,-72 -94,-116Z`}
+ const h=it.n*29+6;return `M-34,${-h}C-34,${-h-24} 34,${-h-24} 34,${-h}L34,${h}C34,${h+24} -34,${h+24} -34,${h}Z`};
+const head=(x,y)=>`<circle cx="${x}" cy="${y}" r="15" fill="#4a5458" stroke="${EDGE}" stroke-width="3"/><path d="M${x-7},${y}h14M${x-3.5},${y-6}l7,12M${x+3.5},${y-6}l-7,12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+const plate=it=>`<path d="${outline(it)}" fill="${STEEL}" stroke="${EDGE}" stroke-width="5" stroke-linejoin="round"/>`+holes(it).map(([x,y],i)=>`<g data-hole="${i}">${it.f.includes(i)?head(x,y):`<circle cx="${x}" cy="${y}" r="13" fill="#fff" stroke="${EDGE}" stroke-width="3.5"/>`}<circle cx="${x}" cy="${y}" r="24" fill="transparent"/></g>`).join('');
+const rnd=(s,i)=>{const v=Math.sin(s*91.7+i*47.3)*9973;return v-Math.floor(v)};
+const jag=it=>{const L=Math.hypot(it.x2-it.x,it.y2-it.y)||1,n=Math.max(3,Math.round(L/26)),ux=(it.x2-it.x)/L,uy=(it.y2-it.y)/L;let d='';for(let i=0;i<=n;i++){const k=i/n*L,o=i&&i<n?(i%2?1:-1)*(4+rnd(it.s||1,i)*9):0;d+=(i?'L':'M')+r1(it.x+ux*k-uy*o)+','+r1(it.y+uy*k+ux*o)}return d};
+const ang=it=>Math.atan2(it.y2-it.y,it.x2-it.x)*180/Math.PI,len=it=>Math.hypot(it.x2-it.x,it.y2-it.y);
+const LINE={
+ fx:it=>{const d=jag(it);return `<path d="${d}" fill="none" stroke="#fff" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#b3261e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`},
+ wire:it=>{const L=len(it);return `<g transform="translate(${r1(it.x)},${r1(it.y)}) rotate(${r1(ang(it))})"><path d="M-2,-5H${r1(L-16)}L${r1(L)},0L${r1(L-16)},5H-2Z" fill="${STEEL}" stroke="${EDGE}" stroke-width="3.5" stroke-linejoin="round"/></g>`},
+ screw:it=>{const L=Math.max(40,len(it));let t='';for(let x=22;x<L-12;x+=13)t+=`M${x},-11L${x+7},11`;return `<g transform="translate(${r1(it.x)},${r1(it.y)}) rotate(${r1(ang(it))})"><path d="M0,-7H${r1(L-14)}L${r1(L)},0L${r1(L-14)},7H0Z" fill="${STEEL}" stroke="${EDGE}" stroke-width="3.5" stroke-linejoin="round"/><path d="${t}" stroke="${EDGE}" stroke-width="3.5" stroke-linecap="round"/><path d="M-12,-17Q-16,0 -12,17L4,9V-9Z" fill="#4a5458" stroke="${EDGE}" stroke-width="3.5" stroke-linejoin="round"/></g>`},
+ cut:it=>`<path d="M${r1(it.x)},${r1(it.y)}L${r1(it.x2)},${r1(it.y2)}" stroke="#fff" stroke-width="13"/><path d="M${r1(it.x)},${r1(it.y)}L${r1(it.x2)},${r1(it.y2)}" stroke="#1d4f91" stroke-width="7" stroke-dasharray="24 13"/>`,
+ drain:it=>{const q=`M${r1(it.x)},${r1(it.y)}Q${r1((it.x+it.x2)/2+(it.y2-it.y)*.18)},${r1((it.y+it.y2)/2-(it.x2-it.x)*.18)} ${r1(it.x2)},${r1(it.y2)}`;return `<path d="${q}" fill="none" stroke="${EDGE}" stroke-width="19" stroke-linecap="round"/><path d="${q}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="${q}" fill="none" stroke="${EDGE}" stroke-width="5" stroke-dasharray="2 20"/>`},
+ arrow:it=>{const L=len(it);return `<g transform="translate(${r1(it.x)},${r1(it.y)}) rotate(${r1(ang(it))})"><path d="M0,0H${r1(L-20)}" stroke="#fff" stroke-width="15"/><path d="M0,0H${r1(L-20)}" stroke="${EDGE}" stroke-width="6"/><path d="M${r1(L)},0l-32,-16v32Z" fill="${EDGE}"/></g>`}};
+const BOX={volar:plate,straight:plate,
+ frag:()=>`<path d="M-44,26L-20,-34L36,-22L46,20L4,38Z" fill="#f4f2e8" stroke="#b3261e" stroke-width="6" stroke-linejoin="round"/>`,
+ head:()=>head(0,0)};
+const size=it=>it.t==='volar'?[-98,-188,98,66+(it.n-1)*58]:it.t==='straight'?[-38,-it.n*29-28,38,it.n*29+28]:it.t==='frag'?[-50,-40,52,44]:[-22,-22,22,22];
+const isL=it=>it.t in LINE,isB=it=>it.t in BOX;
+const NAME={volar:'Nẹp mặt lòng',straight:'Nẹp thẳng',head:'Vít nhìn đầu',screw:'Vít nhìn ngang',wire:'Kim Kirschner',fx:'Đường gãy',frag:'Mảnh xương rời',cut:'Đường rạch da',drain:'Dẫn lưu',arrow:'Mũi tên',text:'Chữ',pen:'Vẽ tay'};
+const NEW={volar:{x:565,y:742,a:0,k:1,n:3,f:[0,1,2,3,7,8,9]},straight:{x:363,y:850,a:0,k:1,n:5,f:[0,1,3,4]},head:{x:640,y:620,a:0,k:1},frag:{x:600,y:640,a:0,k:1},
+ screw:{x:690,y:520,x2:540,y2:640},wire:{x:700,y:466,x2:516,y2:820},fx:{x:461,y:672,x2:684,y2:650},cut:{x:640,y:560,x2:600,y2:980},drain:{x:520,y:760,x2:780,y2:900},arrow:{x:800,y:420,x2:720,y2:500},text:{x:760,y:640,w:'Ghi chú'}};
+const PRE={none:[],
+ fx:[{t:'fx',x:461,y:672,x2:684,y2:650,s:3},{t:'fx',x:564,y:538,x2:574,y2:660,s:5}],
+ plate:[{t:'fx',x:461,y:672,x2:684,y2:650,s:3},{t:'fx',x:564,y:538,x2:574,y2:660,s:5},{t:'volar',x:565,y:752,a:0,k:1,n:3,f:[0,1,2,3,4,6,7,8,9]}],
+ wire:[{t:'fx',x:461,y:672,x2:684,y2:650,s:3},{t:'wire',x:702,y:452,x2:510,y2:830},{t:'wire',x:722,y:500,x2:506,y2:770},{t:'wire',x:452,y:552,x2:640,y2:830}]};
+
+let S={side:null,items:[],id:1},sel=null,pen=false,past=[],next=[],mode=null;
+const load=k=>{S.items=PRE[k].map(o=>({...structuredClone(o),id:S.id++}))};
+const KEY='kho-hinh-dau-duoi-xuong-quay-1';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const mark=()=>{past.push(JSON.stringify(S));if(past.length>80)past.shift();next=[]};
+const body=it=>{const m=S.side==='T';
+ if(isL(it))return LINE[it.t](it);
+ if(isB(it))return `<g transform="translate(${r1(it.x)},${r1(it.y)}) rotate(${r1(it.a)}) scale(${it.k})">${BOX[it.t](it)}</g>`;
+ if(it.t==='pen')return `<path d="M${it.p.map(q=>q.map(r1)).join('L')}" fill="none" stroke="${EDGE}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+ return `<g transform="translate(${r1(it.x)},${r1(it.y)})${m?' scale(-1,1)':''}"><text text-anchor="middle" font-size="34" font-weight="700" font-family="system-ui,-apple-system,Arial,sans-serif" fill="${EDGE}" stroke="#fff" stroke-width="9" paint-order="stroke" stroke-linejoin="round">${esc(it.w||' ')}</text></g>`};
+const hit=it=>isL(it)?`<path d="M${it.x},${it.y}L${it.x2},${it.y2}" stroke="transparent" stroke-width="58" stroke-linecap="round"/>`:it.t==='pen'?`<path d="M${it.p.join('L')}" fill="none" stroke="transparent" stroke-width="50"/>`:it.t==='text'?`<rect x="${it.x-Math.max(60,it.w.length*10)}" y="${it.y-44}" width="${Math.max(120,it.w.length*20)}" height="66" fill="transparent"/>`:it.t==='head'?`<circle cx="${it.x}" cy="${it.y}" r="34" fill="transparent"/>`:'';
+const knob=(x,y,h,l)=>`<g data-h="${h}" style="cursor:pointer"><circle cx="${r1(x)}" cy="${r1(y)}" r="46" fill="transparent"/><circle cx="${r1(x)}" cy="${r1(y)}" r="17" fill="#d8a24a" stroke="#16191a" stroke-width="4"/>${l}</g>`;
+const loc=(it,x,y)=>{const a=it.a*Math.PI/180;return[it.x+it.k*(x*Math.cos(a)-y*Math.sin(a)),it.y+it.k*(x*Math.sin(a)+y*Math.cos(a))]};
+const handles=it=>{if(isL(it))return knob(it.x,it.y,'1','')+knob(it.x2,it.y2,'2','');
+ if(!isB(it)||it.t==='head')return '';
+ const b=size(it),c=[[b[0],b[1]],[b[2],b[1]],[b[2],b[3]],[b[0],b[3]]].map(p=>loc(it,...p).map(r1)),top=loc(it,(b[0]+b[2])/2,b[1]-44/it.k),ce=loc(it,b[2],b[3]);
+ return `<path d="M${c.join('L')}Z" fill="none" stroke="#8a5608" stroke-width="3" stroke-dasharray="10 8" pointer-events="none"/>`+knob(...top,'r','')+knob(...ce,'s','')};
+const caption=()=>{const t=S.side,m=t==='T',q=m?W-566:566,u=m?W-363:363;
+ const tx=(x,y,s,w,f,an='middle')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" text-anchor="${an}" font-family="system-ui,-apple-system,Arial,sans-serif" fill="${f}" stroke="#fff" stroke-width="8" paint-order="stroke">`;
+ return tx(24,48,38,700,t?EDGE:'#b3261e','start')+(t?(m?'TAY TRÁI':'TAY PHẢI'):'CHƯA CHỌN BÊN')+'</text>'+tx(24,84,26,400,EDGE,'start')+'Nhìn từ mặt lòng</text>'+tx(q,1040,26,600,EDGE)+'Quay</text>'+tx(u,1040,26,600,EDGE)+'Trụ</text>'};
+const svg=(edit)=>{const m=S.side==='T';return `<rect width="${W}" height="${H}" fill="#fff"/>${DEFS}<g${m?` transform="translate(${W},0) scale(-1,1)"`:''}>${BASE}${S.items.map(it=>edit?`<g data-id="${it.id}">${hit(it)}${body(it)}</g>`:body(it)).join('')}${edit&&sel?handles(get()):''}</g>${caption()}${edit?'':`<text x="24" y="1056" font-size="20" font-family="system-ui,Arial,sans-serif" fill="#4b534e">Bản thử, chưa duyệt</text>`}`};
+const get=()=>S.items.find(i=>i.id===sel);
+const describe=()=>{const c={};let out=[];
+ for(const it of S.items){if(it.t==='volar')out.push(`nẹp mặt lòng ${it.n} lỗ thân, ${it.f.length} vít`);else if(it.t==='straight')out.push(`nẹp thẳng ${it.n} lỗ, ${it.f.length} vít`);else c[it.t]=(c[it.t]||0)+1}
+ const w={head:'vít rời nhìn đầu',screw:'vít rời nhìn ngang',wire:'kim Kirschner',fx:'đường gãy',frag:'mảnh xương rời',cut:'đường rạch da',drain:'ống dẫn lưu'};
+ for(const k in w)if(c[k])out.push(c[k]+' '+w[k]);
+ return `Tay ${S.side==='T'?'trái':'phải'}, nhìn từ mặt lòng. Trên hình có: ${out.length?out.join('; '):'chưa có mảnh nào'}.`};
+
+/* ---------- Giao diện ---------- */
+let zoom=false;
+const draw=()=>{if(sel&&!get())sel=null;$('cv').setAttribute('viewBox',zoom?`${S.side==='T'?W-780:270} 430 510 612`:`0 0 ${W} ${H}`);$('cv').innerHTML=svg(true)};
+const bar=()=>{const it=get(),B=$('bar'),b=document.createElement('div');B.textContent='';
+ const add=(t,f,c)=>{const e=document.createElement('button');e.textContent=t;e.onclick=()=>{mark();f();all()};if(c)e.disabled=true;b.append(e);return e};
+ const p=document.createElement('p');B.append(p,b);
+ if(!it){p.textContent=pen?'Vẽ thẳng lên hình. Chạm lại Vẽ tay để dừng.':'Chạm một mảnh trên hình để sửa. Không ghi tên hay mã bệnh nhân.';return}
+ if(it.t==='text'){const i=document.createElement('input');i.id='tx';i.value=it.w;i.maxLength=40;i.setAttribute('aria-label','Nội dung chữ');i.onfocus=()=>{mark();i.select()};i.oninput=()=>{it.w=i.value;draw();save()};b.append(i)}
+ if('n'in it){const lo=it.t==='volar'?2:3,hi=it.t==='volar'?5:9,cut=()=>{const q=holes(it).length;it.f=it.f.filter(x=>x<q)};
+  add('Bớt lỗ',()=>{it.n--;cut()},it.n<=lo);add('Thêm lỗ',()=>{it.n++},it.n>=hi)}
+ add('Nhân đôi',()=>{const o=structuredClone(it);o.id=S.id++;if(o.p)o.p=o.p.map(q=>[q[0]+30,q[1]+30]);else{o.x+=30;o.y+=30;if('x2'in o){o.x2+=30;o.y2+=30}}if(o.s)o.s=o.id;S.items.push(o);sel=o.id});
+ add('Ra sau',()=>{S.items=[it,...S.items.filter(x=>x!==it)]});
+ add('Xóa',()=>{S.items=S.items.filter(x=>x!==it);sel=null});
+ p.textContent='n'in it?'Chạm lỗ nẹp để đặt hoặc bỏ vít.':isL(it)?'Kéo hai nút vàng để đổi hướng và độ dài.':it.t==='frag'?'Nút trên để xoay, nút dưới để đổi cỡ.':'Kéo để dời chỗ.'};
+const all=()=>{draw();bar();save();$('undo').disabled=!past.length;$('redo').disabled=!next.length;
+ for(const k of['P','T'])$('s'+k).setAttribute('aria-pressed',S.side===k);if(S.side)$('side').classList.remove('need');
+ const q=$('b-pen');if(q)q.setAttribute('aria-pressed',pen)};
+const ICON={volar:['-120 -210 240 440',it=>plate({...NEW.volar,t:'volar'})],straight:['-130 -190 260 380',it=>plate({...NEW.straight,t:'straight'})],head:['-34 -34 68 68',()=>head(0,0)],frag:['-70 -60 140 130',BOX.frag],
+ screw:['-20 -80 190 190',()=>LINE.screw({x:16,y:-40,x2:140,y2:70})],wire:['0 0 200 200',()=>LINE.wire({x:30,y:30,x2:175,y2:175})],fx:['0 0 160 160',()=>LINE.fx({x:15,y:95,x2:145,y2:65,s:3})],cut:['0 0 160 160',()=>LINE.cut({x:40,y:25,x2:120,y2:140})],drain:['0 0 200 200',()=>LINE.drain({x:35,y:60,x2:165,y2:140})],arrow:['0 0 160 160',()=>LINE.arrow({x:25,y:125,x2:135,y2:35})],
+ text:['0 0 100 100',()=>'<text x="50" y="70" font-size="56" font-weight="700" text-anchor="middle" fill="#16191a">A</text>'],pen:['0 0 100 100',()=>'<path d="M18,66C34,20 46,84 58,48S78,34 84,54" fill="none" stroke="#16191a" stroke-width="7" stroke-linecap="round"/>']};
+$('rail').insertAdjacentHTML('beforeend',['fx','frag','volar','straight','screw','head','wire','cut','drain','arrow','text','pen'].map(k=>`<button id="b-${k}"><svg viewBox="${ICON[k][0]}" aria-hidden="true">${ICON[k][1]()}</svg>${NAME[k]}</button>`).join(''));
+for(const k in NAME)$('b-'+k).onclick=()=>{if(k==='pen'){pen=!pen;sel=null;all();return}
+ pen=false;mark();const same=S.items.filter(i=>i.t===k).length,o={t:k,id:S.id++,...structuredClone(NEW[k])},d=same%6*26;o.x+=d;o.y+=d;if('x2'in o){o.x2+=d;o.y2+=d}if(k==='fx')o.s=o.id;S.items.push(o);sel=o.id;all()};
+const pt=e=>{const m=$('cv').getScreenCTM().inverse(),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);return[S.side==='T'?W-q.x:q.x,q.y]};
+$('cv').onpointerdown=e=>{const[x,y]=pt(e);try{$('cv').setPointerCapture(e.pointerId)}catch(_){}
+ if(pen){mark();const o={t:'pen',id:S.id++,p:[[x,y]]};S.items.push(o);mode={k:'pen',o};return}
+ const h=e.target.closest('[data-h]'),g=e.target.closest('[data-id]');
+ if(h){mode={k:h.dataset.h,o:get(),x,y,snap:JSON.stringify(S)};return}
+ if(!g){if(sel){sel=null;draw();bar()}return}
+ const id=+g.dataset.id,was=sel===id,o=S.items.find(i=>i.id===id),ho=e.target.closest('[data-hole]');
+ if(!was){sel=id;draw();bar()}
+ mode={k:'m',o,x,y,ox:structuredClone(o),snap:JSON.stringify(S),hole:was&&ho?+ho.dataset.hole:null}};
+$('cv').onpointermove=e=>{if(!mode)return;const[x,y]=pt(e),{o,k}=mode;
+ if(k==='pen'){const l=o.p[o.p.length-1];if(Math.hypot(l[0]-x,l[1]-y)>5){o.p.push([x,y]);draw()}return}
+ if(!mode.on){if(Math.hypot(x-mode.x,y-mode.y)<8)return;mode.on=true;past.push(mode.snap);next=[]}
+ const dx=x-mode.x,dy=y-mode.y;
+ if(k==='m'){const q=mode.ox;if(o.p)o.p=q.p.map(z=>[z[0]+dx,z[1]+dy]);else{o.x=Math.min(W-10,Math.max(10,q.x+dx));o.y=Math.min(H-10,Math.max(10,q.y+dy));if('x2'in o){o.x2=q.x2+(o.x-q.x);o.y2=q.y2+(o.y-q.y)}}}
+ else if(k==='1'){o.x=x;o.y=y}else if(k==='2'){o.x2=x;o.y2=y}
+ else if(k==='r'){let a=Math.atan2(y-o.y,x-o.x)*180/Math.PI+90;if(Math.abs(a-Math.round(a/90)*90)<3)a=Math.round(a/90)*90;o.a=a}
+ else if(k==='s'){const b=size(o);o.k=r1(Math.min(2,Math.max(.5,Math.hypot(x-o.x,y-o.y)/Math.hypot(b[2],b[3])))*10)/10}
+ draw()};
+$('cv').onpointerup=$('cv').onpointercancel=()=>{if(!mode)return;const m=mode;mode=null;
+ if(m.k==='pen'&&m.o.p.length<2){S.items.pop();past.pop()}
+ if(m.k==='m'&&!m.on&&m.hole!=null){mark();const f=m.o.f;m.o.f=f.includes(m.hole)?f.filter(i=>i!==m.hole):[...f,m.hole].sort((a,b)=>a-b)}
+ all()};
+const step=(a,b)=>{if(!a.length)return;b.push(JSON.stringify(S));S=JSON.parse(a.pop());sel=null;all()};
+$('undo').onclick=()=>step(past,next);$('redo').onclick=()=>step(next,past);
+$('zoom').onclick=()=>{zoom=!zoom;$('zoom').textContent=zoom?'Thu nhỏ':'Phóng to';$('zoom').setAttribute('aria-pressed',zoom);draw()};
+for(const k of['P','T'])$('s'+k).onclick=()=>{mark();S.side=k;all()};
+$('preset').onchange=e=>{const v=e.target.value;if(v){mark();load(v);sel=null;pen=false;all()}e.target.value=''};
+addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName)||$('dlg').open)return;const c=e.ctrlKey||e.metaKey;
+ if(c&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?step(next,past):step(past,next)}
+ else if(sel&&(e.key==='Delete'||e.key==='Backspace')){e.preventDefault();mark();S.items=S.items.filter(i=>i.id!==sel);sel=null;all()}
+ else if(e.key==='Escape'){sel=null;pen=false;all()}
+ else if(sel&&e.key.startsWith('Arrow')){e.preventDefault();mark();const o=get(),d=e.shiftKey?20:4,x=(e.key==='ArrowRight'?d:e.key==='ArrowLeft'?-d:0)*(S.side==='T'?-1:1),y=e.key==='ArrowDown'?d:e.key==='ArrowUp'?-d:0;if(o.p)o.p=o.p.map(q=>[q[0]+x,q[1]+y]);else{o.x+=x;o.y+=y;if('x2'in o){o.x2+=x;o.y2+=y}}all()}});
+
+/* ---------- Xuất ảnh ---------- */
+const file=()=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W*2}" height="${H*2}">${svg(false)}</svg>`;
+let blob=null,dl=null;
+const say=t=>{$('say').textContent=t};
+self.claude?.use?.('downloads').then(d=>{dl=d}).catch(()=>{});
+$('exp').onclick=()=>{if(!S.side){$('side').classList.add('need');$('bar').innerHTML='<p style="color:var(--red);font-weight:600">Chọn tay Phải hoặc Trái trước khi xuất ảnh.</p>';$('sP').focus();return}
+ const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=W*2;c.height=H*2;c.getContext('2d').drawImage(im,0,0,c.width,c.height);$('png').src=c.toDataURL('image/png');c.toBlob(b=>{blob=b},'image/png');$('out').textContent=describe();say('Xem lại bên và dụng cụ trước khi dùng. Không lưu được thì nhấn giữ vào ảnh.');$('dlg').showModal()};
+ im.onerror=()=>{$('bar').innerHTML='<p style="color:var(--red)">Chưa tạo được ảnh. Thử lại giúp mình.</p>'};
+ im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(file())};
+$('close').onclick=()=>$('dlg').close();
+$('save').onclick=()=>{if(!dl||!blob){say('Ở đây chưa lưu thẳng được. Nhấn giữ vào ảnh để lưu.');return}
+ dl.save({filename:`dau-duoi-xuong-quay-${S.side==='T'?'trai':'phai'}.png`,data:blob}).then(()=>say('Đã gửi ảnh tới phần lưu của máy.')).catch(e=>say(e.code==='declined'?'Chưa lưu ảnh.':'Chưa lưu được. Nhấn giữ vào ảnh để lưu.'))};
+$('copyimg').onclick=()=>{try{navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(()=>say('Đã chép ảnh.')).catch(()=>say('Chưa chép được ảnh. Dùng Lưu ảnh giúp mình.'))}catch(e){say('Chưa chép được ảnh. Dùng Lưu ảnh giúp mình.')}};
+$('copytx').onclick=()=>{navigator.clipboard.writeText($('out').textContent).then(()=>say('Đã chép mô tả.')).catch(()=>say('Chưa chép được mô tả.'))};
+
+const ok=s=>s&&Array.isArray(s.items)&&s.items.every(i=>i.t in NAME);
+const start=d=>{let s=d?.S;if(!ok(s))try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(ok(s))S=s;else load('plate');all()};
+const hot=self.claude?.hot;hot?.snapshot?.(()=>({S}));
+hot?.ready?hot.ready(start):start(hot?.data);
+self.khoHinh={file,describe};
+}
+</script></body></html>
