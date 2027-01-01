@@ -31,7 +31,7 @@ $('xem').onclick=e=>{const v=e.target.closest('[data-v]')?.dataset.v;if(v==null)
 
 const nutXoaHet=b=>{const e=document.createElement('button');e.textContent='Xóa hết';e.onclick=()=>{mark();S.items=[];all()};b.append(e)};
 // Tấm hai mặt: giữ một mặt, hoặc gọi lại mặt đã bỏ.
-const nutMat=b=>{const g=timNen(S.nen),o=cacO(S),co=i=>o.findIndex(q=>q[0]===g.id&&q[1]===i),ten=i=>g.mat[i].ten.replace(/ \(.*/,'').toLowerCase();if(g.mat.length!==2)return;
+const nutMat=b=>{const g=timNen(S.nen),o=cacO(S),co=i=>o.findIndex(q=>q[0]===g.id&&q[1]===i),ten=i=>g.mat[i].ten.replace(/ \(.*/,'').toLowerCase().replace(/^nhìn/,'góc nhìn');if(g.mat.length!==2)return;
  const them=(t,f)=>{const e=document.createElement('button');e.textContent=t;e.onclick=f;b.append(e)},du=co(0)>=0&&co(1)>=0;
  for(const i of[0,1])if(du)them('Chỉ '+ten(i),()=>{const n=S.items.length;mark();S=boO(S,co(1-i));all();const mat=n-S.items.length;$('bar').querySelector('p').textContent=`Đã bỏ ${ten(1-i)}${mat?` và ${mat} mảnh trên đó. Bấm ↶ để lấy lại`:''}.`});
   else if(co(i)<0&&o.length<TOIDA)them('Thêm '+ten(i),()=>{mark();S=themO(S,[g.id,i]);all()})};

@@ -42,13 +42,13 @@ test('mẫu dùng chung trong mau/ đều đọc được',()=>{for(const f of r
 test('đường cong: nút giữa nằm đúng độ vồng, c=0 thì thẳng',async()=>{const{cong}=await import('../src/manh.js'),q=cong({x:0,y:0,x2:100,y2:0,c:20},.5);
  assert.deepEqual([Math.round(q.x),Math.round(q.y)],[50,20]);assert.equal(cong({x:0,y:0,x2:100,y2:0},.5).y,0)});
 test('hình bên ngoài: một tấm có đủ hai mặt, tên và mã không trùng',()=>{assert.equal(new Set(NEN.map(n=>n.id)).size,NEN.length);
- for(const v of['canh-tay','cang-tay','ban-tay','dui','cang-chan','ban-chan','thanh-bung'])assert.equal(timNen(v).mat.length,2,v);
- for(const v of['canh-tay','cang-tay','ban-tay','dui','cang-chan','ban-chan'])for(const k of['rach','cut','drain','khau'])assert.ok(timNen(v).manh.includes(k),v+k)});
+ for(const v of['canh-tay','khuyu','cang-tay','ban-tay','dui','goi','cang-chan','ban-chan','thanh-bung'])assert.equal(timNen(v).mat.length,2,v);
+ for(const v of['canh-tay','khuyu','cang-tay','ban-tay','dui','goi','cang-chan','ban-chan'])for(const k of['rach','cut','drain','khau'])assert.ok(timNen(v).manh.includes(k),v+k)});
 test('khung ngoài hỏng thì từ chối',()=>assert.equal(hopLe({side:null,id:1,items:[{t:'khung',x:1,y:1,x2:9,y2:9,d:9,ch:1e9}]}),false));
 test('mọi loại mảnh đều có chỗ trong cột công cụ',()=>{const co=NHOM.flatMap(g=>g[1]);assert.deepEqual([...co].sort(),Object.keys(NAME).sort())});
-test('hai kho: Tổng quát và CTCH, mỗi hình nằm đúng một kho',()=>{assert.deepEqual(KHO.map(k=>k.ten),['Tổng quát','CTCH']);assert.equal(NEN.length,21);assert.equal(new Set(NEN).size,21);
+test('hai kho: Tổng quát và CTCH, mỗi hình nằm đúng một kho',()=>{assert.deepEqual(KHO.map(k=>k.ten),['Tổng quát','CTCH']);assert.equal(NEN.length,25);assert.equal(new Set(NEN).size,25);
  assert.equal(khoCua('ben').ten,'Tổng quát');assert.equal(khoCua('xuong-got').ten,'CTCH');assert.equal(khoCua('dui').ten,'CTCH')});
-test('tấm chi có đủ vết thương nặng và cách xử trí mới; bề rộng hỏng thì từ chối',()=>{for(const v of['canh-tay','cang-tay','ban-tay','dui','cang-chan','ban-chan'])for(const k of['cua','dapnat','dutlia','momcut','logan','hoaitu','bong','danbinh','penrose','vac','nepbot','ghim'])assert.ok(timNen(v).manh.includes(k),v+k);
+test('tấm chi có đủ vết thương nặng và cách xử trí mới; bề rộng hỏng thì từ chối',()=>{for(const v of['canh-tay','khuyu','cang-tay','ban-tay','dui','goi','cang-chan','ban-chan'])for(const k of['cua','dapnat','dutlia','momcut','logan','hoaitu','bong','danbinh','penrose','vac','nepbot','ghim'])assert.ok(timNen(v).manh.includes(k),v+k);
  assert.equal(hopLe({side:null,id:1,items:[{t:'dutlia',x:1,y:1,x2:9,y2:9}]}),false)});
 test('tấm bụng mở sẵn nhóm có trocar; mọi hình mở sẵn một nhóm có thật',()=>{const co=t=>NHOM.find(g=>g[0]===t)?.[1];assert.ok(co(timNen('thanh-bung').dau).includes('trocar'));for(const n of NEN)assert.ok(co(n.dau)?.some(k=>n.manh.includes(k)),n.id);
  for(const mm of[5,10,12])assert.match(BOX.trocar({mm}),new RegExp('>'+mm+'</text>'))});
@@ -70,3 +70,7 @@ test('mảnh nhỏ: nút xoay, đổi cỡ đứng ngoài vùng kéo và vùng k
  assert.ok(v.lastIndexOf('r="46"')<v.lastIndexOf('data-id="1"')&&v.lastIndexOf('data-id="1"')<v.lastIndexOf('<g data-h='))});
 test('chỉ giữ một mặt: bụng chỉ còn mặt trước thì tiêu đề là Bụng, mảnh mặt trước còn nguyên',()=>{const S=boO({nen:'thanh-bung',side:null,id:3,items:[{t:'thung',id:1,x:400,y:500,a:0,k:1},{t:'thung',id:2,x:1350,y:500,a:0,k:1}]},1);
  assert.deepEqual(S.items.map(i=>i.id),[1]);assert.equal(tam(S).ten,'Bụng');assert.match(tepSvg(tam(S),S),/>BỤNG</);assert.equal(tam({nen:'thanh-bung'}).ten,'Bụng và lưng')});
+
+test('khuỷu và gối có đủ ngoài da và xương, đứng đúng thứ tự từ gốc chi ra ngọn',()=>{const v=(nhom,loai)=>KHO[1].nen.filter(n=>n.nhom===nhom&&n.loai===loai).map(n=>n.id);
+ assert.deepEqual(v('Chi trên','Ngoài da'),['canh-tay','khuyu','cang-tay','ban-tay']);assert.deepEqual(v('Chi dưới','Ngoài da'),['dui','goi','cang-chan','ban-chan']);
+ for(const i of['xuong-khuyu','xuong-goi']){const n=timNen(i);assert.equal(n.mat.length,2);assert.ok(KHO[1].nen.includes(n));assert.match(tepSvg(n,voi(n,[],'T')),/TRÁI/)}});

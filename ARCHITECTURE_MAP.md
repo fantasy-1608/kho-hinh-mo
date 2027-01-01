@@ -17,7 +17,7 @@ Lệnh: `pnpm test`, `pnpm run build`. `docs/` là bản để đưa lên web, s
 - Mẫu mới: chỉnh trên trang, bấm Lưu → Tải tệp mẫu, bỏ tệp vào `mau/` rồi gộp lại.
 
 - Hai kho (chốt 01/01/2027): **Tổng quát** và **CTCH**, khai báo ở `KHO` trong `src/nen/index.js`. Vùng (`nhom`), lớp (`loai`) và nhóm công cụ mở sẵn (`dau`) gán tại `xep(...)` ở đó, đè lên `nhom` ghi trong từng hình. Hình ngoài da dùng chung `da.js`; mặt sau thường là đường viền mặt trước lật ngang.
-- Tổng 21 tấm: 7 tấm ngoài da hai mặt (cánh tay, cẳng tay, bàn tay, đùi, cẳng chân, bàn chân, bụng và lưng), 10 tấm xương, 4 tấm trong bụng. Cột công cụ chia nhóm theo `NHOM` trong `manh.js`, xếp theo trình tự ca mổ; mỗi mảnh nằm đúng một nhóm.
+- Tổng 25 tấm: 9 tấm ngoài da hai mặt (cánh tay, khuỷu, cẳng tay, bàn tay, đùi, gối, cẳng chân, bàn chân, bụng và lưng), 12 tấm xương (khuỷu và gối có thêm góc nhìn từ ngoài), 4 tấm trong bụng. Cột công cụ chia nhóm theo `NHOM` trong `manh.js`, xếp theo trình tự ca mổ; mỗi mảnh nằm đúng một nhóm.
 - `manh-them.js`: mảnh cho hình ngoài da (vết thương nặng, mỏm cụt, dẫn lưu, che phủ, nẹp bột), tự nhập vào `manh.js` và mọi tấm dùng `da.js`. `rg` là bề rộng, `lo` là độ loe của phần che. Tên mảnh mới phải có trong `NHOM`.
 - `tam.js`: ghép nhiều hình (tối đa 4) cạnh nhau trong một ảnh, lưu ở `S.o`. `tam(S)` trả về đúng dạng một hình nền nên phần vẽ dùng chung. Chỉ hình có `ben` mới lật theo Phải/Trái; cả ảnh dùng chung một bên.
 - Chú thích số (`so`) và thước đo (`do`) có ở mọi hình, thêm tại `src/nen/index.js`. `danhSo` đánh lại số khi xóa; lời in dưới ảnh nên chiều cao ảnh lấy từ `cao(nen,S)`, không dùng thẳng `H`. Số đo do người dùng gõ, không phải tỉ lệ thật.
